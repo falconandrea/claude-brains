@@ -1,0 +1,38 @@
+# Everything — escape hatch. NOTE: the `full` profile is special-cased in
+# setup.sh to symlink the whole .agents/skills dir, so this manifest is only
+# a reference of what "everything" currently contains for setup.sh; Pi resolves
+# this manifest for the full profile and applies its role filter. Keep it in sync
+# with the canonical skill catalog.
+@include frontend
+astro
+astro-framework
+better-auth-best-practices
+improve-animations
+laravel
+laravel-best-practices
+laravel-permission-development
+livewire-development
+long-horizon-brief
+api-designer
+agent-readiness
+html-report
+nodejs-backend-patterns
+nodejs-best-practices
+nextjs
+next-best-practices
+pest-testing
+react-doctor
+security-reviewer
+shadcn
+sql-pro
+test-master
+supabase-postgres-best-practices
+solution-capture
+socialite-development
+typescript-expert
+vercel-composition-patterns
+vercel-react-best-practices
+vercel-react-view-transitions
+volt-development
+find-skills
+i-have-adhd

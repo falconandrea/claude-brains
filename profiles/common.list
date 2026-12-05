@@ -1,0 +1,39 @@
+# Generic skills — inherited by EVERY profile.
+# Engineering process & workflow skills that apply to any stack.
+# Add a skill here to make it available to all profiles that @include common.
+
+# Workflow skills (process / persona) — invoked explicitly via /name (opencode)
+# or $name (Codex). spec-and-tasks, setup & solution-capture are explicit-only.
+start
+spec-and-tasks
+setup
+solution-capture
+
+# Engineering-process & knowledge skills.
+diagnosing-bugs
+code-review
+lessons-gardener
+progress-gardener
+context-audit
+find-skills
+i-have-adhd
+agent-readiness
+html-report
+grill-with-docs
+grilling
+handoff
+long-horizon-brief
+improve-codebase-architecture
+codebase-design
+domain-modeling
+prototype
+karpathy-guidelines
+research
+tdd
+to-tickets
+to-spec
+verification-before-completion
+product-thinking
+simplify
+resolving-merge-conflicts
+writing-for-agents

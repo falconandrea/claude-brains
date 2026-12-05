@@ -1,0 +1,14 @@
+# Next.js / React profile — frontend-heavy SaaS. core + design + qa.
+# Add @include frontend-motion if the project does meaningful animation work.
+@include common
+@include frontend-core
+@include frontend-design
+@include frontend-qa
+nextjs
+next-best-practices
+react-doctor
+shadcn
+vercel-composition-patterns
+vercel-react-best-practices
+vercel-react-view-transitions
+better-auth-best-practices
