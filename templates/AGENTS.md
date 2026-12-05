@@ -13,7 +13,7 @@ One fact type, one owner:
 | Approved feature requirements and ordered tasks | `.ai/features/<feature>/` |
 | Non-obvious, project-specific, reusable lessons | `.ai/memory/lessons.md` |
 | Current phase, active task, blockers, next actions | `.ai/memory/progress.md` |
-| Conversation/session narrative | Pi session JSONL or the active session — never project docs |
+| Conversation/session narrative | Session transcript or the active session — never project docs |
 | Implementation facts | Code, tests, config, migrations, database schema |
 
 When sources conflict, resolve in this order:

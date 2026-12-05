@@ -28,7 +28,7 @@ non-behavioral changes normally need no new automated tests.
 With command access, write one focused test, observe its meaningful failure,
 implement the smallest fix, and rerun it. Report red/green only when observed.
 
-In a Pi developer role without a shell, author the tests and implementation for
+In a developer role without a shell, author the tests and implementation for
 the approved behavior; the orchestrator executes verification after the pass
 and returns failures, and the reviewer judges the protection. This is deferred
 verification, not an observed test-first cycle. Report what remains unexecuted.

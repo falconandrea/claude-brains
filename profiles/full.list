@@ -1,8 +1,5 @@
-# Everything — escape hatch. NOTE: the `full` profile is special-cased in
-# setup.sh to symlink the whole .agents/skills dir, so this manifest is only
-# a reference of what "everything" currently contains for setup.sh; Pi resolves
-# this manifest for the full profile and applies its role filter. Keep it in sync
-# with the canonical skill catalog.
+# Everything — escape hatch. This manifest is a reference of what "everything"
+# currently contains. Keep it in sync with the canonical skill catalog.
 @include frontend
 astro
 astro-framework

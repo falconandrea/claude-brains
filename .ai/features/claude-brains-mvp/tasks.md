@@ -1,7 +1,7 @@
 # Tasks — claude-brains MVP
 
-Spec: [spec.md](spec.md). Nothing here is started. Commit and push only when
-the user asks.
+Spec: [spec.md](spec.md). Status: T1.1, T1.2 and T2 done (2026-12-05); the rest
+is open. Commit and push only when the user asks.
 
 Order: T1 first. T2 depends on T1.1 and should finish before T1.3. T3 can run
 in parallel with T1.1–T1.2. T4 depends on T3. T5 depends on T1.3.
@@ -23,6 +23,7 @@ into the old checkout.
   `--doctor`, `--rollback`, `--home DIR` for fixtures. Add a minimal
   `package.json` (`"type": "module"`, `test` script). Verify AC-2 on a fixture
   home, then run the preview on the real home (read-only) and review it.
+- T1.1, T1.2: done.
 - T1.3 Cutover, only with the user's go-ahead and with no other Claude Code,
   Codex or OpenCode session open:
   1. Save a copy of `~/.agents/.agent-brains-global-manifest` outside the
@@ -31,7 +32,8 @@ into the old checkout.
      `./install-global-skills.sh --rollback` (the mode exists: it is in the
      script's usage text; confirm in its output that it removed only recorded
      links).
-  3. Run the new installer `--apply`; it must end COMPLETE.
+  3. Run the new installer `--apply --with-agents-skills` (the old rollback
+     also removed the `~/.agents/skills` links); it must end COMPLETE.
   4. Run the new `--doctor`. Verify AC-3.
   The old repo stays as the recovery path: if the new `--apply` is INCOMPLETE,
   fix the cause and rerun; if needed, the old `--apply` restores the old state.
@@ -44,13 +46,16 @@ into the old checkout.
 - T1.5 Propose the change to `~/.claude/CLAUDE.md`, section "Skills and
   workflows": point to `~/dev/claude-brains` and its installer. Show the exact
   diff and wait for explicit approval; do not edit the file before. Verify AC-7.
-- T1.6 Check `npx skills update <name>` from the new repo on one lock-managed
+- T1.6 First adapt `extra/skills/update-skills`, which still calls `setup.sh`
+  (not ported, D11): replace that check with the new installer's `--doctor`
+  on a fixture home. Then check `npx skills update <name>` from the new repo on one lock-managed
   skill with a clean working tree (AC-4). Only then is the migration closed
   and the old repo safe to archive (the user archives it on GitHub).
 
 ## T2 — Remove Pi references from the copied skills
 
-Goal: AC-5.
+Goal: AC-5. Done: 11 files edited, structural test added; the diff against
+`pi-final` is the difference between the copy commit and the T2 commit.
 
 - Start from the hits found in `agent-brains`: `spec-and-tasks` (description
   cites Pi's `/feature`), `setup`, `code-review`, `tdd`, `to-spec`,

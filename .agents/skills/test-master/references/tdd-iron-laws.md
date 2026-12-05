@@ -8,7 +8,7 @@ In shell-capable work, observe a focused failure caused by the missing behavior
 before implementing the fix. A syntax error or broken fixture is not evidence
 that the regression is detected. Rerun after the fix and report actual results.
 
-A Pi developer without a shell authors tests and implementation; the
+A developer without a shell authors tests and implementation; the
 orchestrator runs verification and returns failures. Label those tests
 unexecuted until results arrive. A user-requested observed red/green cycle
 requires a shell-capable execution path; never infer it from a later green run.

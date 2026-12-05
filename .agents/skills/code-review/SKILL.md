@@ -18,7 +18,7 @@ metadata:
     (`spec.md` + `tasks.md`, including historical `prd-`/`tasks-` files),
     acceptance-criteria verification, verifiable-findings rules, the
     review-is-not-fixing boundary and the test-quality questions transferred
-    from the Pi reviewer (C2). Declared management: local so upstream updates
+    from an earlier reviewer role (C2). Declared management: local so upstream updates
     can no longer silently overwrite these rules.
   last_upstream_review:
     date: 2026-10-30
@@ -58,7 +58,7 @@ Look for the originating spec, in this order:
 
 1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in `.ai/agents/issue-tracker.md`.
 2. A path the user passed as an argument.
-3. The planning documents for the work under review: `.ai/features/<slug>/spec.md` with its `tasks.md`, or the historical `prd-<slug>.md` / `tasks-<slug>.md` files the Pi `/feature` runtime writes — match by branch name, feature slug or recent modification.
+3. The planning documents for the work under review: `.ai/features/<slug>/spec.md` with its `tasks.md`, or the historical `prd-<slug>.md` / `tasks-<slug>.md` files written by earlier workflows — match by branch name, feature slug or recent modification.
 4. A spec file under `.ai/features/`, `specs/`, or `docs/` matching the branch name or feature.
 5. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
 

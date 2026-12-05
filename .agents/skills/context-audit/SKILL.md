@@ -33,7 +33,7 @@ Audit against this ownership table (from `templates/AGENTS.md`):
 | Approved feature requirements and tasks | `.ai/features/<feature>/` |
 | Reusable project-specific lessons | `.ai/memory/lessons.md` |
 | Current phase, active task, blockers, next actions | `.ai/memory/progress.md` |
-| Session narrative | Active session or Pi JSONL — never canonical docs |
+| Session narrative | Active session or session transcript — never canonical docs |
 | Implementation facts | Code, tests, configuration, migrations, database schema |
 
 Conflict precedence: current user request and approved feature spec → project

@@ -1,6 +1,6 @@
 ---
 name: spec-and-tasks
-description: Explore the repository, clarify requirements and decisions with the user, and produce an approved spec plus task list for non-trivial work. Planning only — it never starts implementation and never reviews code; it ends at an explicit handoff. Invoke explicitly ($spec-and-tasks / /spec-and-tasks); in Pi the orchestrated runtime workflow remains /feature.
+description: Explore the repository, clarify requirements and decisions with the user, and produce an approved spec plus task list for non-trivial work. Planning only — it never starts implementation and never reviews code; it ends at an explicit handoff. Invoke explicitly ($spec-and-tasks / /spec-and-tasks).
 ---
 
 # 📝 Spec & Tasks
@@ -141,14 +141,14 @@ empty):
   uncertain ones as such instead of inventing paths.
 - **Verification per task** — the smallest check that proves the task's
   behavior (per the project's Verification Policy). State who runs it: a
-  shell-capable session executes it; a no-shell Pi developer hands execution to
-  the orchestrator and reports results as unexecuted until they arrive.
+  shell-capable session executes it; a no-shell developer role hands execution to
+  the orchestrating session and reports results as unexecuted until they arrive.
 - **Status** — one `Status:` field per task (`open` → `in-progress` → `done`).
 
 ### Historical documents
 
-Existing `prd-<slug>.md` / `tasks-<slug>.md` files (including everything the
-Pi `/feature` runtime writes today) stay valid and readable — never mass-rename
+Existing `prd-<slug>.md` / `tasks-<slug>.md` files (including everything earlier
+workflows wrote) stay valid and readable — never mass-rename
 them. Plan against whichever documents exist; start the `spec.md`/`tasks.md`
 pair for new work, reusing the content of historical files when they cover the
 same feature.

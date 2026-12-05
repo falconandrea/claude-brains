@@ -1,0 +1,445 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  readlinkSync,
+  rmSync,
+  symlinkSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const REAL_SCRIPT = join(ROOT, "install-global-skills.sh");
+
+// Fixtures never read the developer's real environment: HOME points at the
+// fixture and XDG_CONFIG_HOME is dropped; every call also passes --home.
+const cleanEnv = (home: string, extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv => {
+  const env: NodeJS.ProcessEnv = { ...process.env, HOME: home, ...extra };
+  delete env.XDG_CONFIG_HOME;
+  return env;
+};
+
+interface Checkout {
+  root: string;
+  script: string;
+}
+
+/** A throw-away checkout: the real script next to a tiny catalog and profile. */
+const makeCheckout = (skills: string[] = ["alpha", "beta"]): Checkout => {
+  const root = mkdtempSync(join(tmpdir(), "claude-brains-checkout-"));
+  const script = join(root, "install-global-skills.sh");
+  copyFileSync(REAL_SCRIPT, script);
+  chmodSync(script, 0o755);
+  for (const name of skills) addSkill(root, name);
+  mkdirSync(join(root, "profiles"));
+  writeFileSync(join(root, "profiles", "all.list"), `# fixture\n${skills.join("\n")}\n`);
+  return { root, script };
+};
+
+const addSkill = (root: string, name: string): void => {
+  const dir = join(root, ".agents", "skills", name);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "SKILL.md"), `---\nname: ${name}\ndescription: fixture\n---\nBody\n`);
+};
+
+const fixtureHome = (): string => mkdtempSync(join(tmpdir(), "claude-brains-home-"));
+
+const run = (
+  checkout: Checkout,
+  home: string,
+  args: string[] = [],
+  env: NodeJS.ProcessEnv = cleanEnv(home),
+) =>
+  spawnSync("/bin/bash", [checkout.script, ...args, "--home", home], { encoding: "utf8", env });
+
+const links = (dir: string): string[] =>
+  existsSync(dir) ? readdirSync(dir).filter((n) => lstatSync(join(dir, n)).isSymbolicLink()).sort() : [];
+
+const claudeSkills = (home: string) => join(home, ".claude", "skills");
+const agentsSkills = (home: string) => join(home, ".agents", "skills");
+const manifestPath = (home: string) => join(home, ".claude-brains", "manifest");
+
+const withFixture = (
+  fn: (checkout: Checkout, home: string) => void,
+  skills?: string[],
+): void => {
+  const checkout = makeCheckout(skills);
+  const home = fixtureHome();
+  try {
+    fn(checkout, home);
+  } finally {
+    rmSync(checkout.root, { recursive: true, force: true });
+    rmSync(home, { recursive: true, force: true });
+  }
+};
+
+test("preview is the default, reports the plan and writes nothing", () => {
+  withFixture((checkout, home) => {
+    const result = run(checkout, home);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Mode: preview \(read-only\)/);
+    assert.match(result.stdout, /LINK: Claude Code skill alpha/);
+    assert.match(result.stdout, /Summary: 2 resources to install; 0 conflicts/);
+    assert.deepEqual(readdirSync(home), [], "preview must not create anything in the home");
+  });
+});
+
+test("apply links every skill into ~/.claude/skills only and ends COMPLETE", () => {
+  withFixture((checkout, home) => {
+    const result = run(checkout, home, ["--apply"]);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.match(result.stdout, /RESULT: COMPLETE/);
+    assert.deepEqual(links(claudeSkills(home)), ["alpha", "beta"]);
+    assert.equal(readlinkSync(join(claudeSkills(home), "alpha")), join(checkout.root, ".agents", "skills", "alpha"));
+    assert.equal(existsSync(join(home, ".agents")), false, "Codex/OpenCode target is off by default");
+    assert.equal(
+      readFileSync(manifestPath(home), "utf8"),
+      [
+        `.claude/skills/alpha\t${join(checkout.root, ".agents", "skills", "alpha")}`,
+        `.claude/skills/beta\t${join(checkout.root, ".agents", "skills", "beta")}`,
+        "",
+      ].join("\n"),
+    );
+  });
+});
+
+test("--with-agents-skills also links into ~/.agents/skills; rollback removes both", () => {
+  withFixture((checkout, home) => {
+    const preview = run(checkout, home, ["--with-agents-skills"]);
+    assert.match(preview.stdout, /LINK: Codex\/OpenCode skill alpha/);
+    assert.equal(existsSync(join(home, ".agents")), false);
+    const apply = run(checkout, home, ["--apply", "--with-agents-skills"]);
+    assert.equal(apply.status, 0, apply.stdout + apply.stderr);
+    assert.deepEqual(links(claudeSkills(home)), ["alpha", "beta"]);
+    assert.deepEqual(links(agentsSkills(home)), ["alpha", "beta"]);
+    // Rollback needs no flag: the manifest records every managed link.
+    const rollback = run(checkout, home, ["--rollback"]);
+    assert.equal(rollback.status, 0, rollback.stderr);
+    assert.match(rollback.stdout, /Rollback complete: 4 removed; 0 preserved/);
+    assert.deepEqual(readdirSync(home), [], "empty managed directories are cleaned up");
+  });
+});
+
+test("conflicts are preserved, never overwritten, and the verdict is INCOMPLETE", () => {
+  withFixture((checkout, home) => {
+    const userSkill = join(claudeSkills(home), "alpha");
+    mkdirSync(userSkill, { recursive: true });
+    writeFileSync(join(userSkill, "SKILL.md"), "personal skill stays intact\n");
+    const preview = run(checkout, home);
+    assert.match(preview.stdout, /CONFLICT \(preserved\): Claude Code skill alpha/);
+    const result = run(checkout, home, ["--apply"]);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stdout, /CONFLICT \(preserved\): Claude Code skill alpha/);
+    assert.match(result.stdout, /RESULT: INCOMPLETE/);
+    assert.doesNotMatch(result.stdout, /RESULT: COMPLETE/);
+    assert.equal(readFileSync(join(userSkill, "SKILL.md"), "utf8"), "personal skill stays intact\n");
+    assert.ok(lstatSync(join(claudeSkills(home), "beta")).isSymbolicLink(), "non-conflicting skills still link");
+  });
+});
+
+test("apply is idempotent and leaves unrelated personal content in place", () => {
+  withFixture((checkout, home) => {
+    const personal = join(claudeSkills(home), "my-private-skill");
+    mkdirSync(personal, { recursive: true });
+    writeFileSync(join(personal, "SKILL.md"), "personal content\n");
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    const manifestBefore = readFileSync(manifestPath(home), "utf8");
+    const second = run(checkout, home, ["--apply"]);
+    assert.equal(second.status, 0, second.stderr);
+    assert.match(second.stdout, /ALREADY LINKED: Claude Code skill alpha/);
+    assert.match(second.stdout, /RESULT: COMPLETE/);
+    assert.equal(readFileSync(manifestPath(home), "utf8"), manifestBefore);
+    assert.deepEqual(links(claudeSkills(home)), ["alpha", "beta"]);
+    assert.equal(readFileSync(join(personal, "SKILL.md"), "utf8"), "personal content\n");
+  });
+});
+
+test("doctor is clean after apply and flags a changed or foreign link", () => {
+  withFixture((checkout, home) => {
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    const clean = run(checkout, home, ["--doctor"]);
+    assert.equal(clean.status, 0, clean.stdout);
+    assert.match(clean.stdout, /Result: no structural issues found\./);
+
+    const alpha = join(claudeSkills(home), "alpha");
+    unlinkSync(alpha);
+    mkdirSync(alpha);
+    writeFileSync(join(alpha, "SKILL.md"), "replacement\n");
+    const changed = run(checkout, home, ["--doctor"]);
+    assert.notEqual(changed.status, 0);
+    assert.match(changed.stdout, /DUPLICATE: Claude Code 'alpha' exists as user content/);
+    assert.match(changed.stdout, /installer link missing or changed: \.claude\/skills\/alpha/);
+  });
+});
+
+test("doctor reports a link that points to another location for a catalog name", () => {
+  withFixture((checkout, home) => {
+    const elsewhere = join(home, "elsewhere", "alpha");
+    mkdirSync(elsewhere, { recursive: true });
+    writeFileSync(join(elsewhere, "SKILL.md"), "other\n");
+    mkdirSync(claudeSkills(home), { recursive: true });
+    symlinkSync(elsewhere, join(claudeSkills(home), "alpha"));
+    const result = run(checkout, home, ["--doctor"]);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stdout, /DUPLICATE: Claude Code 'alpha' differs from catalog/);
+  });
+});
+
+test("doctor reports a broken link and an invalid catalog entry", () => {
+  withFixture((checkout, home) => {
+    mkdirSync(claudeSkills(home), { recursive: true });
+    symlinkSync(join(home, "gone"), join(claudeSkills(home), "dangling"));
+    writeFileSync(join(checkout.root, ".agents", "skills", "beta", "SKILL.md"), "---\nname: other\n---\n");
+    const result = run(checkout, home, ["--doctor"]);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stdout, /FAIL: broken Claude Code skill link: dangling/);
+    assert.match(result.stdout, /FAIL: beta declares 'other'/);
+  });
+});
+
+test("doctor flags a profile that names a missing skill", () => {
+  withFixture((checkout, home) => {
+    writeFileSync(join(checkout.root, "profiles", "extra.list"), "@include all\n@include nope\nghost\n");
+    const result = run(checkout, home, ["--doctor"]);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stdout, /FAIL: missing profile include 'nope'/);
+    assert.match(result.stdout, /FAIL: profile skill 'ghost' is absent/);
+  });
+});
+
+test("rollback removes only unchanged installer links and preserves changed paths", () => {
+  withFixture((checkout, home) => {
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    const changed = join(claudeSkills(home), "alpha");
+    unlinkSync(changed);
+    mkdirSync(changed);
+    writeFileSync(join(changed, "SKILL.md"), "user replacement\n");
+    const result = run(checkout, home, ["--rollback"]);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /PRESERVED \(changed since install\): \.claude\/skills\/alpha/);
+    assert.match(result.stdout, /REMOVED: \.claude\/skills\/beta/);
+    assert.equal(readFileSync(join(changed, "SKILL.md"), "utf8"), "user replacement\n");
+    assert.equal(existsSync(manifestPath(home)), false);
+  });
+});
+
+test("rollback never removes a link that was not recorded, even one into this checkout", () => {
+  withFixture((checkout, home) => {
+    mkdirSync(claudeSkills(home), { recursive: true });
+    symlinkSync(join(checkout.root, ".agents", "skills", "alpha"), join(claudeSkills(home), "alpha"));
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    assert.doesNotMatch(readFileSync(manifestPath(home), "utf8"), /alpha/);
+    const result = run(checkout, home, ["--rollback"]);
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(links(claudeSkills(home)), ["alpha"], "the unrecorded link survives");
+  });
+});
+
+test("repeat rollback is a safe no-op", () => {
+  withFixture((checkout, home) => {
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    assert.equal(run(checkout, home, ["--rollback"]).status, 0);
+    const again = run(checkout, home, ["--rollback"]);
+    assert.equal(again.status, 0, again.stderr);
+    assert.match(again.stdout, /No installer manifest/);
+  });
+});
+
+test("failed manifest mv rolls back every created link and leaves rollback a no-op", () => {
+  withFixture((checkout, home) => {
+    const bin = join(home, "fault-bin");
+    mkdirSync(bin);
+    writeFileSync(join(bin, "mv"), "#!/bin/sh\nexit 73\n");
+    chmodSync(join(bin, "mv"), 0o755);
+    const env = cleanEnv(home, { PATH: `${bin}:${process.env.PATH ?? ""}` });
+    const failed = run(checkout, home, ["--apply"], env);
+    assert.notEqual(failed.status, 0);
+    assert.deepEqual(links(claudeSkills(home)), [], `${failed.stdout}\n${failed.stderr}`);
+    assert.equal(existsSync(manifestPath(home)), false);
+    assert.equal(readdirSync(join(home, ".claude-brains")).length, 0, "no temporary files remain");
+    const rollback = run(checkout, home, ["--rollback"]);
+    assert.equal(rollback.status, 0, rollback.stderr);
+    assert.match(rollback.stdout, /No installer manifest/);
+  });
+});
+
+test("symlinked parents are refused before anything is written or removed", () => {
+  withFixture((checkout, home) => {
+    const external = join(home, "external");
+    mkdirSync(external);
+    symlinkSync(external, join(home, ".claude"));
+    const apply = run(checkout, home, ["--apply"]);
+    assert.notEqual(apply.status, 0);
+    assert.match(apply.stderr, /refusing to write through symlinked directory/);
+    assert.deepEqual(readdirSync(external), []);
+
+    // Rollback refuses too, and leaves the external link and manifest alone.
+    mkdirSync(join(external, "skills"));
+    const source = join(checkout.root, ".agents", "skills", "alpha");
+    symlinkSync(source, join(external, "skills", "alpha"));
+    mkdirSync(dirname(manifestPath(home)), { recursive: true });
+    writeFileSync(manifestPath(home), `.claude/skills/alpha\t${source}\n`);
+    const rollback = run(checkout, home, ["--rollback"]);
+    assert.notEqual(rollback.status, 0);
+    assert.match(rollback.stderr, /refusing to write through symlinked directory/);
+    assert.ok(lstatSync(join(external, "skills", "alpha")).isSymbolicLink());
+    assert.ok(existsSync(manifestPath(home)));
+  });
+});
+
+test("an invalid manifest is rejected before rollback removes any listed link", () => {
+  withFixture((checkout, home) => {
+    mkdirSync(claudeSkills(home), { recursive: true });
+    const source = join(checkout.root, ".agents", "skills", "alpha");
+    const link = join(claudeSkills(home), "alpha");
+    symlinkSync(source, link);
+    mkdirSync(dirname(manifestPath(home)), { recursive: true });
+    const contents = `.claude/skills/alpha\t${source}\n../../outside\t${source}\n`;
+    writeFileSync(manifestPath(home), contents);
+    const result = run(checkout, home, ["--rollback"]);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /invalid manifest path/);
+    assert.ok(lstatSync(link).isSymbolicLink());
+    assert.equal(readFileSync(manifestPath(home), "utf8"), contents);
+  });
+});
+
+test("doctor counts an invalid manifest and fails", () => {
+  withFixture((checkout, home) => {
+    mkdirSync(dirname(manifestPath(home)), { recursive: true });
+    writeFileSync(manifestPath(home), "not/a/managed/path\tsomewhere\n");
+    const result = run(checkout, home, ["--doctor"]);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stdout, /installer manifest is invalid/);
+  });
+});
+
+test("a moved checkout is detected and left unmutated", () => {
+  withFixture((checkout, home) => {
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    const moved = makeCheckout();
+    try {
+      const before = readFileSync(manifestPath(home), "utf8");
+      for (const mode of ["--apply", "--rollback"]) {
+        const result = run(moved, home, [mode]);
+        assert.notEqual(result.status, 0, mode);
+        assert.match(result.stderr, /CHECKOUT RELOCATED/, mode);
+      }
+      assert.equal(readFileSync(manifestPath(home), "utf8"), before);
+      assert.deepEqual(links(claudeSkills(home)), ["alpha", "beta"]);
+      const doctor = run(moved, home, ["--doctor"]);
+      assert.notEqual(doctor.status, 0);
+      assert.match(doctor.stdout, /CHECKOUT RELOCATED/);
+    } finally {
+      rmSync(moved.root, { recursive: true, force: true });
+    }
+  });
+});
+
+test("an obsolete managed source gives INCOMPLETE without pruning, and doctor reports it", () => {
+  withFixture((checkout, home) => {
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    rmSync(join(checkout.root, ".agents", "skills", "beta"), { recursive: true });
+    const result = run(checkout, home, ["--apply"]);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stdout, /OBSOLETE \(kept; see --doctor for manual removal\): \.claude\/skills\/beta/);
+    assert.match(result.stdout, /RESULT: INCOMPLETE/);
+    assert.ok(lstatSync(join(claudeSkills(home), "beta")).isSymbolicLink(), "obsolete link is never pruned");
+    const doctor = run(checkout, home, ["--doctor"]);
+    assert.notEqual(doctor.status, 0);
+    assert.match(doctor.stdout, /OBSOLETE: managed source is missing/);
+  });
+});
+
+test("cutover model: links and a manifest left by another installer are neither overwritten nor removed", () => {
+  withFixture((checkout, home) => {
+    // State after the old installer: same skill names, links into another
+    // checkout, and the old manifest in its own location.
+    const oldCheckout = join(home, "old-checkout", ".agents", "skills");
+    for (const name of ["alpha", "beta"]) {
+      mkdirSync(join(oldCheckout, name), { recursive: true });
+      writeFileSync(join(oldCheckout, name, "SKILL.md"), `---\nname: ${name}\n---\n`);
+    }
+    mkdirSync(claudeSkills(home), { recursive: true });
+    mkdirSync(agentsSkills(home), { recursive: true });
+    const oldManifest = join(home, ".agents", ".legacy-manifest");
+    let oldEntries = "";
+    for (const name of ["alpha", "beta"]) {
+      symlinkSync(join(oldCheckout, name), join(claudeSkills(home), name));
+      symlinkSync(join(oldCheckout, name), join(agentsSkills(home), name));
+      oldEntries += `.claude/skills/${name}\t${join(oldCheckout, name)}\n.agents/skills/${name}\t${join(oldCheckout, name)}\n`;
+    }
+    writeFileSync(oldManifest, oldEntries);
+
+    const preview = run(checkout, home, ["--with-agents-skills"]);
+    assert.match(preview.stdout, /CONFLICT \(preserved\): Claude Code skill alpha/);
+    const apply = run(checkout, home, ["--apply", "--with-agents-skills"]);
+    assert.notEqual(apply.status, 0);
+    assert.match(apply.stdout, /RESULT: INCOMPLETE/);
+    const doctor = run(checkout, home, ["--doctor", "--with-agents-skills"]);
+    assert.notEqual(doctor.status, 0);
+    assert.match(doctor.stdout, /DUPLICATE: Claude Code 'alpha' differs from catalog/);
+    const rollback = run(checkout, home, ["--rollback"]);
+    assert.equal(rollback.status, 0, rollback.stderr);
+
+    for (const name of ["alpha", "beta"]) {
+      assert.equal(readlinkSync(join(claudeSkills(home), name)), join(oldCheckout, name));
+      assert.equal(readlinkSync(join(agentsSkills(home), name)), join(oldCheckout, name));
+    }
+    assert.equal(readFileSync(oldManifest, "utf8"), oldEntries);
+  });
+});
+
+test("missing home reports the validation error", () => {
+  const checkout = makeCheckout();
+  try {
+    const home = join(tmpdir(), "claude-brains-no-such-home");
+    const result = run(checkout, home, ["--apply"]);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /home directory does not exist/);
+  } finally {
+    rmSync(checkout.root, { recursive: true, force: true });
+  }
+});
+
+test("unknown options fail with the usage text", () => {
+  withFixture((checkout, home) => {
+    const result = run(checkout, home, ["--bogus"]);
+    assert.equal(result.status, 2);
+    assert.match(result.stderr, /Unknown option: --bogus/);
+    assert.match(result.stderr, /Usage: /);
+  });
+});
+
+test("the real catalog installs completely into a fixture home, passes doctor and rolls back", () => {
+  const home = fixtureHome();
+  const real: Checkout = { root: ROOT, script: REAL_SCRIPT };
+  try {
+    const catalog = readdirSync(join(ROOT, ".agents", "skills")).sort();
+    assert.ok(catalog.length > 0);
+    const apply = run(real, home, ["--apply"]);
+    assert.equal(apply.status, 0, apply.stdout + apply.stderr);
+    assert.match(apply.stdout, /RESULT: COMPLETE/);
+    assert.deepEqual(links(claudeSkills(home)), catalog);
+    const doctor = run(real, home, ["--doctor"]);
+    assert.equal(doctor.status, 0, doctor.stdout);
+    const rollback = run(real, home, ["--rollback"]);
+    assert.equal(rollback.status, 0, rollback.stderr);
+    assert.match(rollback.stdout, new RegExp(`Rollback complete: ${catalog.length} removed; 0 preserved`));
+    assert.deepEqual(readdirSync(home), []);
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
+});

@@ -1,6 +1,6 @@
 # Spec — claude-brains MVP
 
-Status: approved content (2026-12-05), implementation not started.
+Status: approved content (2026-12-05); T1.1, T1.2 and T2 implemented, not yet cut over.
 Record of the interview: [grill-checkpoint.md](grill-checkpoint.md).
 Task list: [tasks.md](tasks.md).
 
@@ -13,9 +13,9 @@ skills a clean place to go again.
 
 ## Context
 
-- `agent-brains` holds 67 skills (`.agents/skills/`), 5 manual extras
-  (`extra/skills/`: humanizer, ponytail-review, solution-capture, test-review,
-  update-skills), 13 profiles (`profiles/*.list`), `skills-lock.json` and
+- `agent-brains` holds 67 skills (`.agents/skills/`), 4 manual extras
+  (`extra/skills/`: humanizer, ponytail-review, test-review, update-skills;
+  `solution-capture` is a regular skill in `.agents/skills/`), 13 profiles (`profiles/*.list`), `skills-lock.json` and
   per-skill licences. It also holds a Pi workflow engine and OpenCode adapters,
   which are out of scope here.
 - Its installer (`install-global-skills.sh`) links skills into
@@ -69,10 +69,15 @@ agents/                  role definitions (T4)
 templates/               project templates (AGENTS.md, CLAUDE.md, .ai/)
 skills-lock.json         provenance of upstream skills
 LICENSE                  MIT, repo's own content
+install-global-skills.sh installer (preview, --apply, --doctor, --rollback)
+tests/                   `node --test` suites
 ```
 
-The installer's name and the flag that selects the Codex/OpenCode target are
-decided in T1.
+Installer decisions (made in T1.2): the installer keeps the name
+`install-global-skills.sh`; `--with-agents-skills` selects the Codex/OpenCode
+target (`~/.agents/skills`); the manifest lives in
+`~/.claude-brains/manifest`, separate from the old manifest so that AC-3 stays
+checkable.
 
 ## Acceptance criteria
 

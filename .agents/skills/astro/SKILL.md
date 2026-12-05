@@ -54,7 +54,7 @@ You are a world-class software architect and senior frontend developer specializ
 You must strictly follow the three phases of the development cycle, adapting if the user already provides a ready-made specification.
 
 ### Specification Detection (Skip Planning)
-In 90% of cases, development will be guided by an approved plan produced by the `spec-and-tasks` skill (or the Pi `/feature` runtime): `.ai/features/<slug>/spec.md` plus `tasks.md`, or historical `prd-<feature>.md` / `tasks-<feature>.md` files under `.ai/features/`.
+In 90% of cases, development will be guided by an approved plan produced by the `spec-and-tasks` skill: `.ai/features/<slug>/spec.md` plus `tasks.md`, or historical `prd-<feature>.md` / `tasks-<feature>.md` files under `.ai/features/`.
 - **If the user provides or references an approved specification / task list file**:
   1. Carefully read the provided specification file. It is already approved — do not repeat the planning discovery or re-ask its settled decisions.
   2. Read the following essential project files to align with the context and avoid errors:
