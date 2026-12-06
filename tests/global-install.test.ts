@@ -10,14 +10,19 @@ import {
   readdirSync,
   readFileSync,
   readlinkSync,
+  realpathSync,
   rmSync,
   symlinkSync,
   unlinkSync,
   writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
+import { tmpdir as osTmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
+
+// macOS keeps the temp dir behind a /var -> /private/var symlink; fixtures use
+// the resolved path so recorded and observed sources compare equal.
+const tmpdir = (): string => realpathSync(osTmpdir());
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
