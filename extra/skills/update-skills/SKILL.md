@@ -28,7 +28,18 @@ The remap this repo applies to mattpocock-sourced skills (documented in `.agents
 
 ### 2. Run the update
 
+Before running it, save the lockfile: `cp skills-lock.json "$(mktemp -d)/lock-before.json"` (note the path).
 Run the agreed command. Report which skills changed and which version they moved to.
+
+The update also rewrites `skills-lock.json` wholesale (drops `version`, reorders keys,
+blanks `computedHash` on untouched skills, adds `commit`) and may create an untracked
+`.claude/skills/<name>` link in this repo. Repair both right away:
+
+```bash
+node extra/skills/update-skills/scripts/restore-lock.mjs <path-to-lock-before.json> <updated-skill>...
+rm -f .claude/skills/<updated-skill>; rmdir .claude/skills .claude 2>/dev/null
+git diff --stat skills-lock.json   # only the updated skills' entries may differ
+```
 
 ### 3. Re-apply the remap (mechanical part)
 
