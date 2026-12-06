@@ -64,6 +64,10 @@ into the old checkout.
   on a fixture home. Then check `npx skills update <name>` from the new repo on one lock-managed
   skill with a clean working tree (AC-4). Only then is the migration closed
   and the old repo safe to archive (the user archives it on GitHub).
+  Done 2026-12-06: `update-skills` now uses the installer `--doctor` on a fixture
+  home; AC-4 checked on `better-auth-best-practices` (the update rewrites the
+  whole lockfile, so `restore-lock.mjs` restores it and keeps only that entry).
+  The old repo was archived on GitHub by the user.
 
 ## T2 — Remove Pi references from the copied skills
 
