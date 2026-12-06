@@ -212,3 +212,46 @@ test("no catalog or template file refers to the Pi runtime", () => {
     "stale ALLOWED entries: the file no longer matches, remove the entry",
   );
 });
+
+const AGENTS_DIR = join(ROOT, "agents");
+
+const frontmatter = (text: string): string => text.split(/^---$/m)[1] ?? "";
+
+test("each role file has matching name, a description and valid preloaded skills", () => {
+  const roles = readdirSync(AGENTS_DIR).filter((f) => f.endsWith(".md"));
+  assert.ok(roles.length > 0, "agents/ has no role files");
+  const skills = realSkills();
+  for (const file of roles) {
+    const fm = frontmatter(readFileSync(join(AGENTS_DIR, file), "utf8"));
+    const stem = file.slice(0, -".md".length);
+    assert.equal(fm.match(/^name:\s*(.+)$/m)?.[1]?.trim(), stem, `${file}: name must equal the file name`);
+    assert.match(fm, /^description:\s*\S/m, `${file}: missing description`);
+    assert.match(fm, /explicitly asks/, `${file}: description must keep delegation explicit-only`);
+    const listed = [...(fm.split(/^skills:\s*$/m)[1]?.split(/^\S/m)[0] ?? "").matchAll(/^\s+-\s+(\S+)/gm)].map((m) => m[1]);
+    assert.ok(listed.length > 0 && listed.length <= 32, `${file}: skills list must have 1-32 entries`);
+    for (const name of listed) {
+      assert.ok(skills.has(name), `${file}: unknown skill '${name}'`);
+      const body = readFileSync(join(SKILLS_DIR, name, "SKILL.md"), "utf8");
+      assert.doesNotMatch(frontmatter(body), /disable-model-invocation:\s*true/, `${file}: '${name}' cannot be preloaded`);
+    }
+  }
+});
+
+test("the reviewer role cannot edit files", () => {
+  const fm = frontmatter(readFileSync(join(AGENTS_DIR, "reviewer.md"), "utf8"));
+  assert.match(fm, /^disallowedTools:.*\bEdit\b.*\bWrite\b/m);
+});
+
+test("the generated OpenCode agents match what the generator produces from agents/", async () => {
+  const { outputs } = await import("../scripts/generate-opencode-agents.mjs");
+  for (const [file, content] of outputs() as [string, string][]) {
+    const path = join(ROOT, "opencode", "agents", file);
+    assert.ok(existsSync(path), `opencode/agents/${file} is missing; run node scripts/generate-opencode-agents.mjs`);
+    assert.equal(readFileSync(path, "utf8"), content, `opencode/agents/${file} is out of date; run node scripts/generate-opencode-agents.mjs`);
+  }
+  assert.equal(
+    readdirSync(join(ROOT, "opencode", "agents")).length,
+    readdirSync(AGENTS_DIR).filter((f) => f.endsWith(".md")).length,
+    "opencode/agents has files without a source role",
+  );
+});

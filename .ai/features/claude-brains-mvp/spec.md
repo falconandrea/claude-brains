@@ -1,6 +1,6 @@
 # Spec — claude-brains MVP
 
-Status: approved content (2026-12-05); T1.1, T1.2 and T2 implemented, not yet cut over.
+Status: approved content (2026-12-05); D1 amended 2026-12-06 (OpenCode role agents, optional). T1, T2 and T3 done; T4 in progress.
 Record of the interview: [grill-checkpoint.md](grill-checkpoint.md).
 Task list: [tasks.md](tasks.md).
 
@@ -31,7 +31,7 @@ skills a clean place to go again.
 
 | # | Decision | Why |
 |---|---|---|
-| D1 | Claude Code is the primary harness. Codex and OpenCode get skill links only, as an optional installer target. OpenCode commands and agents are not ported. | The user works mainly in Claude Code, but delegates quick tasks to Codex or to OpenCode with another model. |
+| D1 | Claude Code is the primary harness. Codex and OpenCode get skill links as an optional installer target. OpenCode additionally gets the role files as OpenCode agents, through a second optional flag that is off by default. OpenCode commands, hooks and plugins are not ported; Codex agents are not generated. | The user works mainly in Claude Code, but delegates quick tasks to Codex or to OpenCode with another model, and lost the Tab-selectable agents at the T1.3 cutover (research.md, Q6/Q8). |
 | D2 | Migration order: copy catalog, new installer preview, old `--rollback`, new `--apply`, `--doctor`. | Old links occupy the same names, so a conservative installer would skip them; a short window without global skills is accepted. |
 | D3 | Distribution is a symlink installer from a stable checkout. A Claude Code plugin is roadmap only. | Edits must show up in sessions immediately, and Codex/OpenCode need symlinks anyway. |
 | D4 | Profiles become role and stack skill sets. The loading mechanism is research (T3). | Planner, developer and reviewer should each load only their own skills, which keeps context small. |
@@ -105,7 +105,8 @@ checkable.
 - AC-8 Research: T3 answers each listed question with a primary source (link
   or quote). Anything not verified is marked unverified.
 - AC-9 Roles: when role files exist, a session started as each role shows only
-  that role's skills, observed in a real session.
+  that role's skills, observed in a real session. Also covers the OpenCode
+  role agents once they exist.
 - AC-10 Overlap audit: a table lists each catalog skill that overlaps or shadows
   a Claude Code built-in, with a proposed action; nothing is deleted without
   approval.

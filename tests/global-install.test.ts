@@ -433,18 +433,87 @@ test("the real catalog installs completely into a fixture home, passes doctor an
   const real: Checkout = { root: ROOT, script: REAL_SCRIPT };
   try {
     const catalog = readdirSync(join(ROOT, ".agents", "skills")).sort();
+    const roles = readdirSync(join(ROOT, "agents")).filter((f) => f.endsWith(".md")).sort();
     assert.ok(catalog.length > 0);
     const apply = run(real, home, ["--apply"]);
     assert.equal(apply.status, 0, apply.stdout + apply.stderr);
     assert.match(apply.stdout, /RESULT: COMPLETE/);
     assert.deepEqual(links(claudeSkills(home)), catalog);
+    assert.deepEqual(links(join(home, ".claude", "agents")), roles);
     const doctor = run(real, home, ["--doctor"]);
     assert.equal(doctor.status, 0, doctor.stdout);
     const rollback = run(real, home, ["--rollback"]);
     assert.equal(rollback.status, 0, rollback.stderr);
-    assert.match(rollback.stdout, new RegExp(`Rollback complete: ${catalog.length} removed; 0 preserved`));
+    assert.match(rollback.stdout, new RegExp(`Rollback complete: ${catalog.length + roles.length} removed; 0 preserved`));
     assert.deepEqual(readdirSync(home), []);
   } finally {
     rmSync(home, { recursive: true, force: true });
   }
+});
+
+const addRole = (root: string, name: string, skills: string[]): void => {
+  mkdirSync(join(root, "agents"), { recursive: true });
+  writeFileSync(
+    join(root, "agents", `${name}.md`),
+    `---\nname: ${name}\ndescription: fixture\nskills:\n${skills.map((s) => `  - ${s}`).join("\n")}\n---\nBody\n`,
+  );
+};
+const claudeAgents = (home: string) => join(home, ".claude", "agents");
+const roleSettings = (home: string, role: string) => join(home, ".claude-brains", "roles", `${role}.settings.json`);
+
+test("roles are linked into ~/.claude/agents and get a settings file hiding the other skills", () => {
+  withFixture((checkout, home) => {
+    addRole(checkout.root, "dev", ["alpha"]);
+    const preview = run(checkout, home);
+    assert.match(preview.stdout, /LINK: Claude Code role dev\.md/);
+    assert.deepEqual(readdirSync(home), [], "preview must not create anything");
+    const apply = run(checkout, home, ["--apply"]);
+    assert.equal(apply.status, 0, apply.stdout + apply.stderr);
+    assert.deepEqual(links(claudeAgents(home)), ["dev.md"]);
+    assert.deepEqual(JSON.parse(readFileSync(roleSettings(home, "dev"), "utf8")), { skillOverrides: { beta: "off" } });
+    assert.equal(run(checkout, home, ["--doctor"]).status, 0);
+    const rollback = run(checkout, home, ["--rollback"]);
+    assert.equal(rollback.status, 0, rollback.stdout + rollback.stderr);
+    assert.deepEqual(readdirSync(home), [], "rollback removes role links and generated settings");
+  });
+});
+
+test("a role name already taken is preserved and the apply ends INCOMPLETE", () => {
+  withFixture((checkout, home) => {
+    addRole(checkout.root, "dev", ["alpha"]);
+    mkdirSync(claudeAgents(home), { recursive: true });
+    writeFileSync(join(claudeAgents(home), "dev.md"), "mine\n");
+    const apply = run(checkout, home, ["--apply"]);
+    assert.equal(apply.status, 1);
+    assert.match(apply.stdout, /CONFLICT \(preserved\): Claude Code role dev\.md/);
+    assert.equal(readFileSync(join(claudeAgents(home), "dev.md"), "utf8"), "mine\n");
+  });
+});
+
+test("doctor flags a role that lists a skill missing from the catalog", () => {
+  withFixture((checkout, home) => {
+    addRole(checkout.root, "dev", ["alpha", "ghost"]);
+    const doctor = run(checkout, home, ["--doctor"]);
+    assert.equal(doctor.status, 1);
+    assert.match(doctor.stdout, /role dev lists absent skill 'ghost'/);
+  });
+});
+
+test("--with-opencode-agents links opencode/agents into ~/.config/opencode/agents and rollback removes them", () => {
+  withFixture((checkout, home) => {
+    mkdirSync(join(checkout.root, "opencode", "agents"), { recursive: true });
+    writeFileSync(join(checkout.root, "opencode", "agents", "dev.md"), "---\ndescription: x\nmode: primary\n---\nBody\n");
+    const without = run(checkout, home, ["--apply"]);
+    assert.equal(without.status, 0, without.stdout + without.stderr);
+    assert.equal(existsSync(join(home, ".config")), false, "off by default");
+    const apply = run(checkout, home, ["--apply", "--with-opencode-agents"]);
+    assert.equal(apply.status, 0, apply.stdout + apply.stderr);
+    const target = join(home, ".config", "opencode", "agents");
+    assert.deepEqual(links(target), ["dev.md"]);
+    assert.equal(readlinkSync(join(target, "dev.md")), join(checkout.root, "opencode", "agents", "dev.md"));
+    assert.equal(run(checkout, home, ["--doctor"]).status, 0);
+    const rollback = run(checkout, home, ["--rollback"]);
+    assert.equal(rollback.status, 0, rollback.stdout + rollback.stderr);
+    assert.equal(existsSync(join(target, "dev.md")), false);
+  });
 });

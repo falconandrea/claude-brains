@@ -55,13 +55,25 @@ links still point to `agent-brains`.
 
 ## Roles
 
-Planned role definitions: `planner`, `developer-<stack>` (Laravel, Astro,
-Next.js) and `reviewer`. Each loads only its own skills (the planner does not
-load stack skills; a developer loads its stack's skills; the reviewer loads
-review skills only). The mechanism is open until research task T3 is done, and
-role files do not exist yet.
+Role definitions live in `agents/`: `planner`, `developer-laravel`,
+`developer-astro`, `developer-nextjs` and `reviewer`. Each file's `skills:`
+list is the **single source of truth** for that role's skill set (`profiles/`
+is reference only). Findings behind the design are in
+[`research.md`](.ai/features/claude-brains-mvp/research.md): `skills:` injects
+skill bodies only when the role runs as a delegated subagent, and
+`tools: Skill(name)` neither hides nor blocks skills. The installer therefore
+links the role files into `~/.claude/agents/` and writes `~/.claude-brains/roles/<role>.settings.json`, which switches off every
+other catalog skill (`skillOverrides`). Start a role as the whole session with
+`claude --agent <role> --settings ~/.claude-brains/roles/<role>.settings.json`.
+Skills outside the catalog (built-ins, plugins, `diagnose`) stay visible.
 
-Once they exist, they work two ways: the user starts one directly, or the main
+OpenCode: `opencode/agents/*.md` are generated from `agents/` with
+`node scripts/generate-opencode-agents.mjs` (a test fails when they drift;
+never edit them by hand). They become Tab-selectable agents with skills limited
+through `permissions`. The installer links them only with
+`--with-opencode-agents` (off by default).
+
+They work two ways: the user starts one directly, or the main
 session delegates to it on request. When asked to handle development and then
 review:
 
