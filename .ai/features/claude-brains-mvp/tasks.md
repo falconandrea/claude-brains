@@ -120,28 +120,29 @@ OpenCode (and Codex where the Codex/OpenCode target depends on it):
 
 ## T4 — Role definitions
 
-Progress 2026-12-06 (uncommitted): five role files in `agents/`, installer
-links them into `~/.claude/agents/` and generates per-role settings, tests added
-(`npm test` 37/37). Probes (haiku, `claude -p --agent`): symlinked agent files
-are discovered; `tools: Skill(name)` does not restrict listing or invocation;
-`--settings` with `skillOverrides: off` hides skills; `permissions.deny` does
-not hide them. Applied on the real home 2026-12-06 (`--apply --with-agents-skills`, doctor clean).
-AC-9 print-mode verified for `reviewer` and `developer-laravel` (`claude -p
---agent <role> --settings ...`, init event: catalog skills visible equal the
-role list, reviewer has no Edit/Write/NotebookEdit; non-catalog built-ins and
-plugins stay visible). OpenCode target implemented (uncommitted): probes on 2.4.3 showed symlinked
-agent files load, Claude-only keys (`skills`, `disallowedTools`) are ignored, a
-string `tools:` makes the agent be dropped, and `permissions` lists are read
-(last match wins). `scripts/generate-opencode-agents.mjs` writes
-`opencode/agents/`; installer flag `--with-opencode-agents`; `npm test` 39/39.
-Not yet applied to the real home; live OpenCode session check (Tab list, skills
-shown, reviewer cannot edit) is open. Open:
-interactive AC-9 check in a real TTY (the user will try it next, after `--apply`:
-start each role with `claude --agent <role> --settings ...` and confirm only its
-skills are listed), the OpenCode target (D1 amendment approved 2026-12-06; generated variants
-live in the repo and are symlinked behind an off-by-default flag, pending
-probes of symlinked agent files, Claude-only frontmatter and `permissions`), and `permissions.deny` as an invocation block
-(untested).
+Progress 2026-12-06 (commit 3a1ad1a, not pushed): done for Claude Code and
+OpenCode, applied to the real home with
+`--apply --with-agents-skills --with-opencode-agents` (doctor clean).
+- Roles: five files in `agents/`; the installer links them into
+  `~/.claude/agents/` and writes `~/.claude-brains/roles/<role>.settings.json`
+  (`skillOverrides: off` for every other catalog skill). `npm test` 39/39.
+- Probes (haiku, `claude -p --agent`): symlinked agent files are discovered;
+  `tools: Skill(name)` does not restrict listing or invocation;
+  `--settings` with `skillOverrides` hides skills; `permissions.deny` does not
+  hide them (invocation block untested).
+- AC-9, Claude Code: verified in print mode for `reviewer` and
+  `developer-laravel`, and interactively for `reviewer` (only its three catalog
+  skills listed; built-ins and plugins stay visible).
+- OpenCode (2.4.3 probes): symlinked agent files load, Claude-only keys are
+  ignored, a string `tools:` drops the agent, `permissions` lists are read (last
+  match wins). `scripts/generate-opencode-agents.mjs` writes `opencode/agents/`
+  (a test guards drift); flag `--with-opencode-agents`, off by default.
+- OpenCode live: roles show in `/agents`; Tab did not cycle. Source says Tab
+  cycles every non-subagent, non-hidden agent, so likely the TUI was open
+  before `--apply`; retry after a restart.
+- Still open: interactive AC-9 for the other roles (Claude Code) and the
+  OpenCode live check (role shows only its skills, reviewer cannot edit);
+  `permissions.deny` as an invocation block.
 
 Depends on T3. Goal: AC-9.
 
