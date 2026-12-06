@@ -1,6 +1,6 @@
 # Tasks — claude-brains MVP
 
-Spec: [spec.md](spec.md). Status: T1.1, T1.2 and T2 done (2026-12-05); T1.3 done (2026-12-06);
+Spec: [spec.md](spec.md). Status: T1.1, T1.2 and T2 done (2026-12-05); T1.3 done (2026-12-06); T1.5 done (2026-12-06);
 the rest is open. Commit and push only when the user asks.
 
 Order: T1 first. T2 depends on T1.1 and should finish before T1.3. T3 can run
@@ -57,6 +57,8 @@ into the old checkout.
 - T1.5 Propose the change to `~/.claude/CLAUDE.md`, section "Skills and
   workflows": point to `~/dev/claude-brains` and its installer. Show the exact
   diff and wait for explicit approval; do not edit the file before. Verify AC-7.
+  Done 2026-12-06: diff shown, approved and applied; no `agent-brains` left in
+  `~/.claude/CLAUDE.md`.
 - T1.6 First adapt `extra/skills/update-skills`, which still calls `setup.sh`
   (not ported, D11): replace that check with the new installer's `--doctor`
   on a fixture home. Then check `npx skills update <name>` from the new repo on one lock-managed

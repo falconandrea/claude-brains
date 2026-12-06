@@ -70,33 +70,23 @@ comm -23 /tmp/a.txt /tmp/p.txt   # installed but unprofiled (orphans)
 comm -13 /tmp/a.txt /tmp/p.txt   # profiled but not installed (broken manifest)
 ```
 
-The second direction is the dangerous one: `setup.sh` warns and skips missing
-skills instead of failing, so a typo'd or stale entry silently ships less than
-the manifest promises.
+The second direction is the dangerous one: a typo'd or stale manifest entry
+silently ships less than the manifest promises.
 
-This skill lives in `extra/skills/` on purpose: it maintains this repo's canonical store and never ships to scaffolded projects (nothing in `extra/` is profiled or symlinked by `setup.sh`).
+This skill lives in `extra/skills/` on purpose: it maintains this repo's canonical store and never ships to scaffolded projects (nothing in `extra/` is profiled or linked by the installer).
 
-d. **Smoke test** (fail-fast — run for `common`, `frontend`, and the affected stack profiles, at minimum `laravel` and `nextjs`):
+d. **Installer smoke test** (fail-fast, on a fixture home, never the real one):
 
 ```bash
-failed=0
-for p in common frontend laravel nextjs; do
-    TMP=$(mktemp -d)
-    OUT=$(./setup.sh "$TMP" "$p" 2>&1); RC=$?
-    rm -rf "$TMP"
-    if [ "$RC" -ne 0 ] || echo "$OUT" | grep -q "⚠️"; then
-        echo "FAIL $p:"; echo "$OUT"
-        failed=1
-    else
-        echo "PASS $p"
-    fi
-done
-exit "$failed"
+TMP=$(mktemp -d)
+OUT=$(./install-global-skills.sh --home "$TMP" --apply 2>&1) || { echo "FAIL apply:"; echo "$OUT"; rm -rf "$TMP"; exit 1; }
+echo "$OUT" | grep -q "RESULT: COMPLETE" || { echo "FAIL apply:"; echo "$OUT"; rm -rf "$TMP"; exit 1; }
+./install-global-skills.sh --home "$TMP" --doctor || { echo "FAIL doctor"; rm -rf "$TMP"; exit 1; }
+rm -rf "$TMP"
+echo PASS
 ```
 
-`setup.sh` exits 0 even when it skips missing skills, so the `⚠️` grep is the
-only real failure signal there; the `RC` check catches hard errors (unknown
-profile, missing manifest). The loop exits non-zero if any profile fails. Any
+`--apply` must end with `RESULT: COMPLETE` and `--doctor` must exit 0. Any
 FAIL blocks the report until fixed.
 
 ### 6. Report and ask
