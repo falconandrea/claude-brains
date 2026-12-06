@@ -90,6 +90,8 @@ Goal: AC-5. Done: 11 files edited, structural test added; the diff against
 
 ## T3 — Verify unchecked facts (research)
 
+Done 2026-12-06: see `research.md` (includes the live `claude --agent` test).
+
 Goal: AC-8. Brief, primary sources only (official Claude Code, OpenCode and
 Codex documentation). Output: `.ai/features/claude-brains-mvp/research.md`,
 each fact marked verified or unverified. Use one agent at most.

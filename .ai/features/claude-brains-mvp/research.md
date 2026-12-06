@@ -107,3 +107,22 @@ Evidence-based:
 - Codex: custom agents are TOML in `~/.codex/agents/`, skills inherit and can only be denied, so a per-role allowlist is not supported; outside MVP scope (D1).
 - Hooks differ per harness (Claude Code config, OpenCode code plugins, Codex `hooks.json`); a shared hook set is not portable.
 - Not verified here: live behavior of any harness (no session was driven). All checks of AC-9 remain open.
+
+## Live test: `claude --agent` with `skills:` (2026-12-06)
+
+Local evidence, Claude Code 2.1.332, `claude -p --agent probe` in a throwaway
+project with a haiku agent declaring `skills: [karpathy-guidelines]`. Tested in
+print mode only; interactive mode was not tested. The answers come from the
+model's own report of its context, not from a transcript dump.
+
+- With `disallowedTools: Skill`: the agent reported no Skill tool, no skill
+  listing and no `karpathy-guidelines` text. VERIFIED that `disallowedTools`
+  applies to the main-session agent.
+- Without `disallowedTools`: the agent reported the Skill tool and a listing of
+  about 89 skills, with only the one-line description of `karpathy-guidelines`
+  and not its full text. So `skills:` did NOT inject the full content when the
+  agent runs as the main session.
+- Inference: for `claude --agent` roles, `skills:` preloading cannot be relied
+  on. A role must either name its skills in its prompt for the Skill tool, or
+  be restricted with `disallowedTools`/`skillOverrides`. This closes the open
+  point of Q2 for print mode; confirm once in an interactive session in T4.
