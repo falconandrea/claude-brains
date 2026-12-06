@@ -1,7 +1,7 @@
 # Tasks — claude-brains MVP
 
-Spec: [spec.md](spec.md). Status: T1.1, T1.2 and T2 done (2026-12-05); the rest
-is open. Commit and push only when the user asks.
+Spec: [spec.md](spec.md). Status: T1.1, T1.2 and T2 done (2026-12-05); T1.3 done (2026-12-06);
+the rest is open. Commit and push only when the user asks.
 
 Order: T1 first. T2 depends on T1.1 and should finish before T1.3. T3 can run
 in parallel with T1.1–T1.2. T4 depends on T3. T5 depends on T1.3.
@@ -23,7 +23,8 @@ into the old checkout.
   `--doctor`, `--rollback`, `--home DIR` for fixtures. Add a minimal
   `package.json` (`"type": "module"`, `test` script). Verify AC-2 on a fixture
   home, then run the preview on the real home (read-only) and review it.
-- T1.1, T1.2: done.
+- T1.1, T1.2: done. T1.3: done 2026-12-06 (new `--apply --with-agents-skills`
+  COMPLETE, doctor clean, no link into the old checkout).
 - T1.3 Cutover, only with the user's go-ahead and with no other Claude Code,
   Codex or OpenCode session open:
   1. Save a copy of `~/.agents/.agent-brains-global-manifest` outside the
@@ -43,6 +44,16 @@ into the old checkout.
   into the old checkout remain. Keep a per-project record. Never bulk-edit.
   The inventory comes from the private file in the old repo and is not copied
   here. Verify AC-6.
+  Progress 2026-12-06: partially done. Consumers with live links or live
+  instructions were migrated except those the user postponed or excluded;
+  the remaining consumers are tracked outside this repository. Changes are
+  left staged and uncommitted in each project. Consumer text uses neutral
+  wording ("global skill catalog installed on each machine") and names neither
+  the old nor this repository while this one is private. T1.6 stays blocked
+  until no consumer still links into the old checkout.
+  Later (after T4): adopt the catalog in new projects that have no setup yet;
+  the MVP has no `setup-project` command, so decide then whether one is needed
+  (T4 already says to ask before adding it).
 - T1.5 Propose the change to `~/.claude/CLAUDE.md`, section "Skills and
   workflows": point to `~/dev/claude-brains` and its installer. Show the exact
   diff and wait for explicit approval; do not edit the file before. Verify AC-7.
@@ -91,7 +102,11 @@ OpenCode (and Codex where the Codex/OpenCode target depends on it):
 - Subagents: how they are defined and invoked.
 - Hooks: whether they exist, and how they are configured.
 - Skills: discovery paths and whether `~/.agents/skills` is read, as the old
-  README states.
+  README states. Observed 2026-12-06 after the cutover: with the 67 links in
+  `~/.agents/skills`, typing `/spec` or `$spec` in OpenCode shows no skill
+  (Codex does show `$spec-and-tasks`). Find out whether OpenCode lists skills
+  through slash/`$` completion at all, or only through its skill tool, and
+  which directories it scans.
 - The exact list of claims to check is taken from the old README and migration
   plan, plus the user's own list at the start of the task.
 
@@ -105,6 +120,11 @@ Depends on T3. Goal: AC-9.
   list. Decide how the old workflow skills (`laravel`, `nextjs`, `astro`,
   `spec-and-tasks`) relate to the roles.
 - Extend the installer to link the role files, with tests.
+- Add an optional OpenCode target to the installer (flag, off by default),
+  based on the T3 findings: skill links in the path OpenCode really scans, and
+  the role files as OpenCode agents (the Tab-selectable laravel/astro/nextjs
+  agents lost at the T1.3 cutover, see D1, which excluded the old adapters).
+  Needs a spec update to D1 first, with the user's approval.
 - If T3 shows roles cannot load the right skills, propose a `setup-project`
   command and ask before adding it.
 - Verify in a real session that each role shows only its own skills.
