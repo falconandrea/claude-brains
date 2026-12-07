@@ -54,6 +54,16 @@ into the old checkout.
   Later (after T4): adopt the catalog in new projects that have no setup yet;
   the MVP has no `setup-project` command, so decide then whether one is needed
   (T4 already says to ask before adding it).
+  Progress 2026-12-07: the last consumer with links into the old checkout was
+  unlinked with the old `unlink.sh`; no link into it remains under the home or
+  the projects. Two existing projects adopted the catalog by hand: global
+  skills need no project links, and Claude Code reads `AGENTS.md` directly
+  when no `CLAUDE.md` exists (research Q4), so adoption was only an `AGENTS.md`
+  edit (workflow skill names: `/feature` -> `/spec-and-tasks`, `diagnose` ->
+  `diagnosing-bugs`; neutral shared-skills wording). Consumers that cited the
+  renamed `simplify`/`code-review` skills were updated. Decision: no
+  `setup-project` command; `setup` covers greenfield projects. T1.4 is closed
+  apart from consumers the user excluded.
 - T1.5 Propose the change to `~/.claude/CLAUDE.md`, section "Skills and
   workflows": point to `~/dev/claude-brains` and its installer. Show the exact
   diff and wait for explicit approval; do not edit the file before. Verify AC-7.
