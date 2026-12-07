@@ -199,6 +199,19 @@ Depends on T1.3. Goal: AC-10.
 
 Depends on T1.6 (migration closed) and on the user's decision to publish.
 
+Progress 2026-12-08 (partial, done ahead of any decision to publish):
+- Done: `.tokensave/` ignored; references to the earlier catalog and local
+  paths generalized; tree searched for project names (none, also in history);
+  `THIRD_PARTY_NOTICES.md` lists source, licence and holder for each
+  third-party skill (52 verified upstream origins).
+- Decided by the user: existing git history stays as pushed.
+- Before publication, remove from the repository (catalog, lock, profiles,
+  roles, `update-upstream-skills.sh`; keep using them through a global install
+  from upstream where available): `better-auth-best-practices` and
+  `next-best-practices` (no licence upstream), `react-doctor` (Modified MIT
+  restricting use as AI pipeline input), `pagespeed-optimizer` (source not
+  found). `long-horizon-brief` is treated as the user's own work.
+
 - Remove or generalize references to the earlier catalog (and to the frozen tag and
   commit) from `AGENTS.md`, `spec.md`, `tasks.md` and
   `grill-checkpoint.md`. The migration tasks T1.1–T1.6 are history by then:

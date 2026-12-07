@@ -24,7 +24,7 @@ links point to this repository.
 | Interview record behind the spec | `.ai/features/claude-brains-mvp/grill-checkpoint.md` |
 | Stable repository policy | this file |
 | Skill provenance (upstream skills) | `skills-lock.json` |
-| Skill licences | the LICENSE file inside each skill folder; repo content: root `LICENSE` (MIT) |
+| Skill licences | `THIRD_PARTY_NOTICES.md` (source, licence, holder per third-party skill); repo content: root `LICENSE` (MIT) |
 
 ## Stable directives
 
