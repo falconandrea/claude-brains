@@ -10,7 +10,7 @@ Local versions: Claude Code 2.1.332, OpenCode v2.4.3 (latest tag v2.4.5), Codex 
 Note: opencode.ai/docs now documents OpenCode V2 (`plugins`, `permissions` arrays);
 the old V1 docs are under opencode.ai/v1/docs. Local OpenCode is V2.
 
-## Claims taken from the old README (agent-brains, tag pi-final)
+## Claims taken from the old README (earlier catalog, final tag)
 
 | # | Old claim | Result |
 |---|---|---|

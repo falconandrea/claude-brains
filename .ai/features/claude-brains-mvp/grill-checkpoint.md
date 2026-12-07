@@ -1,8 +1,8 @@
 # Grill checkpoint — claude-brains MVP
 
 ## Scope
-Define the MVP spec of `claude-brains`, the successor of `~/dev/agent-brains`
-(frozen, tag `pi-final`, last commit `cd1a03b`): a shared catalog of skills,
+Define the MVP spec of `claude-brains`, the successor of the earlier catalog
+(frozen at its final tag): a shared catalog of skills,
 profiles and project templates built around Claude Code.
 Outputs (only after explicit approval): `AGENTS.md`, `CLAUDE.md`, spec.
 Non-goals: no implementation, no commit/push, no edits to the old repo
@@ -18,14 +18,14 @@ subagents, hooks and skills.
   `extra/skills/` (humanizer, ponytail-review, solution-capture, test-review,
   update-skills), 13 profiles in `profiles/*.list` (`@include` syntax),
   `skills-lock.json` (version 1, source + skillPath + computedHash), 14 skills
-  with `metadata.management: local`. (`~/dev/agent-brains`)
+  with `metadata.management: local`. (the earlier catalog)
 - [verified] Licenses sit inside skill folders (LICENSE / LICENSE.txt /
   LICENSE.obra in 14 skills); no root-level license/provenance file.
 - [verified] Old installer `install-global-skills.sh` has `--apply`,
   `--rollback`, `--doctor`, preview by default, `--update-upstream`
   (compat). Rollback removes only recorded links still pointing into the old
   checkout. (`install-global-skills.sh:24-49`)
-- [verified] Manifest `~/.agents/.agent-brains-global-manifest` has 142 entries:
+- [verified] The old global manifest has 142 entries:
   67 `.agents/skills/*` (Codex/OpenCode), 67 `.claude/skills/*` (Claude Code),
   8 `.config/opencode/*` (1 command + 7 agents). Rollback is all-or-nothing per
   manifest: it would also remove the Codex/OpenCode links and adapters.
@@ -202,8 +202,8 @@ subagents, hooks and skills.
   project `.claude/`.
 - Option C: port all three scripts unchanged.
 - Chosen: A. Port `templates/` + slim scaffold; setup.sh/unlink.sh not ported.
-  Per consumer (one at a time, never bulk): verify discovery, fix agent-brains
-  references, run the OLD `unlink.sh` only where links into the old checkout
+  Per consumer (one at a time, never bulk): verify discovery, fix references to the
+  earlier catalog, run the OLD `unlink.sh` only where links into the old checkout
   remain. B (`setup-project`) only if research shows role agents cannot load
   the right skills.
 

@@ -7,13 +7,13 @@ Task list: [tasks.md](tasks.md).
 ## Goal
 
 Rebuild the shared catalog of skills, role definitions and project templates
-around Claude Code, replacing `~/dev/agent-brains` (frozen at tag `pi-final`,
-commit `cd1a03b`) as the live source for global links, and give corrections to
-skills a clean place to go again.
+around Claude Code, replacing the earlier catalog (frozen at its final tag) as
+the live source for global links, and give corrections to skills a clean place
+to go again.
 
 ## Context
 
-- `agent-brains` holds 67 skills (`.agents/skills/`), 4 manual extras
+- The earlier catalog holds 67 skills (`.agents/skills/`), 4 manual extras
   (`extra/skills/`: humanizer, ponytail-review, test-review, update-skills;
   `solution-capture` is a regular skill in `.agents/skills/`), 13 profiles (`profiles/*.list`), `skills-lock.json` and
   per-skill licences. It also holds a Pi workflow engine and OpenCode adapters,
@@ -21,11 +21,11 @@ skills a clean place to go again.
 - Its installer (`install-global-skills.sh`) links skills into
   `~/.agents/skills` (Codex, OpenCode) and `~/.claude/skills` (Claude Code), and
   OpenCode adapters into `~/.config/opencode/`, recording 142 entries in
-  `~/.agents/.agent-brains-global-manifest`. It has `--apply`, `--rollback`
+  the old global manifest. It has `--apply`, `--rollback`
   and `--doctor`; the default is a read-only preview. Rollback acts on the whole
   manifest, so it also removes the OpenCode links.
 - Global links, consumer projects and `~/.claude/CLAUDE.md` still point to
-  `agent-brains`.
+  the earlier catalog.
 
 ## Decisions
 
@@ -62,7 +62,7 @@ command (unless T3 requires it).
 ## Target layout (to confirm in T1)
 
 ```
-.agents/skills/<name>/   skills (same layout as agent-brains; npx skills needs it)
+.agents/skills/<name>/   skills (same layout as the earlier catalog; npx skills needs it)
 extra/skills/            manual extras
 profiles/*.list          copied, reinterpreted as role/stack skill sets after T3
 agents/                  role definitions (T4)
@@ -82,7 +82,7 @@ checkable.
 ## Acceptance criteria
 
 - AC-1 Catalog parity: every skill, extra, profile, licence and the lock from
-  `agent-brains` at tag `pi-final` exists here, byte-identical, except files
+  the earlier catalog at its final tag exists here, byte-identical, except files
   changed by T2. Verified by a hash comparison listing each difference.
 - AC-2 Installer: the preview writes nothing; `--apply` links skills into
   `~/.claude/skills` and ends with an explicit COMPLETE or INCOMPLETE verdict;
@@ -90,7 +90,7 @@ checkable.
   that still point into this repository. All verified on a fixture home with
   `node --test`; conflicts never overwrite existing files.
 - AC-3 Cutover: after T1, no link in `~/.claude/skills` or `~/.agents/skills`
-  resolves inside `~/dev/agent-brains`, and the old manifest has no remaining
+  resolves inside the earlier catalog, and the old manifest has no remaining
   entries.
 - AC-4 Upstream updates: `npx skills update <name>` runs from this repository
   on one test skill with a clean working tree, and the diff is reviewable.
@@ -114,12 +114,12 @@ checkable.
 ## Assumptions and open points
 
 - The repository may become public. The private consumer inventory stays out
-  of it from the start, and references to `agent-brains` are scrubbed in T6
+  of it from the start, and references to the earlier catalog are scrubbed in T6
   before any publication.
 - T3 may change T4, and the `setup-project` question in D11.
 - Whether Claude Code reads `AGENTS.md` directly is unverified here; the
   `CLAUDE.md` import (`@AGENTS.md`) stays until T3 settles it.
-- Skills named in `agent-brains` as workflows (`laravel`, `nextjs`, `astro`,
+- Skills named in the earlier catalog as workflows (`laravel`, `nextjs`, `astro`,
   `spec-and-tasks`) and their relation to the role definitions is settled in T4.
 
 ## Roadmap after the MVP

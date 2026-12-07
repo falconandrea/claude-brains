@@ -6,12 +6,12 @@ the rest is open. Commit and push only when the user asks.
 Order: T1 first. T2 depends on T1.1 and should finish before T1.3. T3 can run
 in parallel with T1.1–T1.2. T4 depends on T3. T5 depends on T1.3.
 
-## T1 — Migration from agent-brains
+## T1 — Migration from the earlier catalog
 
 Goal: claude-brains becomes the live source for global links, with no link left
 into the old checkout.
 
-- T1.1 Copy the catalog from tag `pi-final` of `~/dev/agent-brains`, read-only
+- T1.1 Copy the catalog from the final tag of the earlier catalog, read-only
   on the old repo (for example `git archive` of the listed paths, so
   `node_modules` and the Pi engine are not copied): `.agents/skills/` and
   `.agents/AGENTS.md` (not `.agents/workflows/`), `extra/skills/`,
@@ -27,7 +27,7 @@ into the old checkout.
   COMPLETE, doctor clean, no link into the old checkout).
 - T1.3 Cutover, only with the user's go-ahead and with no other Claude Code,
   Codex or OpenCode session open:
-  1. Save a copy of `~/.agents/.agent-brains-global-manifest` outside the
+  1. Save a copy of the old global manifest outside the
      repository.
   2. Run the old `./install-global-skills.sh --doctor`, then the old
      `./install-global-skills.sh --rollback` (the mode exists: it is in the
@@ -39,7 +39,7 @@ into the old checkout.
   The old repo stays as the recovery path: if the new `--apply` is INCOMPLETE,
   fix the cause and rerun; if needed, the old `--apply` restores the old state.
 - T1.4 Consumer projects, one at a time, each with explicit go-ahead. For each:
-  check that skills are discovered, fix references to `agent-brains` in
+  check that skills are discovered, fix references to the earlier catalog in
   `AGENTS.md` and `CLAUDE.md`, and run the OLD `unlink.sh` only where links
   into the old checkout remain. Keep a per-project record. Never bulk-edit.
   The inventory comes from the private file in the old repo and is not copied
@@ -65,9 +65,9 @@ into the old checkout.
   `setup-project` command; `setup` covers greenfield projects. T1.4 is closed
   apart from consumers the user excluded.
 - T1.5 Propose the change to `~/.claude/CLAUDE.md`, section "Skills and
-  workflows": point to `~/dev/claude-brains` and its installer. Show the exact
+  workflows": point to this repository and its installer. Show the exact
   diff and wait for explicit approval; do not edit the file before. Verify AC-7.
-  Done 2026-12-06: diff shown, approved and applied; no `agent-brains` left in
+  Done 2026-12-06: diff shown, approved and applied; no reference to the earlier catalog left in
   `~/.claude/CLAUDE.md`.
 - T1.6 First adapt `extra/skills/update-skills`, which still calls `setup.sh`
   (not ported, D11): replace that check with the new installer's `--doctor`
@@ -81,10 +81,10 @@ into the old checkout.
 
 ## T2 — Remove Pi references from the copied skills
 
-Goal: AC-5. Done: 11 files edited, structural test added; the diff against
-`pi-final` is the difference between the copy commit and the T2 commit.
+Goal: AC-5. Done: 11 files edited, structural test added; the diff
+against the earlier catalog is the difference between the copy commit and the T2 commit.
 
-- Start from the hits found in `agent-brains`: `spec-and-tasks` (description
+- Start from the hits found in the earlier catalog: `spec-and-tasks` (description
   cites Pi's `/feature`), `setup`, `code-review`, `tdd`, `to-spec`,
   `to-tickets`, `grill-with-docs` (including `evals/README.md`), `nextjs`,
   `astro`, `laravel`, `volt-development`, `pest-testing`, `context-audit`
@@ -199,7 +199,7 @@ Depends on T1.3. Goal: AC-10.
 
 Depends on T1.6 (migration closed) and on the user's decision to publish.
 
-- Remove or generalize references to `agent-brains` (and to the frozen tag and
+- Remove or generalize references to the earlier catalog (and to the frozen tag and
   commit) from `AGENTS.md`, `spec.md`, `tasks.md` and
   `grill-checkpoint.md`. The migration tasks T1.1–T1.6 are history by then:
   archive or delete them rather than leaving instructions that point to a
