@@ -7,7 +7,7 @@ permissions:
     resource: "*"
     effect: deny
   - action: skill
-    resource: "code-review"
+    resource: "review-codebase"
     effect: allow
   - action: skill
     resource: "security-reviewer"

@@ -118,7 +118,7 @@ OpenCode (and Codex where the Codex/OpenCode target depends on it):
 - The exact list of claims to check is taken from the old README and migration
   plan, plus the user's own list at the start of the task.
 
-## T4 — Role definitions
+## T4 — Role definitions (done 2026-12-07)
 
 Progress 2026-12-06 (commit 3a1ad1a, not pushed): done for Claude Code and
 OpenCode, applied to the real home with
@@ -140,9 +140,16 @@ OpenCode, applied to the real home with
 - OpenCode live: roles show in `/agents`; Tab did not cycle. Source says Tab
   cycles every non-subagent, non-hidden agent, so likely the TUI was open
   before `--apply`; retry after a restart.
-- Still open: interactive AC-9 for the other roles (Claude Code) and the
-  OpenCode live check (role shows only its skills, reviewer cannot edit);
-  `permissions.deny` as an invocation block.
+- Closed 2026-12-07: AC-9 in print mode (haiku) for `planner`,
+  `developer-astro` and `developer-nextjs`: each lists exactly its catalog
+  skills plus built-ins and plugins. `permissions.deny: ["Skill(x)"]` blocks
+  invocation ("Skill execution blocked by permission rules") but does not hide
+  the skill. OpenCode (`opencode run --agent reviewer`, free model): skill
+  tool lists only the three reviewer skills; no write/edit tool is exposed.
+  Known limit, both harnesses: the reviewer keeps shell access (needed for
+  tests and git), so it can still write files through the shell.
+- OpenCode live: confirmed by the user 2026-12-07; roles cycle with Shift+Tab
+  (not Tab) in OpenCode 2.4.3.
 
 Depends on T3. Goal: AC-9.
 
@@ -161,7 +168,13 @@ Depends on T3. Goal: AC-9.
   command and ask before adding it.
 - Verify in a real session that each role shows only its own skills.
 
-## T5 — Overlap audit with Claude Code built-ins
+## T5 — Overlap audit with Claude Code built-ins (done 2026-12-07)
+
+Done 2026-12-07: table in [overlap-audit.md](overlap-audit.md). The two
+skills that shadowed bundled ones were renamed with the user's approval:
+`simplify` -> `cleanup`, `code-review` -> `review-codebase`. Apply does not
+prune obsolete links, so the real home needs `--rollback` then `--apply`
+(tested on a fixture home).
 
 Depends on T1.3. Goal: AC-10.
 

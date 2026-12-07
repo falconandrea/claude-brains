@@ -1,5 +1,5 @@
 ---
-name: simplify
+name: cleanup
 description: Fast, mechanical single-pass code cleanup. Runs formatters, removes unused code/imports, prunes AI comment noise, and verifies tests remain green.
 ---
 
@@ -9,7 +9,7 @@ Use this skill immediately after implementing a feature or completing a set of t
 
 ## Guidelines & Process
 
-When this skill is invoked (e.g., via `/simplify` or on demand), execute the following steps in a single, fast pass over the changed files (or git diff):
+When this skill is invoked (e.g., via `/cleanup` or on demand), execute the following steps in a single, fast pass over the changed files (or git diff):
 
 ### 1. Mechanical Lint & Format
 *   Detect formatting/linting tooling in the project (e.g., look for `pint`, `eslint`, `prettier`, `typescript` in `composer.json` or `package.json`).

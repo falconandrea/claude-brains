@@ -69,7 +69,7 @@ Skills outside the catalog (built-ins, plugins, `diagnose`) stay visible.
 
 OpenCode: `opencode/agents/*.md` are generated from `agents/` with
 `node scripts/generate-opencode-agents.mjs` (a test fails when they drift;
-never edit them by hand). They become Tab-selectable agents with skills limited
+never edit them by hand). They become agents selectable with Shift+Tab with skills limited
 through `permissions`. The installer links them only with
 `--with-opencode-agents` (off by default).
 

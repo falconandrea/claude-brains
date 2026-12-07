@@ -11,7 +11,7 @@ solution-capture
 
 # Engineering-process & knowledge skills.
 diagnosing-bugs
-code-review
+review-codebase
 lessons-gardener
 progress-gardener
 context-audit
@@ -34,6 +34,6 @@ to-tickets
 to-spec
 verification-before-completion
 product-thinking
-simplify
+cleanup
 resolving-merge-conflicts
 writing-for-agents

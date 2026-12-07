@@ -2,7 +2,7 @@
 name: reviewer
 description: Review role. Use only when the user explicitly asks for a review; never delegate to it automatically. Reports findings and never edits code.
 skills:
-  - code-review
+  - review-codebase
   - security-reviewer
   - verification-before-completion
 disallowedTools: Edit, Write, NotebookEdit
