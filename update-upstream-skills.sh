@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # update-upstream-skills.sh — download/update helper for a SELECTED subset of
 # upstream-managed skills (the ones this script lists, all in skills-lock.json).
-# This operates in the agent-brains checkout, not in a user's global or
+# This operates in this checkout, not in a user's global or
 # project-local skill directories. Review each resulting repository diff.
 #
 # This is NOT the complete skill inventory: many skills under .agents/skills/

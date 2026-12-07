@@ -7,13 +7,13 @@
 ## What this repository is
 
 `claude-brains` is the shared catalog of skills, role definitions and project
-templates built around Claude Code. It succeeds `agent-brains` (frozen, tag
-`pi-final`, last commit `cd1a03b`), which was built around the Pi harness.
-Claude Code is the primary harness; Codex and OpenCode are secondary and only
-receive skill links through an optional installer target.
+templates built around Claude Code. It succeeds an earlier catalog built
+around the Pi harness. Claude Code is the primary harness; Codex and OpenCode
+are secondary and only receive skill links through an optional installer
+target.
 
-Status: pre-MVP. Until the migration task (T1) is complete, the live global
-links still point to `agent-brains`.
+Status: the migration from the earlier catalog (T1) is closed; the live global
+links point to this repository.
 
 ## Fact ownership
 
@@ -37,15 +37,12 @@ links still point to `agent-brains`.
 - Consumer repositories are migrated **one at a time**. Never bulk-edit
   consumer `.ai`, `.agents` or `.claude` content from here, and remove only
   links whose resolved destination is inside the repository that owns them.
-- `~/dev/agent-brains` is read-only history. Do not edit it; it is the recovery
-  path until the migration closes.
 - Global configuration (`~/.claude/CLAUDE.md`, `~/.claude/settings.json`,
   anything under `~/.claude` that is not an installer-managed link) is changed
   only with the user's explicit approval, after showing the exact diff.
 - The private consumer inventory (project names, local paths, recovery notes)
-  stays out of this repository. The repository may become public later:
-  references to `agent-brains` are allowed only while the migration is open and
-  are removed by task T6 before publication.
+  stays out of this repository. The repository may become public later: do not
+  add personal details, local paths or the earlier catalog's name.
 - Do not copy Pi engine code, Pi workflow commands or OpenCode adapters into
   this repository.
 - Repository documentation, code comments and commit messages are written in
