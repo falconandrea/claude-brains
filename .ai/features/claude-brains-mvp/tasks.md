@@ -75,7 +75,7 @@ into the old checkout.
   skill with a clean working tree (AC-4). Only then is the migration closed
   and the old repo safe to archive (the user archives it on GitHub).
   Done 2026-12-06: `update-skills` now uses the installer `--doctor` on a fixture
-  home; AC-4 checked on `better-auth-best-practices` (the update rewrites the
+  home; AC-4 checked on `better-auth-best-practices` (since removed; the update rewrites the
   whole lockfile, so `restore-lock.mjs` restores it and keeps only that entry).
   The old repo was archived on GitHub by the user.
 
@@ -205,12 +205,16 @@ Progress 2026-12-08 (partial, done ahead of any decision to publish):
   `THIRD_PARTY_NOTICES.md` lists source, licence and holder for each
   third-party skill (52 verified upstream origins).
 - Decided by the user: existing git history stays as pushed.
-- Before publication, remove from the repository (catalog, lock, profiles,
-  roles, `update-upstream-skills.sh`; keep using them through a global install
-  from upstream where available): `better-auth-best-practices` and
-  `next-best-practices` (no licence upstream), `react-doctor` (Modified MIT
-  restricting use as AI pipeline input), `pagespeed-optimizer` (source not
-  found). `long-horizon-brief` is treated as the user's own work.
+- Done 2026-12-08: removed `better-auth-best-practices` (no licence upstream)
+  and `pagespeed-optimizer` (source not found; an alternative will be sought
+  later) from the catalog, lock, profiles and `update-upstream-skills.sh`.
+- Decided by the user: `react-doctor` stays under its Modified MIT licence
+  (text in `THIRD_PARTY_NOTICES.md`).
+- Done 2026-12-08: replaced `next-best-practices` (no licence upstream,
+  removed upstream) with `next-performance` and `next-bundle-optimizer` from
+  `vercel/next.js` (MIT); note N1 was dropped, the new skills are in the
+  lock, `update-upstream-skills.sh`, the profiles and `developer-nextjs`.
+- `long-horizon-brief` is treated as the user's own work.
 
 - Remove or generalize references to the earlier catalog (and to the frozen tag and
   commit) from `AGENTS.md`, `spec.md`, `tasks.md` and

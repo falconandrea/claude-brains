@@ -55,8 +55,8 @@ install_skill "anthropics/skills" \
 install_skill "vercel-labs/agent-skills" \
   "--skill vercel-react-best-practices --skill web-design-guidelines --skill vercel-composition-patterns"
 
-install_skill "vercel-labs/next-skills" \
-  "--skill next-best-practices"
+install_skill "vercel/next.js" \
+  "--skill next-performance --skill next-bundle-optimizer"
 
 install_skill "millionco/react-doctor" \
   "--skill react-doctor"
@@ -69,9 +69,6 @@ install_skill "wshobson/agents" \
 
 install_skill "shadcn/ui" \
   "--skill shadcn"
-
-install_skill "better-auth/skills" \
-  "--skill better-auth-best-practices"
 
 install_skill "supabase/agent-skills" \
   "--skill supabase-postgres-best-practices"

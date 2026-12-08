@@ -12,7 +12,6 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 |---|---|---|---|---|
 | `agent-readiness` | https://github.com/alfonsograziano/skills (`skills/aine-readiness-analyzer`), derived | MIT | Alfonso Graziano | verified |
 | `api-designer` | https://github.com/Jeffallan/claude-skills (`plugin/skills/api-designer`) | MIT | Not named in licence (author: Jeffallan) | verified, see note N6 |
-| `better-auth-best-practices` | https://github.com/better-auth/skills (`better-auth/best-practices/SKILL.md`) | none declared | Not stated (no LICENSE upstream) | verified, see note N1 |
 | `codebase-design` | https://github.com/mattpocock/skills (`skills/engineering/codebase-design`) | MIT | Matt Pocock | verified |
 | `diagnosing-bugs` | https://github.com/mattpocock/skills (`skills/engineering/diagnosing-bugs`) | MIT | Matt Pocock | verified |
 | `domain-modeling` | https://github.com/mattpocock/skills (`skills/engineering/domain-modeling`) | MIT | Matt Pocock | verified |
@@ -30,7 +29,8 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 | `laravel-best-practices` | https://github.com/laravel/boost (`.ai/laravel/skill/laravel-best-practices`) | MIT | Taylor Otwell | verified |
 | `laravel-permission-development` | https://github.com/spatie/laravel-permission (`resources/boost/skills/laravel-permission-development`) | MIT | Spatie bvba | verified |
 | `livewire-development` | https://github.com/laravel/boost (`.ai/livewire/*/skill/livewire-development`) | MIT | Taylor Otwell | verified |
-| `next-best-practices` | https://github.com/vercel-labs/next-skills (`skills/next-best-practices`, removed upstream) | none declared | Not stated (no LICENSE upstream) | verified, see note N1 |
+| `next-bundle-optimizer` | https://github.com/vercel/next.js (`skills/next-bundle-optimizer`) | MIT | Vercel, Inc. | verified, see note N11 |
+| `next-performance` | https://github.com/vercel/next.js (`skills/next-performance`) | MIT | Vercel, Inc. | verified, see note N11 |
 | `nodejs-backend-patterns` | https://github.com/wshobson/agents (`plugins/javascript-typescript/skills/nodejs-backend-patterns`) | MIT | Seth Hobson | verified |
 | `nodejs-best-practices` | https://github.com/vudovn/antigravity-kit (`.agents/skills/nodejs-best-practices`); redistributed via sickn33/agentic-awesome-skills | MIT | VUDOVN; Antigravity User | verified, see note N10 |
 | `pest-testing` | https://github.com/laravel/boost (`.ai/pest/{3,4}/skill/pest-testing`, removed upstream in #769) | MIT | Taylor Otwell | verified, see note N2 |
@@ -65,20 +65,11 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 
 ## Notes
 
-- **N1 - no licence upstream.** The upstream repository carries no LICENSE
-  file and no licence statement, at HEAD or (for `next-skills`) anywhere in its
-  history. Without a licence, redistribution is not permitted by default.
-  `better-auth/skills` is a separate repository from the MIT-licensed
-  `better-auth/better-auth` project; that licence is not shown to cover it.
-  `vercel-labs/next-skills` has since moved its skills to `vercel/next.js`
-  (MIT) and no longer ships `next-best-practices`. Obtain written permission,
-  or remove these two skills, before publishing this repository.
 - **N2 - removed upstream.** The skill no longer exists at upstream HEAD. The
   match was verified against the last upstream revision that contained it
   (`resolving-merge-conflicts`: identical to the revision before commit
   `daa01d8a`; `pest-testing`: matching frontmatter in laravel/boost before
-  PR #769; `next-best-practices`: identical to `vercel-labs/next-skills`
-  before commit `ae552b13`).
+  PR #769).
 - **N3 - Apache-2.0, holder not stated.** The `LICENSE.txt` shipped upstream
   (and in each skill folder here, identical) is the unfilled Apache 2.0 text
   with no copyright line. The skills are published by Anthropic in
@@ -124,6 +115,10 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
   `nodejs-best-practices`: matches the `vudovn/antigravity-kit` text with the
   `sickn33/agentic-awesome-skills` frontmatter and "When to Use" section added.
   All licences in the chain are MIT and reproduced below.
+- **N11 - MIT, 2025 notice.** `vercel/next.js` ships `license.md` (MIT,
+  "Copyright (c) 2025 Vercel, Inc."), reproduced in A22. The skills live in its
+  `skills/` folder and replace the earlier `next-best-practices` skill, which
+  was removed from the catalog because its upstream carried no licence.
 
 ## Appendix: licence texts
 
@@ -187,7 +182,7 @@ SOFTWARE.
 
 ### A3. MIT - Vercel, Inc.
 
-Applies to: `find-skills`.
+Applies to: `find-skills`. The 2025 notice for `vercel/next.js` is in A22.
 
 ```text
 MIT License
@@ -883,4 +878,32 @@ founders@million.dev.
 2. Selling the Software, or offering it to third parties as a paid, hosted, or
    managed product or service (including any commercial API or SaaS offering)
    whose value derives entirely or substantially from the Software.
+```
+
+### A22. MIT - Vercel, Inc. (vercel/next.js)
+
+Applies to: `next-bundle-optimizer`, `next-performance`.
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2025 Vercel, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```

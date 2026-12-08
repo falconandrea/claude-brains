@@ -10,7 +10,10 @@ permissions:
     resource: "nextjs"
     effect: allow
   - action: skill
-    resource: "next-best-practices"
+    resource: "next-performance"
+    effect: allow
+  - action: skill
+    resource: "next-bundle-optimizer"
     effect: allow
   - action: skill
     resource: "vercel-react-best-practices"

@@ -3,7 +3,8 @@ name: developer-nextjs
 description: Next.js developer role. Use only when the user explicitly asks for it or to implement an approved task list; never delegate to it automatically.
 skills:
   - nextjs
-  - next-best-practices
+  - next-performance
+  - next-bundle-optimizer
   - vercel-react-best-practices
   - shadcn
   - react-doctor

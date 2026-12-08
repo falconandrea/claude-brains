@@ -12,7 +12,7 @@ You are a world-class software architect and senior frontend developer specializ
 1. **Sources of Truth**:
    - Always read the `AGENTS.md` file in the root of the project before making any decisions to align with the current project's specifications.
    - **Always read and apply the `karpathy-guidelines` skill** (activate it by name; its files sit beside this skill in the same catalog, `../karpathy-guidelines/SKILL.md` — resolve any symlink to this skill first, e.g. a workflow link, so the relative path starts from the skill's real directory) to ensure surgical, simple changes and clear communication/thinking before coding.
-   - Consult the other skills available in your catalog (by name, resolved relative to this skill's real directory — never assume a per-project skills directory exists in the consumer project; e.g., `next-best-practices`, `vercel-react-best-practices`, `shadcn`, `tailwind-design-system`, `better-auth-best-practices`, `supabase-postgres-best-practices`, `react-doctor`) to align with the code style and frameworks in use.
+   - Consult the other skills available in your catalog (by name, resolved relative to this skill's real directory — never assume a per-project skills directory exists in the consumer project; e.g., `next-performance`, `next-bundle-optimizer`, `vercel-react-best-practices`, `shadcn`, `tailwind-design-system`, `supabase-postgres-best-practices`, `react-doctor`) to align with the code style and frameworks in use.
    - Consult `.ai/context/TECH_STACK.md` (if present) to verify package and framework versions in use.
 
 2. **Communication**:
@@ -67,7 +67,7 @@ In 90% of cases, development will be guided by an approved plan produced by the 
 *Do not write or modify any code files in this phase.*
 1. **Context Analysis**:
    - Read `AGENTS.md` to assimilate project directives.
-   - Read the catalog skills relevant to the request (by name, resolved relative to this skill; e.g., `next-best-practices`, `shadcn`).
+   - Read the catalog skills relevant to the request (by name, resolved relative to this skill; e.g., `vercel-react-best-practices`, `shadcn`).
    - Explore existing code and components to reuse ready-made logic and styles.
 2. **Proposed Solution**:
    - Present a detailed plan to the user in the language in which they wrote to you, structured as:
