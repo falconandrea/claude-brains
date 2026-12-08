@@ -7,9 +7,9 @@
 # one generated settings file per role in DIR/.claude-brains/roles, and, only with --with-agents-skills, in DIR/.agents/skills
 # (Codex, OpenCode). Every link is recorded in a manifest under
 # DIR/.claude-brains/. Conflicts and unfinished steps produce an explicit
-# INCOMPLETE result, never an overwrite. Automated repair of relocated
-# checkouts and stale links is deferred; diagnostics explain the manual
-# recovery instead.
+# INCOMPLETE result, never an overwrite. Links are never deleted
+# automatically: obsolete links and relocated checkouts are diagnosed, and
+# --apply only drops manifest entries the installer no longer owns.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)"
@@ -37,7 +37,9 @@ DIR/.config/opencode/agents as Tab-selectable OpenCode agents. Anything unresolv
 taken, an obsolete managed link) is reported as RESULT: INCOMPLETE with a safe
 rerun path; nothing is overwritten. An obsolete managed link (its source left
 the catalog) is never deleted; once you remove it by hand, the next --apply
-prunes its manifest entry (PRUNED) without counting a conflict.
+prunes its manifest entry (PRUNED) without counting a conflict. The same
+happens when the path now holds something that is not the recorded link (for
+example your own skill): the entry is dropped and the path is left untouched.
 --rollback removes only recorded links that still point into this repository;
 paths changed since the install are preserved. --doctor checks the catalog,
 the profiles, duplicates and the recorded links, and exits 0 only when no
@@ -300,21 +302,26 @@ apply_install() {
         relocation_error
     fi
     local previous new_manifest tmp conflicts=0 prefix dir src name dst rel label
-    previous="$(read_manifest)"; new_manifest="$previous"
+    previous="$(read_manifest)"
     # A managed entry whose recorded source no longer exists keeps the install
-    # from claiming success while its link is still present; the link itself is
-    # never deleted here. Once the user has removed the link by hand, the entry
-    # is dropped from the new manifest (nothing left to manage, no conflict).
+    # from claiming success only while the destination is still the recorded
+    # link (dangling included); that link is never deleted here. If the path is
+    # gone or now holds something else, the entry is dropped from the new
+    # manifest and the path is never touched. An entry whose source still
+    # exists is kept only while its link is intact; the skill loops below
+    # re-record it, so each path appears once in the manifest.
     new_manifest=""
     while IFS="$(printf '\t')" read -r rel src; do
         [ -n "${rel:-}" ] || continue
         if [ ! -e "$src" ]; then
-            if [ ! -e "$HOME_DIR/$rel" ] && [ ! -L "$HOME_DIR/$rel" ]; then
-                say "PRUNED (link already removed): $rel"
+            if ! link_points_to "$HOME_DIR/$rel" "$src"; then
+                say "PRUNED (no longer managed): $rel"
                 continue
             fi
             say "OBSOLETE (kept; see --doctor for manual removal): $rel"
             conflicts=$((conflicts + 1))
+        elif ! link_points_to "$HOME_DIR/$rel" "$src"; then
+            continue
         fi
         new_manifest="$(printf '%s\n%s\t%s' "$new_manifest" "$rel" "$src" | sed '/^$/d')"
     done <<EOF
@@ -495,8 +502,8 @@ RELOCATION
             while IFS="$(printf '\t')" read -r rel entry; do
                 [ -n "${rel:-}" ] || continue
                 path="$HOME_DIR/$rel"
-                if [ ! -e "$entry" ] && [ ! -e "$path" ] && [ ! -L "$path" ]; then
-                    say "STALE: manifest entry will be pruned on next --apply: $rel"
+                if [ ! -e "$entry" ] && ! link_points_to "$path" "$entry"; then
+                    say "STALE: manifest entry will be pruned on next --apply (path is not the recorded link; left untouched): $rel"
                     continue
                 fi
                 if ! link_points_to "$path" "$entry"; then say "FAIL: installer link missing or changed: $rel"; DOCTOR_ISSUES=$((DOCTOR_ISSUES + 1)); fi

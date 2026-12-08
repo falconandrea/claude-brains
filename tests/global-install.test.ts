@@ -376,10 +376,10 @@ test("an obsolete entry whose link was removed by hand is pruned from the manife
     unlinkSync(join(claudeSkills(home), "beta"));
     const doctorBefore = run(checkout, home, ["--doctor"]);
     assert.equal(doctorBefore.status, 0, doctorBefore.stdout);
-    assert.match(doctorBefore.stdout, /STALE: manifest entry will be pruned on next --apply: \.claude\/skills\/beta/);
+    assert.match(doctorBefore.stdout, /STALE: manifest entry will be pruned on next --apply .*: \.claude\/skills\/beta/);
     const result = run(checkout, home, ["--apply"]);
     assert.equal(result.status, 0, result.stdout);
-    assert.match(result.stdout, /PRUNED \(link already removed\): \.claude\/skills\/beta/);
+    assert.match(result.stdout, /PRUNED \(no longer managed\): \.claude\/skills\/beta/);
     assert.match(result.stdout, /RESULT: COMPLETE/);
     const manifest = readFileSync(manifestPath(home), "utf8");
     assert.doesNotMatch(manifest, /skills\/beta/);
@@ -390,17 +390,52 @@ test("an obsolete entry whose link was removed by hand is pruned from the manife
   });
 });
 
-test("an obsolete entry whose link still exists is kept, INCOMPLETE, and the link survives", () => {
+test("an obsolete entry whose path now holds the user's own skill is pruned and the path is untouched", () => {
+  withFixture((checkout, home) => {
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    rmSync(join(checkout.root, ".agents", "skills", "beta"), { recursive: true });
+    writeFileSync(join(checkout.root, "profiles", "all.list"), "# fixture\nalpha\n");
+    const betaPath = join(claudeSkills(home), "beta");
+    unlinkSync(betaPath);
+    mkdirSync(betaPath);
+    writeFileSync(join(betaPath, "SKILL.md"), "---\nname: beta\n---\nmine\n");
+    const result = run(checkout, home, ["--apply"]);
+    assert.equal(result.status, 0, result.stdout);
+    assert.match(result.stdout, /PRUNED \(no longer managed\): \.claude\/skills\/beta/);
+    assert.doesNotMatch(result.stdout, /OBSOLETE/);
+    assert.match(result.stdout, /RESULT: COMPLETE/);
+    assert.doesNotMatch(readFileSync(manifestPath(home), "utf8"), /skills\/beta/);
+    assert.ok(lstatSync(betaPath).isDirectory() && !lstatSync(betaPath).isSymbolicLink());
+    assert.equal(readFileSync(join(betaPath, "SKILL.md"), "utf8"), "---\nname: beta\n---\nmine\n");
+    const doctor = run(checkout, home, ["--doctor"]);
+    assert.equal(doctor.status, 0, doctor.stdout);
+  });
+});
+
+test("an obsolete entry whose link dangles at the recorded source is still kept", () => {
   withFixture((checkout, home) => {
     assert.equal(run(checkout, home, ["--apply"]).status, 0);
     rmSync(join(checkout.root, ".agents", "skills", "beta"), { recursive: true });
     const result = run(checkout, home, ["--apply"]);
-    assert.notEqual(result.status, 0);
     assert.match(result.stdout, /OBSOLETE \(kept/);
     assert.doesNotMatch(result.stdout, /PRUNED/);
-    assert.match(result.stdout, /RESULT: INCOMPLETE/);
     assert.match(readFileSync(manifestPath(home), "utf8"), /\.claude\/skills\/beta/);
-    assert.ok(lstatSync(join(claudeSkills(home), "beta")).isSymbolicLink());
+  });
+});
+
+test("a catalogued link removed by hand is recorded once after --apply and rollback does not preserve it", () => {
+  withFixture((checkout, home) => {
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    unlinkSync(join(claudeSkills(home), "beta"));
+    const result = run(checkout, home, ["--apply"]);
+    assert.equal(result.status, 0, result.stdout);
+    assert.match(result.stdout, /LINKED: .*skill beta/);
+    const entries = readFileSync(manifestPath(home), "utf8").split("\n").filter((l) => l.startsWith(".claude/skills/beta\t"));
+    assert.equal(entries.length, 1, "each rel appears once in the manifest");
+    const rollback = run(checkout, home, ["--rollback"]);
+    assert.equal(rollback.status, 0, rollback.stdout);
+    assert.doesNotMatch(rollback.stdout, /PRESERVED/);
+    assert.deepEqual(links(claudeSkills(home)), []);
   });
 });
 
