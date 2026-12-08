@@ -43,8 +43,10 @@ links point to this repository.
 - The private consumer inventory (project names, local paths, recovery notes)
   stays out of this repository. The repository may become public later: do not
   add personal details, local paths or the earlier catalog's name.
-- Do not copy Pi engine code, Pi workflow commands or OpenCode adapters into
-  this repository.
+- Do not copy the earlier catalog's Pi engine code, Pi workflow commands or
+  OpenCode adapters (plugins installed under `~/.config/opencode/`) into this
+  repository. The generated role files in `opencode/agents/` are not adapters
+  and are allowed.
 - Repository documentation, code comments and commit messages are written in
   English. Commits use Conventional Commits:
   `<type>[optional scope][optional !]: <description>`.
