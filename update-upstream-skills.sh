@@ -12,8 +12,9 @@
 #   - .agents/skills/
 #   - .opencode/skills/
 #
-# Because your projects are symlinked to this central repo, all linked
-# projects will instantly gain access to these skills!
+# Skills reach Claude Code through the global links made by
+# install-global-skills.sh, so a committed update is live in every project on
+# its next session.
 
 set -euo pipefail
 

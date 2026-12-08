@@ -9,7 +9,7 @@ One command updates every skill still listed in `skills-lock.json` to its upstre
 
 ## What the update breaks (and this skill repairs)
 
-`npx skills update` overwrites files under `.agents/skills/<skill>/` with upstream content, ignoring local edits (verified empirically: no warning, no conflict, the lock's computedHash does not protect you). It does not touch anything outside skill dirs: `.ai/`, `templates/`, `scaffold.sh`, `profiles/`, `.agents/AGENTS.md` are safe.
+`npx skills update` overwrites files under `.agents/skills/<skill>/` with upstream content, ignoring local edits (verified empirically: no warning, no conflict, the lock's computedHash does not protect you). It does not touch anything outside skill dirs: `.ai/`, `templates/`, `profiles/`, `.agents/AGENTS.md` are safe.
 
 The remap this repo applies to mattpocock-sourced skills (documented in `.agents/AGENTS.md`):
 

@@ -1,83 +1,50 @@
 # Tasks — claude-brains MVP
 
-Spec: [spec.md](spec.md). Status: T1.1, T1.2 and T2 done (2026-12-05); T1.3 done (2026-12-06); T1.5 done (2026-12-06);
-the rest is open. Commit and push only when the user asks.
+Spec: [spec.md](spec.md). Status: T1 (closed 2026-12-07), T2, T3, T4 and T5
+done; T6 is in progress. Commit and push only when the user asks.
 
-Order: T1 first. T2 depends on T1.1 and should finish before T1.3. T3 can run
-in parallel with T1.1–T1.2. T4 depends on T3. T5 depends on T1.3.
+Order (historical): T1 first. T2 depended on T1.1 and finished before T1.3. T3
+ran in parallel with T1.1–T1.2. T4 depends on T3. T5 depends on T1.3.
 
-## T1 — Migration from the earlier catalog
+## T1 — Migration from the earlier catalog (closed 2026-12-07)
 
-Goal: claude-brains becomes the live source for global links, with no link left
-into the old checkout.
+Closed history, kept as a record. Outcome: claude-brains is the live source for
+the global links, and no link points into the old checkout.
 
-- T1.1 Copy the catalog from the final tag of the earlier catalog, read-only
-  on the old repo (for example `git archive` of the listed paths, so
-  `node_modules` and the Pi engine are not copied): `.agents/skills/` and
-  `.agents/AGENTS.md` (not `.agents/workflows/`), `extra/skills/`,
-  `profiles/`, `skills-lock.json`, `update-upstream-skills.sh`, `templates/`.
-  Add the root `LICENSE` (MIT). Verify AC-1 with a hash comparison and report
-  each difference.
-- T1.2 Write the new installer and port the tests (D8): Claude Code target by
+- T1.1 (2026-12-05): copied the catalog from the earlier catalog's final tag,
+  read-only on the old repo and without `node_modules` or the Pi engine:
+  `.agents/skills/` and `.agents/AGENTS.md` (not `.agents/workflows/`),
+  `extra/skills/`, `profiles/`, `skills-lock.json`,
+  `update-upstream-skills.sh`, `templates/`, plus the root MIT `LICENSE`.
+  AC-1 verified by hash comparison; each difference reported.
+- T1.2 (2026-12-05): new installer and ported tests (D8): Claude Code target by
   default, optional Codex/OpenCode skill-link target, preview, `--apply`,
-  `--doctor`, `--rollback`, `--home DIR` for fixtures. Add a minimal
-  `package.json` (`"type": "module"`, `test` script). Verify AC-2 on a fixture
-  home, then run the preview on the real home (read-only) and review it.
-- T1.1, T1.2: done. T1.3: done 2026-12-06 (new `--apply --with-agents-skills`
-  COMPLETE, doctor clean, no link into the old checkout).
-- T1.3 Cutover, only with the user's go-ahead and with no other Claude Code,
-  Codex or OpenCode session open:
-  1. Save a copy of the old global manifest outside the
-     repository.
-  2. Run the old `./install-global-skills.sh --doctor`, then the old
-     `./install-global-skills.sh --rollback` (the mode exists: it is in the
-     script's usage text; confirm in its output that it removed only recorded
-     links).
-  3. Run the new installer `--apply --with-agents-skills` (the old rollback
-     also removed the `~/.agents/skills` links); it must end COMPLETE.
-  4. Run the new `--doctor`. Verify AC-3.
-  The old repo stays as the recovery path: if the new `--apply` is INCOMPLETE,
-  fix the cause and rerun; if needed, the old `--apply` restores the old state.
-- T1.4 Consumer projects, one at a time, each with explicit go-ahead. For each:
-  check that skills are discovered, fix references to the earlier catalog in
-  `AGENTS.md` and `CLAUDE.md`, and run the OLD `unlink.sh` only where links
-  into the old checkout remain. Keep a per-project record. Never bulk-edit.
-  The inventory comes from the private file in the old repo and is not copied
-  here. Verify AC-6.
-  Progress 2026-12-06: partially done. Consumers with live links or live
-  instructions were migrated except those the user postponed or excluded;
-  the remaining consumers are tracked outside this repository. Changes are
-  left staged and uncommitted in each project. Consumer text uses neutral
-  wording ("global skill catalog installed on each machine") and names neither
-  the old nor this repository while this one is private. T1.6 stays blocked
-  until no consumer still links into the old checkout.
-  Later (after T4): adopt the catalog in new projects that have no setup yet;
-  the MVP has no `setup-project` command, so decide then whether one is needed
-  (T4 already says to ask before adding it).
-  Progress 2026-12-07: the last consumer with links into the old checkout was
-  unlinked with the old `unlink.sh`; no link into it remains under the home or
-  the projects. Two existing projects adopted the catalog by hand: global
-  skills need no project links, and Claude Code reads `AGENTS.md` directly
-  when no `CLAUDE.md` exists (research Q4), so adoption was only an `AGENTS.md`
-  edit (workflow skill names: `/feature` -> `/spec-and-tasks`, `diagnose` ->
-  `diagnosing-bugs`; neutral shared-skills wording). Consumers that cited the
-  renamed `simplify`/`code-review` skills were updated. Decision: no
-  `setup-project` command; `setup` covers greenfield projects. T1.4 is closed
-  apart from consumers the user excluded.
-- T1.5 Propose the change to `~/.claude/CLAUDE.md`, section "Skills and
-  workflows": point to this repository and its installer. Show the exact
-  diff and wait for explicit approval; do not edit the file before. Verify AC-7.
-  Done 2026-12-06: diff shown, approved and applied; no reference to the earlier catalog left in
-  `~/.claude/CLAUDE.md`.
-- T1.6 First adapt `extra/skills/update-skills`, which still calls `setup.sh`
-  (not ported, D11): replace that check with the new installer's `--doctor`
-  on a fixture home. Then check `npx skills update <name>` from the new repo on one lock-managed
-  skill with a clean working tree (AC-4). Only then is the migration closed
-  and the old repo safe to archive (the user archives it on GitHub).
-  Done 2026-12-06: `update-skills` now uses the installer `--doctor` on a fixture
-  home; AC-4 checked on `better-auth-best-practices` (since removed; the update rewrites the
-  whole lockfile, so `restore-lock.mjs` restores it and keeps only that entry).
-  The old repo was archived on GitHub by the user.
+  `--doctor`, `--rollback`, `--home DIR` for fixtures, minimal `package.json`.
+  AC-2 verified on a fixture home, then the preview reviewed on the real home.
+- T1.3 (2026-12-06): cutover with the user's go-ahead. The old manifest was
+  saved outside the repository, the old rollback removed only recorded links,
+  and the new `--apply --with-agents-skills` ended COMPLETE with a clean
+  `--doctor` (AC-3). The old repo stayed as the recovery path.
+- T1.4 (closed 2026-12-07): consumer projects migrated one at a time, each with
+  explicit go-ahead (AC-6). The last consumer with links into the old checkout
+  was unlinked with the old `unlink.sh`. Two projects adopted the catalog by
+  hand: global skills need no project links, and Claude Code reads `AGENTS.md`
+  directly when no `CLAUDE.md` exists (research Q4), so adoption was only an
+  `AGENTS.md` edit (workflow skill names: `/feature` -> `/spec-and-tasks`,
+  `diagnose` -> `diagnosing-bugs`; neutral shared-skills wording). Consumers
+  that cited the renamed `simplify`/`code-review` skills were updated.
+  Consumers the user excluded stay out. The consumer inventory is private and
+  not part of this repository. Decision: no `setup-project` command; `setup`
+  covers greenfield projects.
+- T1.5 (2026-12-06): the "Skills and workflows" section of the user's global
+  instructions now points to this repository and its installer; diff shown and
+  approved before the edit (AC-7).
+- T1.6 (2026-12-06): `extra/skills/update-skills` now runs the installer's
+  `--doctor` on a fixture home instead of `setup.sh` (not ported, D11). AC-4
+  checked with `npx skills update <name>` on one lock-managed skill (since
+  removed) from a clean tree: the update rewrites the whole lockfile, so
+  `restore-lock.mjs` restores it and keeps only that entry. The old repo was
+  archived on GitHub by the user.
 
 ## T2 — Remove Pi references from the copied skills
 
@@ -199,32 +166,35 @@ Depends on T1.3. Goal: AC-10.
 
 Depends on T1.6 (migration closed) and on the user's decision to publish.
 
-Progress 2026-12-08 (partial, done ahead of any decision to publish):
-- Done: `.tokensave/` ignored; references to the earlier catalog and local
-  paths generalized; tree searched for project names (none, also in history);
+Status 2026-12-08 (partial, done ahead of any decision to publish):
+- Done: `.tokensave/` ignored.
+- Done: references to the earlier catalog and local paths generalized in
+  `AGENTS.md`, `spec.md`, `tasks.md` and `grill-checkpoint.md`; T1 condensed to
+  a historical summary now that the migration is closed.
+- Done: tree searched for personal details (local paths, usernames, project
+  names, the consumer inventory, the old private file name), also in history.
+- Done: upstream licences and attributions checked (AC-1, `LICENSE`);
   `THIRD_PARTY_NOTICES.md` lists source, licence and holder for each
   third-party skill (52 verified upstream origins).
+- Done: removed `better-auth-best-practices` (no licence upstream) and
+  `pagespeed-optimizer` (source not found; an alternative will be sought later)
+  from the catalog, lock, profiles and `update-upstream-skills.sh`.
+- Done: replaced `next-best-practices` (no licence upstream, removed upstream)
+  with `next-performance` and `next-bundle-optimizer` from `vercel/next.js`
+  (MIT); note N1 was dropped, the new skills are in the lock,
+  `update-upstream-skills.sh`, the profiles and `developer-nextjs`.
 - Decided by the user: existing git history stays as pushed.
-- Done 2026-12-08: removed `better-auth-best-practices` (no licence upstream)
-  and `pagespeed-optimizer` (source not found; an alternative will be sought
-  later) from the catalog, lock, profiles and `update-upstream-skills.sh`.
 - Decided by the user: `react-doctor` stays under its Modified MIT licence
   (text in `THIRD_PARTY_NOTICES.md`).
-- Done 2026-12-08: replaced `next-best-practices` (no licence upstream,
-  removed upstream) with `next-performance` and `next-bundle-optimizer` from
-  `vercel/next.js` (MIT); note N1 was dropped, the new skills are in the
-  lock, `update-upstream-skills.sh`, the profiles and `developer-nextjs`.
-- `long-horizon-brief` is treated as the user's own work.
-
-- Remove or generalize references to the earlier catalog (and to the frozen tag and
-  commit) from `AGENTS.md`, `spec.md`, `tasks.md` and
-  `grill-checkpoint.md`. The migration tasks T1.1–T1.6 are history by then:
-  archive or delete them rather than leaving instructions that point to a
-  private path.
-- Search the whole tree for personal details: local absolute paths, usernames,
-  project names, the consumer inventory, and the old private file name.
-- Check upstream licences and attributions are intact (AC-1, `LICENSE`).
-- Decide what happens to existing git history (author identity, earlier
-  commits) before the first push to a public remote.
-- Add `.tokensave/` to `.gitignore` if not already ignored.
-- The user reviews the result before the repository is made public.
+- Decided by the user: `long-horizon-brief` is treated as the user's own work.
+- Decided by the user, 2026-12-08: `author: andreafalcon` in
+  `.agents/skills/astro-framework/SKILL.md` stays (it matches the licence
+  holder).
+- Decided by the user, 2026-12-08: the skills with no upstream marker (`astro`,
+  `astro-framework`, `cleanup`, `context-audit`, `designer`, `handoff`,
+  `laravel`, `lessons-gardener`, `nextjs`, `product-thinking`, `setup`,
+  `spec-and-tasks`, `start`, `extra/skills/test-review`,
+  `extra/skills/update-skills`) are treated as the user's own work under the
+  repository MIT licence, like `long-horizon-brief`.
+- Done 2026-12-08: root `README.md` added.
+- Open: the user reviews the result before the repository is made public.

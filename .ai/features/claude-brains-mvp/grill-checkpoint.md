@@ -36,8 +36,8 @@ subagents, hooks and skills.
   `grill-with-docs`, `nextjs`, `astro`, `laravel`, `context-audit`, templates).
   Some hits are false positives (ui-ux-pro-max CSVs, "pi" as a word).
 - [verified] Old `setup.sh`/`scaffold.sh`/`unlink.sh` handle project-local links
-  and `.ai` template copies; consumers are tracked in the private
-  `PERSONAL_PROJECTS.local.md` (not to be copied into a public repo).
+  and `.ai` template copies; consumers are tracked in a private
+  consumer inventory (not to be copied into a public repo).
 - [verified] Old repo conventions: `.ai/memory/progress.md` as volatile status,
   `AGENTS.md` for stable policy, `CLAUDE.md` importing `@AGENTS.md`, English docs.
 
@@ -193,7 +193,7 @@ subagents, hooks and skills.
   `CLAUDE.md` = `@AGENTS.md`, `.ai/{agents,context,features,memory}`) without
   overwriting; `setup.sh` (898 lines) and `unlink.sh` (701 lines) manage
   project-local links. Consumers migrated in M4 have no project links.
-  Consumer inventory lives in the old private `PERSONAL_PROJECTS.local.md`.
+  The consumer inventory is private and kept outside this repository.
 - Option A: port `templates/` + a slim scaffold only; drop setup.sh/unlink.sh.
   Stack skills arrive via role agents (D4/D5, pending research). Per consumer:
   verify discovery, fix pointers, and run the OLD `unlink.sh` only where

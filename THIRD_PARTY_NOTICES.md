@@ -2,7 +2,7 @@
 
 The original content of this repository is licensed under the MIT License; see [`LICENSE`](LICENSE) (Copyright (c) 2026 Falcon Andrea).
 
-The skills listed below under `.agents/skills/` and `extra/skills/` are third-party works. They were copied, adapted or derived from the upstream projects named here and keep their original licences and copyright notices, which are reproduced in the appendix. Nothing in the root `LICENSE` relicenses them. Skills not listed here have no third-party upstream that could be identified.
+The skills listed below under `.agents/skills/` and `extra/skills/` are third-party works. They were copied, adapted or derived from the upstream projects named here and keep their original licences and copyright notices, which are reproduced in the appendix. Nothing in the root `LICENSE` relicenses them. Skills without a row below are original work, covered by the repository's MIT licence (see [`LICENSE`](LICENSE)).
 
 Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` frontmatter and licence files, and by comparing the local files with the upstream repositories on GitHub. Status values: **verified** means an upstream file matching the skill's name and content was found and the upstream licence text was fetched; a note reference means the origin is verified but the licence evidence has a caveat explained in [Notes](#notes). Local copies may be older or adapted versions of the upstream files.
 
