@@ -1,7 +1,7 @@
 # Tasks — claude-brains MVP
 
 Spec: [spec.md](spec.md). Status: T1 (closed 2026-12-07), T2, T3, T4 and T5
-done; T6 is in progress. Commit and push only when the user asks.
+done; T6 done (repository public since 2026-12-08). Commit and push only when the user asks.
 
 Order (historical): T1 first. T2 depended on T1.1 and finished before T1.3. T3
 ran in parallel with T1.1–T1.2. T4 depends on T3. T5 depends on T1.3.
@@ -162,7 +162,7 @@ Depends on T1.3. Goal: AC-10.
   behavior and a proposed action (keep, rename, drop). No deletion or rename
   without the user's approval.
 
-## T6 — Pre-publication scrub (only if the repository is made public)
+## T6 — Pre-publication scrub (done 2026-12-08)
 
 Depends on T1.6 (migration closed) and on the user's decision to publish.
 
@@ -197,4 +197,5 @@ Status 2026-12-08 (partial, done ahead of any decision to publish):
   `extra/skills/update-skills`) are treated as the user's own work under the
   repository MIT licence, like `long-horizon-brief`.
 - Done 2026-12-08: root `README.md` added.
-- Open: the user reviews the result before the repository is made public.
+- Done 2026-12-08: reviewed by the user; the repository is public and the
+  first release is `v0.1.0`.
