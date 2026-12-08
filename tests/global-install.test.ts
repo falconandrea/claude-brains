@@ -368,6 +368,42 @@ test("an obsolete managed source gives INCOMPLETE without pruning, and doctor re
   });
 });
 
+test("an obsolete entry whose link was removed by hand is pruned from the manifest", () => {
+  withFixture((checkout, home) => {
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    rmSync(join(checkout.root, ".agents", "skills", "beta"), { recursive: true });
+    writeFileSync(join(checkout.root, "profiles", "all.list"), "# fixture\nalpha\n");
+    unlinkSync(join(claudeSkills(home), "beta"));
+    const doctorBefore = run(checkout, home, ["--doctor"]);
+    assert.equal(doctorBefore.status, 0, doctorBefore.stdout);
+    assert.match(doctorBefore.stdout, /STALE: manifest entry will be pruned on next --apply: \.claude\/skills\/beta/);
+    const result = run(checkout, home, ["--apply"]);
+    assert.equal(result.status, 0, result.stdout);
+    assert.match(result.stdout, /PRUNED \(link already removed\): \.claude\/skills\/beta/);
+    assert.match(result.stdout, /RESULT: COMPLETE/);
+    const manifest = readFileSync(manifestPath(home), "utf8");
+    assert.doesNotMatch(manifest, /skills\/beta/);
+    assert.match(manifest, /\.claude\/skills\/alpha/);
+    const doctor = run(checkout, home, ["--doctor"]);
+    assert.equal(doctor.status, 0, doctor.stdout);
+    assert.doesNotMatch(doctor.stdout, /STALE|OBSOLETE|beta/);
+  });
+});
+
+test("an obsolete entry whose link still exists is kept, INCOMPLETE, and the link survives", () => {
+  withFixture((checkout, home) => {
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    rmSync(join(checkout.root, ".agents", "skills", "beta"), { recursive: true });
+    const result = run(checkout, home, ["--apply"]);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stdout, /OBSOLETE \(kept/);
+    assert.doesNotMatch(result.stdout, /PRUNED/);
+    assert.match(result.stdout, /RESULT: INCOMPLETE/);
+    assert.match(readFileSync(manifestPath(home), "utf8"), /\.claude\/skills\/beta/);
+    assert.ok(lstatSync(join(claudeSkills(home), "beta")).isSymbolicLink());
+  });
+});
+
 test("cutover model: links and a manifest left by another installer are neither overwritten nor removed", () => {
   withFixture((checkout, home) => {
     // State after the old installer: same skill names, links into another
