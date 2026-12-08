@@ -99,3 +99,25 @@ scope (relevant files or the diff), not the full conversation.
   `git diff --check`.
 - Verify before claiming completion: report the actual command output, and say
   plainly what was not run.
+
+## Releases
+
+Releases use semantic versioning with `v`-prefixed annotated tags, starting
+at `v0.1.0`. Release only when the user asks.
+
+- Minor (`0.x.0`): a skill renamed or removed, or an installer change that
+  requires action from users (commits marked `!`).
+- Patch (`0.x.y`): fixes and non-breaking skill updates.
+
+Steps, on a clean `main` aligned with origin and with `npm test` passing:
+
+1. Set `version` in `package.json` to the new version.
+2. Commit `chore(release): x.y.z`.
+3. `git tag -a vx.y.z -m "vx.y.z"`, then push the commit and the tag.
+4. `gh release create vx.y.z --title "vx.y.z" --notes-file <notes>`. Write the
+   notes from the Conventional Commits since the previous tag
+   (`git log vPREV..HEAD`), grouped into highlights and breaking changes;
+   `--generate-notes` is not useful here because work lands without pull
+   requests.
+
+Never move or delete a published tag; publish a new patch release instead.
