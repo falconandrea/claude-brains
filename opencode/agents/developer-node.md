@@ -16,6 +16,12 @@ permissions:
     resource: "typescript-expert"
     effect: allow
   - action: skill
+    resource: "api-designer"
+    effect: allow
+  - action: skill
+    resource: "sql-pro"
+    effect: allow
+  - action: skill
     resource: "tdd"
     effect: allow
   - action: skill

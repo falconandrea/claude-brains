@@ -5,6 +5,8 @@ skills:
   - nodejs-backend-patterns
   - nodejs-best-practices
   - typescript-expert
+  - api-designer
+  - sql-pro
   - tdd
   - diagnosing-bugs
   - verification-before-completion
