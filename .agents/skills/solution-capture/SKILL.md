@@ -38,9 +38,13 @@ Before writing, present a proposal containing:
 2. the verification command or observation and its relevant result;
 3. the five-condition checklist plus the separate positive-verification result;
 4. the file, test, issue, PR, or ADR references supporting the root cause and
-   applied solution; and
+   applied solution;
 5. every remaining hypothesis, which must be removed from factual sections or
-   retained only as a clearly marked explanation under `Failed attempts`.
+   retained only as a clearly marked explanation under `Failed attempts`; and
+6. the enforcing check: whether a test, arch rule, lint rule, type or
+   config-contract test can stop the problem from recurring. When one can,
+   name its kind, its path and the failure message that tells the next agent
+   what to do instead; when none can, say why in one line.
 
 Correct unsupported claims before presenting the proposal. Ask the user to
 approve or reject this exact capture. End the turn at this gate. Invocation of
@@ -48,7 +52,8 @@ the skill, approval of the original fix, or silence does not approve the capture
 
 ## Write after approval
 
-Approval authorizes only these two changes:
+Approval authorizes only these changes (the third only when the approved
+proposal includes an enforcing check):
 
 1. Create `.ai/memory/solutions/<category>/<problem-slug>.md` from
    `.ai/memory/solutions/_TEMPLATE.md` when the template exists, preserving this
@@ -94,6 +99,10 @@ Approval authorizes only these two changes:
    Keep the detail in the solution document. If the same solution already has
    an index entry, update that line instead of adding another.
 
+3. Add the approved enforcing check, name it under `Prevention`, and append
+   its path to the index line's `Refs:`. Run it: it passes on the current
+   code, and, when practical, fails with the fix reverted.
+
 Use ISO-8601 calendar dates. `category` must match the directory. Keep `created`
 unchanged on later edits and use `updated` only as a maintenance signal, not a
 validity claim. A solution older than 180 days becomes a review candidate when
@@ -106,10 +115,12 @@ Before reporting completion, confirm all of the following:
 
 - every local reference resolves;
 - the category, slug, dates, tags, and relative index link are consistent;
-- the index has one line and one `Refs:` link for this solution;
+- the index has one line and one `Refs:` link for this solution, plus the
+  check's path when one was added;
+- an added check ran green, with its command and result recorded;
 - factual sections contain no unsupported claim;
 - the verification result is recorded without overstating what it proves; and
-- the diff contains only the approved solution and index changes.
+- the diff contains only the approved solution, index and check changes.
 
 Report the created path, index change, qualifying conditions, and verification.
 Commit, push, PR creation, and unrelated cleanup require separate authorization.

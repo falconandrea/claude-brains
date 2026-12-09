@@ -84,8 +84,8 @@ In 90% of cases, development will be guided by an approved plan produced by the 
 
 ### Phase 3: REVIEW MODE (Review & Testing)
 
-Follow the **Verification Policy** in `AGENTS.md` (minimal by default; manual mode = no auto-run).
+Follow the **Verification Policy** in `AGENTS.md` (minimal by default; when the project defines a `check` command, run it once before calling the task done; manual mode = no auto-run).
 
 1. Review for accessibility (contrast, touch targets, HTML5 semantics) and performance.
 2. Check images are optimized via `<Image />` and there's no unnecessary JavaScript in static components.
-3. If you learned an Astro gotcha or fixed a specific bug, update `.ai/memory/lessons.md`.
+3. If you learned an Astro gotcha or fixed a specific bug, apply the enforce-first directive in `AGENTS.md`: propose a test or config-contract test first, and update `.ai/memory/lessons.md` only for what no check can express.

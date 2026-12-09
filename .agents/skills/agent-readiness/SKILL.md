@@ -63,6 +63,9 @@ command, the capabilities it unblocks, effort and dependency. Rank by practical
 impact and cost; do not create an overall numerical score. Missing one artifact
 should not become several independent recommendations.
 
+A fix for AR-25 or AR-26 points the user to `/verification-gates`, which sets
+up the gate in that project.
+
 Include important capabilities found healthy and unknowns that affect the
 conclusion. A saved report follows the project's research convention and dates
 its evidence. For an explicitly requested visual report, use `html-report`.

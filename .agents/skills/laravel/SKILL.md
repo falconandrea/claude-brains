@@ -93,7 +93,7 @@ In 90% of cases, development will be guided by an approved plan produced by the 
 
 ### Phase 3: REVIEW MODE (Review & Testing)
 
-Follow the **Verification Policy** in `AGENTS.md` (minimal by default; manual mode = no auto-run). The Laravel-specific commands below are the typical verification set for a behavior change, not a mandatory-every-time script.
+Follow the **Verification Policy** in `AGENTS.md` (minimal by default; when the project defines a `check` command, run it once before calling the task done; manual mode = no auto-run). The Laravel-specific commands below are the typical verification set for a behavior change, not a mandatory-every-time script.
 
 1. **Static Analysis & Formatting** *(run only if Verification Policy allows; in manual mode, just print the commands and wait for the user)*:
    - `vendor/bin/pint` to auto-format per project conventions.
@@ -101,6 +101,6 @@ Follow the **Verification Policy** in `AGENTS.md` (minimal by default; manual mo
    - If Pint/PHPStan report errors, fix them until the report is clean.
 2. **Tests**:
    - Write/update feature/unit tests (Pest if present).
-   - Run the smallest relevant test scope (`php artisan test --filter=...` or `vendor/bin/pest --filter=...`), not the whole suite unless asked.
+   - Run the smallest relevant test scope (`php artisan test --filter=...` or `vendor/bin/pest --filter=...`), not the whole suite unless the Verification Policy asks for it (a project `check` includes it).
 3. **Lessons**:
-   - If you resolved a tricky Larastan error or framework bug, log it in `.ai/memory/lessons.md`.
+   - If you resolved a tricky Larastan error or framework bug, apply the enforce-first directive in `AGENTS.md`: propose a test or arch rule first, and log it in `.ai/memory/lessons.md` only for what no check can express.

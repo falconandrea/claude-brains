@@ -29,6 +29,8 @@ the repository's work and operational consequences. Record unknowns explicitly.
 | AR-22 | Agent access is scoped to its work | Sandbox, credentials and runtime settings actually available |
 | AR-23 | Deployed behavior can be observed and recovered | Applicable logs, alerts, rollout and rollback procedures, data recovery |
 | AR-24 | Past failures leave reusable prevention | Regression tests or project-specific lessons tied to real incidents |
+| AR-25 | One aggregate done gate exists, runs fast and prints failures only | A `check` (or equivalent) script wrapping format, lint, analysis and fast tests; observed duration and output size if run |
+| AR-26 | Checks cannot be quietly loosened | Instruction wording on loosening, baselines and suppressions; recent suppression or baseline additions |
 
 Root-level evidence may establish a convention without establishing compliance
 in every package. Record the sampled package/change and date. For AR-19 and

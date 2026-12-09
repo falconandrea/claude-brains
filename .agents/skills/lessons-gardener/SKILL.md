@@ -31,6 +31,11 @@ user approval.
    - **COMPRESS** — verbose but useful; rewrite tighter (still one line).
    - **MERGE** — duplicates of another entry; collapse into one.
    - **DROP** — obsolete (referenced file/PR/ADR gone), framework-generic ("eager load to avoid N+1" — every Laravel dev knows), or no longer applies.
+   Then tag any KEEP or COMPRESS entry as **ENFORCE** when a check (test,
+   arch rule, lint rule, type, config-contract test) could prevent the
+   recurrence it describes and none exists yet. Name the check kind and what
+   it asserts. The entry stays until that check lands; its line then points
+   to the check through `Refs:`.
 4. **Inspect candidates only as needed.** Open a solution document when its
    link is broken, duplicated, apparently obsolete, or older than 180 days.
    Check its current references and documented verification before proposing a
@@ -39,8 +44,11 @@ user approval.
    Preserve resolving `Refs:` links. List any proposed solution-document edit
    separately; do not silently fold it into the index rewrite.
 6. **Present a summary**: `KEEP: N · COMPRESS: N · MERGE: N (→ N') · DROP: N`
-   plus `BROKEN REFS: N · DUPLICATE SOLUTIONS: N · REVIEW CANDIDATES: N`. Show
-   every dropped line and every proposed solution edit so the user can veto.
+   plus `BROKEN REFS: N · DUPLICATE SOLUTIONS: N · REVIEW CANDIDATES: N ·
+   ENFORCE: N`. Show every dropped line and every proposed solution edit so
+   the user can veto, and list the ENFORCE entries with their proposed checks.
+   Writing those checks is separate work the user authorizes by name; index
+   approval does not cover it.
 7. **Wait for explicit approval** before writing. Approval must identify both
    the index rewrite and any solution documents it authorizes.
 

@@ -47,14 +47,18 @@ Skill details live in the skills themselves — do not preload or copy them here
   Blockers live in its Blockers section. Detailed completion history belongs in
   its canonical owner; read linked history only when the task needs historical
   evidence. Use `progress-gardener` for accumulated-history cleanup with proposal approval.
+- Enforce first: when the user corrects you or a lesson is about to be recorded, first propose a check that enforces it (test, arch rule, lint rule, type, config-contract test) whose failure message says what to do instead. Record a `lessons.md` line only for what no check can express, or point the line to the check with `Refs:`.
 - Never install a dependency without checking it is not already present.
 - Never store credentials, temporary URLs, or personal data in auto-loaded files.
 - UI decisions defer to `.ai/context/DESIGN_SYSTEM.md`; deviations need explicit user approval.
 
 ## Verification
 
-- Default: the smallest check that proves a behavior change (one targeted test, the affected route, or a typecheck of the touched file). No full suite, lint-all, or rebuild unless asked or clearly required.
-- Manual mode ("verifica manuale" / "manual verify" / "don't run anything"): run nothing; output the exact commands for the user and wait.
+- While iterating: the smallest check that proves a behavior change (one targeted test, the affected route, or a typecheck of the touched file).
+- Done gate: before calling a task done, run the project's `check` command (`composer check` or `<package manager> run check`) once and report its real result. Without a `check`, say so and report the targeted checks that ran; the user can set one up with `/verification-gates`.
+- A check that needs an unavailable service (database, containers) is reported as not run, never as passed.
+- Manual mode ("verifica manuale" / "manual verify" / "don't run anything"): run nothing; output the exact commands for the user and wait. It overrides the done gate.
+- Checks are tightened freely and loosened only with the user's approval and a stated reason. Loosening covers: lowering an analysis level, ignore or baseline entries, disable comments, skipped or focused tests, weakened assertions, `--no-verify`, and tool config edited to make a check pass. Show the diff and the reason before updating snapshots. When a rule looks wrong, stop and name it.
 
 ## Conventions
 

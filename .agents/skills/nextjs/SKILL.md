@@ -85,8 +85,8 @@ In 90% of cases, development will be guided by an approved plan produced by the 
 
 ### Phase 3: REVIEW MODE (Review & Testing)
 
-Follow the **Verification Policy** in `AGENTS.md` (minimal by default; manual mode = no auto-run).
+Follow the **Verification Policy** in `AGENTS.md` (minimal by default; when the project defines a `check` command, run it once before calling the task done; manual mode = no auto-run).
 
 1. Examine the written code for redundant renders, avoidable prop drilling, missing strict types, accessibility violations, image-loading issues.
-2. Run/write the **smallest** relevant test scope (Playwright/Vitest `--filter` or a single route), not the whole suite unless asked.
-3. If you learned new lessons / Next.js gotchas / fixed a specific bug, update `.ai/memory/lessons.md`.
+2. Run/write the **smallest** relevant test scope (Playwright/Vitest `--filter` or a single route), not the whole suite unless the Verification Policy asks for it (a project `check` includes it).
+3. If you learned new lessons / Next.js gotchas / fixed a specific bug, apply the enforce-first directive in `AGENTS.md`: propose a test or lint rule first, and update `.ai/memory/lessons.md` only for what no check can express.
