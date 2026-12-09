@@ -13,7 +13,7 @@ same skills and, for OpenCode, the role definitions as selectable agents.
 | Path | Contents |
 |---|---|
 | `.agents/skills/` | The skill catalog. Each skill is a folder with a `SKILL.md`. |
-| `agents/` | Role definitions: `planner`, `developer-laravel`, `developer-astro`, `developer-nextjs`, `reviewer`. |
+| `agents/` | Role definitions: `planner`, `developer-laravel`, `developer-astro`, `developer-nextjs`, `developer-node`, `reviewer`. |
 | `opencode/agents/` | OpenCode versions of the roles, generated from `agents/`. |
 | `profiles/` | Reference lists of skills per stack (Laravel, Next.js, Astro, Node.js, frontend). |
 | `templates/` | A starting `AGENTS.md` and `CLAUDE.md` for new projects. |

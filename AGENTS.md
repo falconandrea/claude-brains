@@ -55,7 +55,7 @@ links point to this repository.
 ## Roles
 
 Role definitions live in `agents/`: `planner`, `developer-laravel`,
-`developer-astro`, `developer-nextjs` and `reviewer`. Each file's `skills:`
+`developer-astro`, `developer-nextjs`, `developer-node` and `reviewer`. Each file's `skills:`
 list is the **single source of truth** for that role's skill set (`profiles/`
 is reference only). Findings behind the design are in
 [`research.md`](.ai/features/claude-brains-mvp/research.md): `skills:` injects
