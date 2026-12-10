@@ -24,6 +24,7 @@ grill-with-docs
 grilling
 handoff
 long-horizon-brief
+rewrite-prompt
 improve-codebase-architecture
 codebase-design
 domain-modeling
