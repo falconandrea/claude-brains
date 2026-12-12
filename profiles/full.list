@@ -3,6 +3,7 @@
 @include frontend
 astro
 astro-framework
+cloudflare-workers-migration
 improve-animations
 laravel
 laravel-best-practices
