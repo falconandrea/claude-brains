@@ -237,6 +237,22 @@ test("each role file has matching name, a description and valid preloaded skills
   }
 });
 
+test("a preloaded skill never requires a skill its role does not list", () => {
+  const roles = readdirSync(AGENTS_DIR).filter((f) => f.endsWith(".md"));
+  const problems: string[] = [];
+  for (const file of roles) {
+    const fm = frontmatter(readFileSync(join(AGENTS_DIR, file), "utf8"));
+    const listed = [...(fm.split(/^skills:\s*$/m)[1]?.split(/^\S/m)[0] ?? "").matchAll(/^\s+-\s+(\S+)/gm)].map((m) => m[1]);
+    for (const name of listed) {
+      const body = readFileSync(join(SKILLS_DIR, name, "SKILL.md"), "utf8");
+      for (const m of body.matchAll(/Always read and apply the `([^`]+)` skill/g)) {
+        if (!listed.includes(m[1])) problems.push(`${file}: '${name}' requires '${m[1]}', which the role does not list`);
+      }
+    }
+  }
+  assert.deepEqual(problems, [], `role skill sets contradict their skills:\n${problems.join("\n")}`);
+});
+
 test("the reviewer role cannot edit files", () => {
   const fm = frontmatter(readFileSync(join(AGENTS_DIR, "reviewer.md"), "utf8"));
   assert.match(fm, /^disallowedTools:.*\bEdit\b.*\bWrite\b/m);
