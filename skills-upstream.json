@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "skills": {
+    "agent-readiness": {
+      "repo": "alfonsograziano/skills",
+      "path": "skills/aine-readiness-analyzer",
+      "commit": "6dc8f1d7cd7ce59b8b65b693f05050c9e7b70270",
+      "basis": "frontmatter"
+    },
+    "find-skills": {
+      "repo": "vercel-labs/skills",
+      "path": "skills/find-skills",
+      "commit": "0b8fb22aaa7f82447d4befe1b6a95d30a5b279b8",
+      "basis": "exact"
+    },
+    "grill-with-docs": {
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/grill-with-docs",
+      "commit": "658d53e6ded8cc0eaa26a96e0580bee9381ca0e3",
+      "basis": "frontmatter"
+    },
+    "html-report": {
+      "repo": "alfonsograziano/skills",
+      "path": "skills/create-html-report",
+      "commit": "6dc8f1d7cd7ce59b8b65b693f05050c9e7b70270",
+      "basis": "frontmatter"
+    },
+    "i-have-adhd": {
+      "repo": "ayghri/i-have-adhd",
+      "path": "skills/i-have-adhd",
+      "commit": "2ed064090711586e0c97a2fbbf15465fe8f1808b",
+      "basis": "exact"
+    },
+    "improve-animations": {
+      "repo": "emilkowalski/skills",
+      "path": "skills/improve-animations",
+      "commit": "f736679c420f34e5a63d2dfdc74db35520d75a7b",
+      "basis": "exact"
+    },
+    "ponytail-review": {
+      "repo": "DietrichGebert/ponytail",
+      "path": "skills/ponytail-review",
+      "commit": "356918eba965ee1eac64bd3a7f0dd02108350de5",
+      "basis": "frontmatter"
+    },
+    "research": {
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/research",
+      "commit": "0d74d01cbc64ca27778a49b38599f70c534e76a0",
+      "basis": "frontmatter"
+    },
+    "review-diff": {
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/code-review",
+      "commit": "7739eaed7f8f3915437a8def198a6d0d7206dbc7",
+      "basis": "frontmatter"
+    },
+    "tdd": {
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/tdd",
+      "commit": "321658273cb1d20b76026717d027d505790106d4",
+      "basis": "frontmatter"
+    },
+    "to-spec": {
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/to-spec",
+      "commit": "5c89081d4bbeb3d039a42093653f90bb698d780e",
+      "basis": "frontmatter"
+    },
+    "verification-before-completion": {
+      "repo": "obra/superpowers",
+      "path": "skills/verification-before-completion",
+      "commit": "48410c7f1973bd66569a627ef27ef6619e0ba923",
+      "basis": "frontmatter"
+    }
+  }
+}

@@ -19,6 +19,7 @@ same skills and, for OpenCode, the role definitions as selectable agents.
 | `templates/` | A starting `AGENTS.md` and `CLAUDE.md` for new projects. |
 | `extra/skills/` | Optional skills that the installer does not link. |
 | `skills-lock.json` | Provenance of the skills that track an upstream repository. |
+| `skills-upstream.json` | Base commits of the skills copied by hand from an upstream repository. |
 | `THIRD_PARTY_NOTICES.md` | Source, licence and copyright holder of every third-party skill. |
 
 ## Skill catalog
@@ -250,13 +251,25 @@ patches re-applied: these are documented in
 `update-upstream-skills.sh` reinstalls the whole upstream subset from scratch.
 
 Skills marked `metadata.management: local` in their frontmatter are
-maintained here and are never refreshed from upstream.
+maintained here and are never refreshed through `npx skills`. The ones copied
+by hand from an upstream repository are checked with a separate script:
+
+```sh
+npm run check-upstream              # read-only report; prints a paste-ready prompt for each skill that needs a manual merge
+npm run check-upstream -- --pin     # record the base commit of skills that still lack one (exact matches only)
+npm run check-upstream -- --apply   # update the skills whose local copy still equals upstream (clean tree required, never commits)
+```
+
+The base commits are in [`skills-upstream.json`](skills-upstream.json). The
+script needs an authenticated `gh` and is meant to be run now and then, for
+example once a month.
 
 ## Development
 
 ```sh
 npm test                                  # installer, catalog and generator tests
 node scripts/generate-opencode-agents.mjs # regenerate opencode/agents/ after editing agents/
+node scripts/generate-skills-catalog.mjs  # regenerate the skill catalog above after adding or editing a skill
 ```
 
 Repository conventions (where facts live, how changes are verified) are in

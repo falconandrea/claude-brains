@@ -7,6 +7,8 @@ description: Update the skill store with npx skills update, then repair what the
 
 One command updates every skill still listed in `skills-lock.json` to its upstream latest, and silently reverts the local patches this repo depends on. Skills that are absent from the lockfile — adopted/derived skills whose `SKILL.md` declares `metadata.management: local` (including `grill-with-docs`, `research`, `tdd` and `verification-before-completion`) — are locally authoritative and are never updated through this flow. This skill runs the update, undoes the damage, and surfaces everything that needs a human decision.
 
+Skills copied by hand (listed in `THIRD_PARTY_NOTICES.md` but absent from the lockfile) are out of scope here: `npm run check-upstream` reports and, where safe, updates them.
+
 ## What the update breaks (and this skill repairs)
 
 `npx skills update` overwrites files under `.agents/skills/<skill>/` with upstream content, ignoring local edits (verified empirically: no warning, no conflict, the lock's computedHash does not protect you). It does not touch anything outside skill dirs: `.ai/`, `templates/`, `profiles/`, `.agents/AGENTS.md` are safe.
