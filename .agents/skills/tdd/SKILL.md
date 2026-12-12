@@ -63,4 +63,4 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 - **Red before green when executable.** Follow the execution ownership above; distinguish observed failures from proposed regression checks.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `review-codebase` skill), not the red → green implementation cycle.
+- **Refactoring is not part of the loop.** It belongs to the review stage (see the `review-diff` skill), not the red → green implementation cycle.

@@ -194,6 +194,6 @@ implementing; do not start a review. Offer the routes:
   fresh chat can resume from the documents.
 
 Implementation proceeds task-by-task against the approved spec; review is a
-separate step (e.g. `review-codebase` or the project's review procedure) and fixes
+separate step (e.g. `review-diff` or the project's review procedure) and fixes
 happen only after findings come back. This skill's approval gate is not
 implementation approval and never triggers code changes by itself.

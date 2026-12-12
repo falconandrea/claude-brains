@@ -40,7 +40,7 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 | `research` | https://github.com/mattpocock/skills (`skills/engineering/research`) | MIT | Matt Pocock | verified |
 | `resolving-merge-conflicts` | https://github.com/mattpocock/skills (`skills/engineering/resolving-merge-conflicts`, since removed upstream) | MIT | Matt Pocock | verified, see note N2 |
 | `review-animations` | https://github.com/emilkowalski/skills (`skills/review-animations`) | MIT | Emil Kowalski | verified |
-| `review-codebase` | https://github.com/mattpocock/skills (`skills/engineering/code-review`) | MIT | Matt Pocock | verified |
+| `review-diff` | https://github.com/mattpocock/skills (`skills/engineering/code-review`) | MIT | Matt Pocock | verified |
 | `security-reviewer` | https://github.com/Jeffallan/claude-skills (`plugin/skills/security-reviewer`) | MIT | Not named in licence (author: Jeffallan) | verified, see notes N6, N7 |
 | `shadcn` | https://github.com/shadcn-ui/ui (`skills/shadcn`) | MIT | shadcn | verified |
 | `socialite-development` | https://github.com/laravel/socialite (`resources/boost/skills/socialite-development`) | MIT | Taylor Otwell | verified |
@@ -126,7 +126,7 @@ One full text per distinct licence and copyright holder. The skill folders that 
 
 ### A1. MIT - Matt Pocock
 
-Applies to: `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `improve-codebase-architecture`, `prototype`, `research`, `resolving-merge-conflicts`, `review-codebase`, `tdd`, `to-spec`, `to-tickets`, `writing-for-agents`.
+Applies to: `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `improve-codebase-architecture`, `prototype`, `research`, `resolving-merge-conflicts`, `review-diff`, `tdd`, `to-spec`, `to-tickets`, `writing-for-agents`.
 
 ```text
 MIT License

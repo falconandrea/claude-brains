@@ -12,7 +12,7 @@ verification-gates
 
 # Engineering-process & knowledge skills.
 diagnosing-bugs
-review-codebase
+review-diff
 lessons-gardener
 progress-gardener
 context-audit
