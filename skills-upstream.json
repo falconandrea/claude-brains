@@ -7,10 +7,16 @@
       "commit": "6dc8f1d7cd7ce59b8b65b693f05050c9e7b70270",
       "basis": "frontmatter"
     },
+    "choreograph": {
+      "repo": "emilkowalski/skills",
+      "path": "skills/choreograph",
+      "commit": "5feb47473c2b4f0b160c7d82f5361e0669e6864f",
+      "basis": "exact"
+    },
     "find-skills": {
       "repo": "vercel-labs/skills",
       "path": "skills/find-skills",
-      "commit": "0b8fb22aaa7f82447d4befe1b6a95d30a5b279b8",
+      "commit": "773fb2c7bbf16781670a3520affc4abd0c6151ae",
       "basis": "exact"
     },
     "grill-with-docs": {
@@ -28,13 +34,13 @@
     "i-have-adhd": {
       "repo": "ayghri/i-have-adhd",
       "path": "skills/i-have-adhd",
-      "commit": "2ed064090711586e0c97a2fbbf15465fe8f1808b",
+      "commit": "8b2ebe1769ebbba539ccfcd5176ea5b329926fe4",
       "basis": "exact"
     },
     "improve-animations": {
       "repo": "emilkowalski/skills",
       "path": "skills/improve-animations",
-      "commit": "f736679c420f34e5a63d2dfdc74db35520d75a7b",
+      "commit": "17a34418ac3085aa806f09be5669100ad13117a5",
       "basis": "exact"
     },
     "ponytail-review": {

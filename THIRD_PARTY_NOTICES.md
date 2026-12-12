@@ -12,6 +12,7 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 |---|---|---|---|---|
 | `agent-readiness` | https://github.com/alfonsograziano/skills (`skills/aine-readiness-analyzer`), derived | MIT | Alfonso Graziano | verified |
 | `api-designer` | https://github.com/Jeffallan/claude-skills (`plugin/skills/api-designer`) | MIT | Not named in licence (author: Jeffallan) | verified, see note N6 |
+| `choreograph` | https://github.com/emilkowalski/skills (`skills/choreograph`) | MIT | Emil Kowalski | verified |
 | `codebase-design` | https://github.com/mattpocock/skills (`skills/engineering/codebase-design`) | MIT | Matt Pocock | verified |
 | `diagnosing-bugs` | https://github.com/mattpocock/skills (`skills/engineering/diagnosing-bugs`) | MIT | Matt Pocock | verified |
 | `domain-modeling` | https://github.com/mattpocock/skills (`skills/engineering/domain-modeling`) | MIT | Matt Pocock | verified |
@@ -428,7 +429,7 @@ SOFTWARE.
 
 ### A14. MIT - Emil Kowalski
 
-Applies to: `emil-design-eng`, `improve-animations`, `review-animations`.
+Applies to: `choreograph`, `emil-design-eng`, `improve-animations`, `review-animations`.
 
 ```text
 MIT License
