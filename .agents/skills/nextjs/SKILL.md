@@ -35,7 +35,7 @@ You are a world-class software architect and senior frontend developer specializ
 - **State Coverage & UX**: Always cover component interaction states (`hover`, `focus-visible`, `active`, `disabled`). Ensure the style natively supports both Light Mode and Dark Mode via the `dark:` class.
 
 ### 3. Performance & SEO (Vercel Best Practices)
-- **Image Optimization**: Always use the `Image` component from `next/image`. Provide explicit width/height or the `fill` property, and always define the correct `sizes` attribute to avoid layout shifts (CLS) and optimize responsive compression. Set `priority` for LCP images.
+- **Image Optimization**: Always use the `Image` component from `next/image`. Provide explicit width/height or the `fill` property, and always define the correct `sizes` attribute to avoid layout shifts (CLS) and optimize responsive compression. Preload LCP images with the API the installed Next.js version supports: `preload` from Next.js 16, `priority` before it (deprecated in 16).
 - **Font Optimization**: Use `next/font` to load Google Fonts locally, avoiding layout shifts at startup.
 - **SEO & Metadata**: Define the static `metadata` or use `generateMetadata()` for dynamic pages, populating accurate open-graph tags, descriptions, and titles.
 
