@@ -89,6 +89,15 @@ const remoteText = (repo, path, ref) => {
   return j?.content ? Buffer.from(j.content, "base64").toString("utf8") : null;
 };
 
+// true when no file under `dir` differs between `base` and `head` (a base may be a repo-wide
+// snapshot newer than the last commit touching the directory)
+const untouchedBetween = (repo, dir, base, head) => {
+  const cmp = gh(`repos/${repo}/compare/${base}...${head}`);
+  if (!cmp?.files) return false;
+  if (cmp.total_commits === 0) return true;
+  return cmp.files.length < 300 && !cmp.files.some((f) => f.filename.startsWith(`${dir}/`) && (f.additions > 0 || f.deletions > 0 || f.status !== "modified"));
+};
+
 const blobSha = (file) => execFileSync("git", ["hash-object", file], { encoding: "utf8" }).trim();
 
 const localDirOf = (name) => [join(ROOT, ".agents", "skills", name), join(ROOT, "extra", "skills", name)].find((d) => existsSync(join(d, "SKILL.md")));
@@ -152,8 +161,9 @@ const run = () => {
       pins.skills[r.name] = { repo: r.repo, path: r.path, commit: pin, basis: "frontmatter" };
     }
 
-    const matchesPin = pin && head && pin !== head ? localMatches(r.repo, r.path, pin, localDir) : false;
-    const state = classify({ path: r.path, pin, head, matchesPin });
+    const moved = pin && head && pin !== head && !untouchedBetween(r.repo, r.path, pin, head);
+    const matchesPin = moved ? localMatches(r.repo, r.path, pin, localDir) : false;
+    const state = classify({ path: r.path, pin, head: moved ? head : pin, matchesPin });
     report.push([r.name, state, pin?.slice(0, 8) ?? "-", head?.slice(0, 8) ?? "-"]);
 
     if (state === "needs-merge") prompts.push(mergePrompt({ name: r.name, localDir: localDir.replace(`${ROOT}/`, ""), repo: r.repo, path: r.path, base: pin, head }));
