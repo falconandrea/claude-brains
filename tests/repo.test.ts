@@ -188,7 +188,7 @@ test("no catalog or template file refers to the Pi runtime", () => {
     const full = join(ROOT, entry);
     return statSync(full).isDirectory() ? [...filesUnder(full)] : [full];
   });
-  assert.ok(files.length > 400, `expected the whole catalog to be scanned, got ${files.length} files`);
+  assert.ok(files.length > 300, `expected the whole catalog to be scanned, got ${files.length} files`);
 
   const hits: string[] = [];
   const allowedHits = new Set<string>();

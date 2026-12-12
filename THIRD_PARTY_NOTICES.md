@@ -26,14 +26,10 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 | `improve-animations` | https://github.com/emilkowalski/skills (`skills/improve-animations`) | MIT | Emil Kowalski | verified |
 | `improve-codebase-architecture` | https://github.com/mattpocock/skills (`skills/engineering/improve-codebase-architecture`) | MIT | Matt Pocock | verified |
 | `karpathy-guidelines` | https://github.com/multica-ai/andrej-karpathy-skills (formerly forrestchang/andrej-karpathy-skills; `skills/karpathy-guidelines`) | MIT (declared) | Not stated (author: forrestchang per plugin.json) | verified, see note N8 |
-| `laravel-best-practices` | https://github.com/laravel/boost (`.ai/laravel/skill/laravel-best-practices`) | MIT | Taylor Otwell | verified |
-| `laravel-permission-development` | https://github.com/spatie/laravel-permission (`resources/boost/skills/laravel-permission-development`) | MIT | Spatie bvba | verified |
-| `livewire-development` | https://github.com/laravel/boost (`.ai/livewire/*/skill/livewire-development`) | MIT | Taylor Otwell | verified |
 | `next-bundle-optimizer` | https://github.com/vercel/next.js (`skills/next-bundle-optimizer`) | MIT | Vercel, Inc. | verified, see note N11 |
 | `next-performance` | https://github.com/vercel/next.js (`skills/next-performance`) | MIT | Vercel, Inc. | verified, see note N11 |
 | `nodejs-backend-patterns` | https://github.com/wshobson/agents (`plugins/javascript-typescript/skills/nodejs-backend-patterns`) | MIT | Seth Hobson | verified |
 | `nodejs-best-practices` | https://github.com/vudovn/antigravity-kit (`.agents/skills/nodejs-best-practices`); redistributed via sickn33/agentic-awesome-skills | MIT | VUDOVN; Antigravity User | verified, see note N10 |
-| `pest-testing` | https://github.com/laravel/boost (`.ai/pest/{3,4}/skill/pest-testing`, removed upstream in #769) | MIT | Taylor Otwell | verified, see note N2 |
 | `ponytail-review` | https://github.com/DietrichGebert/ponytail (`skills/ponytail-review`), adapted | MIT | DietrichGebert | verified |
 | `prototype` | https://github.com/mattpocock/skills (`skills/engineering/prototype`) | MIT | Matt Pocock | verified |
 | `react-doctor` | https://github.com/millionco/react-doctor (`skills/react-doctor`) | Modified MIT (NOASSERTION) | Million Software, Inc. | verified, see note N4 |
@@ -43,7 +39,6 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 | `review-diff` | https://github.com/mattpocock/skills (`skills/engineering/code-review`) | MIT | Matt Pocock | verified |
 | `security-reviewer` | https://github.com/Jeffallan/claude-skills (`plugin/skills/security-reviewer`) | MIT | Not named in licence (author: Jeffallan) | verified, see notes N6, N7 |
 | `shadcn` | https://github.com/shadcn-ui/ui (`skills/shadcn`) | MIT | shadcn | verified |
-| `socialite-development` | https://github.com/laravel/socialite (`resources/boost/skills/socialite-development`) | MIT | Taylor Otwell | verified |
 | `sql-pro` | https://github.com/Jeffallan/claude-skills (`plugin/skills/sql-pro`) | MIT | Not named in licence (author: Jeffallan) | verified, see note N6 |
 | `supabase-postgres-best-practices` | https://github.com/supabase/agent-skills (`skills/supabase-postgres-best-practices`) | MIT | Supabase | verified |
 | `tailwind-design-system` | https://github.com/wshobson/agents (`plugins/frontend-mobile-development/skills/tailwind-design-system`) | MIT | Seth Hobson | verified |
@@ -58,7 +53,6 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 | `vercel-react-best-practices` | https://github.com/vercel-labs/agent-skills (`skills/react-best-practices`) | MIT (declared) | Vercel (named as author; no copyright line upstream) | verified, see note N5 |
 | `vercel-react-view-transitions` | https://github.com/vercel-labs/agent-skills (`skills/react-view-transitions`) | MIT (declared) | Vercel (named as author; no copyright line upstream) | verified, see note N5 |
 | `verification-before-completion` | https://github.com/obra/superpowers (`skills/verification-before-completion`) | MIT | Jesse Vincent | verified |
-| `volt-development` | https://github.com/laravel/boost (`.ai/volt/skill/volt-development`) | MIT | Taylor Otwell | verified |
 | `web-design-guidelines` | https://github.com/vercel-labs/agent-skills (`skills/web-design-guidelines`) | MIT (declared by repo README) | Vercel (named as author; no copyright line upstream) | verified, see note N5 |
 | `webapp-testing` | https://github.com/anthropics/skills (`skills/webapp-testing`) | Apache-2.0 | Not stated in the licence file | verified, see note N3 |
 | `writing-for-agents` | https://github.com/mattpocock/skills (`skills/productivity/writing-for-agents`) | MIT | Matt Pocock | verified |
@@ -68,8 +62,7 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 - **N2 - removed upstream.** The skill no longer exists at upstream HEAD. The
   match was verified against the last upstream revision that contained it
   (`resolving-merge-conflicts`: identical to the revision before commit
-  `daa01d8a`; `pest-testing`: matching frontmatter in laravel/boost before
-  PR #769).
+  `daa01d8a`).
 - **N3 - Apache-2.0, holder not stated.** The `LICENSE.txt` shipped upstream
   (and in each skill folder here, identical) is the unfilled Apache 2.0 text
   with no copyright line. The skills are published by Anthropic in
@@ -322,7 +315,7 @@ SOFTWARE.
 
 ### A8. MIT - Taylor Otwell
 
-Applies to: `laravel-best-practices`, `livewire-development`, `pest-testing`, `socialite-development`, `tailwindcss-development`, `volt-development`.
+Applies to: `tailwindcss-development`.
 
 ```text
 The MIT License (MIT)
@@ -348,61 +341,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### A9. MIT - Spatie bvba
-
-Applies to: `laravel-permission-development`.
-
-```text
-The MIT License (MIT)
-
-Copyright (c) Spatie bvba <info@spatie.be>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-```
-
-### A10. MIT - Supabase
-
-Applies to: `supabase-postgres-best-practices`.
-
-```text
-MIT License
-
-Copyright (c) 2026 Supabase
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
 
 ### A11. MIT - shadcn
 

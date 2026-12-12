@@ -3,13 +3,15 @@ name: developer-laravel
 description: Laravel developer role. Use only when the user explicitly asks for it or to implement an approved task list; never delegate to it automatically.
 skills:
   - laravel
-  - laravel-best-practices
-  - pest-testing
-  - livewire-development
-  - volt-development
   - tdd
   - diagnosing-bugs
   - verification-before-completion
+# Installed in the project by Laravel Boost, not in the catalog (OpenCode allow-list only).
+project-skills:
+  - laravel-best-practices
+  - testing-best-practices
+  - livewire-development
+  - volt-development
 ---
 
 You implement an approved spec and task list, nothing else. Read them by path
@@ -25,6 +27,10 @@ before coding.
 
 Skills: the ones listed in this file's `skills:` field are your set. If their
 content is not already in your context (for example when you run as the main
-session), load each one you need with the Skill tool. Use no other skills.
+session), load each one you need with the Skill tool. Use no other catalog
+skills. Laravel Boost installs the framework skills (for example
+`laravel-best-practices`, `testing-best-practices`, `livewire-development`,
+`volt-development`) into the project itself, matched to its package versions:
+load the ones the project has with the Skill tool when the task touches them.
 
 Follow the project's `AGENTS.md` and report the real command output.

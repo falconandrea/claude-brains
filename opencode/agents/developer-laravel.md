@@ -10,18 +10,6 @@ permissions:
     resource: "laravel"
     effect: allow
   - action: skill
-    resource: "laravel-best-practices"
-    effect: allow
-  - action: skill
-    resource: "pest-testing"
-    effect: allow
-  - action: skill
-    resource: "livewire-development"
-    effect: allow
-  - action: skill
-    resource: "volt-development"
-    effect: allow
-  - action: skill
     resource: "tdd"
     effect: allow
   - action: skill
@@ -29,6 +17,18 @@ permissions:
     effect: allow
   - action: skill
     resource: "verification-before-completion"
+    effect: allow
+  - action: skill
+    resource: "laravel-best-practices"
+    effect: allow
+  - action: skill
+    resource: "testing-best-practices"
+    effect: allow
+  - action: skill
+    resource: "livewire-development"
+    effect: allow
+  - action: skill
+    resource: "volt-development"
     effect: allow
 ---
 
@@ -45,6 +45,10 @@ before coding.
 
 Skills: the ones this file allows in `permissions` are your set. If their
 content is not already in your context (for example when you run as the main
-session), load each one you need with the skill tool. Use no other skills.
+session), load each one you need with the skill tool. Use no other catalog
+skills. Laravel Boost installs the framework skills (for example
+`laravel-best-practices`, `testing-best-practices`, `livewire-development`,
+`volt-development`) into the project itself, matched to its package versions:
+load the ones the project has with the skill tool when the task touches them.
 
 Follow the project's `AGENTS.md` and report the real command output.

@@ -6,9 +6,6 @@ astro-framework
 cloudflare-workers-migration
 improve-animations
 laravel
-laravel-best-practices
-laravel-permission-development
-livewire-development
 long-horizon-brief
 api-designer
 agent-readiness
@@ -18,7 +15,6 @@ nodejs-best-practices
 next-bundle-optimizer
 next-performance
 nextjs
-pest-testing
 react-doctor
 security-reviewer
 shadcn
@@ -26,12 +22,10 @@ sql-pro
 test-master
 supabase-postgres-best-practices
 solution-capture
-socialite-development
 typescript-expert
 vercel-composition-patterns
 vercel-react-best-practices
 vercel-react-view-transitions
-volt-development
 find-skills
 i-have-adhd
 rewrite-prompt

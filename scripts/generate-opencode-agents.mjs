@@ -17,10 +17,13 @@ export const convert = (text) => {
   const body = rest.join("---");
   const get = (k) => fm.match(new RegExp(`^${k}:\\s*(.+)$`, "m"))?.[1].trim();
   const skills = [...(fm.split(/^skills:\s*$/m)[1]?.split(/^\S/m)[0] ?? "").matchAll(/^\s+-\s+(\S+)/gm)].map((m) => m[1]);
+  // `project-skills:` names skills the project installs itself (for example Laravel Boost);
+  // they are not in the catalog but must stay allowed under the deny-all rule.
+  const projectSkills = [...(fm.split(/^project-skills:\s*$/m)[1]?.split(/^\S/m)[0] ?? "").matchAll(/^\s+-\s+(\S+)/gm)].map((m) => m[1]);
   const readOnly = /^disallowedTools:.*\bEdit\b/m.test(fm);
   const perms = [
     ["skill", "*", "deny"],
-    ...skills.map((s) => ["skill", s, "allow"]),
+    ...[...skills, ...projectSkills].map((s) => ["skill", s, "allow"]),
     ...(readOnly ? [["edit", "*", "deny"]] : []),
   ];
   const lines = [
