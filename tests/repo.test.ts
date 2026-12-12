@@ -271,3 +271,12 @@ test("the generated OpenCode agents match what the generator produces from agent
     "opencode/agents has files without a source role",
   );
 });
+
+test("the README skill catalog matches what the generator produces", async () => {
+  const { render } = await import("../scripts/generate-skills-catalog.mjs");
+  assert.equal(
+    readFileSync(join(ROOT, "README.md"), "utf8"),
+    render(),
+    "README.md skill catalog is out of date; run node scripts/generate-skills-catalog.mjs",
+  );
+});
