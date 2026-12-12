@@ -22,8 +22,8 @@
     "grill-with-docs": {
       "repo": "mattpocock/skills",
       "path": "skills/engineering/grill-with-docs",
-      "commit": "658d53e6ded8cc0eaa26a96e0580bee9381ca0e3",
-      "basis": "frontmatter"
+      "commit": "447ca70872026d5b79d6073a546dac082117fed7",
+      "basis": "reviewed"
     },
     "html-report": {
       "repo": "alfonsograziano/skills",
@@ -52,20 +52,20 @@
     "research": {
       "repo": "mattpocock/skills",
       "path": "skills/engineering/research",
-      "commit": "0d74d01cbc64ca27778a49b38599f70c534e76a0",
-      "basis": "frontmatter"
+      "commit": "7739eaed7f8f3915437a8def198a6d0d7206dbc7",
+      "basis": "reviewed"
     },
     "review-diff": {
       "repo": "mattpocock/skills",
       "path": "skills/engineering/code-review",
-      "commit": "7739eaed7f8f3915437a8def198a6d0d7206dbc7",
-      "basis": "frontmatter"
+      "commit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f",
+      "basis": "reviewed"
     },
     "tdd": {
       "repo": "mattpocock/skills",
       "path": "skills/engineering/tdd",
-      "commit": "321658273cb1d20b76026717d027d505790106d4",
-      "basis": "frontmatter"
+      "commit": "5bcbabacf49c8158152a05ce361e0b5b846dd888",
+      "basis": "reviewed"
     },
     "to-spec": {
       "repo": "mattpocock/skills",

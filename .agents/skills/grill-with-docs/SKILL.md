@@ -21,9 +21,9 @@ metadata:
     via agents/openai.yaml instead of upstream's disable-model-invocation
     flag, and a manual behavioral eval protocol is added under evals/.
   last_upstream_review:
-    date: 2026-09-22
+    date: 2026-12-12
     commit: 447ca70872026d5b79d6073a546dac082117fed7
-    outcome: no-action
+    outcome: no-action (upstream stub changed only; local workflow is self-contained)
 ---
 
 # Grill with Docs

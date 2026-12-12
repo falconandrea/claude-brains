@@ -20,12 +20,12 @@ metadata:
     selectively-import / reject verdict with revisit triggers, and a
     report-only boundary.
   last_upstream_review:
-    date: 2026-09-22
-    commit: 321658273cb1d20b76026717d027d505790106d4
-    outcome: no-action
+    date: 2026-12-12
+    commit: 7739eaed7f8f3915437a8def198a6d0d7206dbc7
+    outcome: merged (fresh context window instruction; wording)
 ---
 
-Spin up a **background agent** to do the research, so you keep working while it reads.
+Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.
 
 ## Mode selection
 

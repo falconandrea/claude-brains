@@ -21,12 +21,12 @@ metadata:
     from an earlier reviewer role (C2). Declared management: local so upstream updates
     can no longer silently overwrite these rules.
   last_upstream_review:
-    date: 2026-10-30
-    commit: 7739eaed7f8f3915437a8def198a6d0d7206dbc7
-    outcome: upstream evolved (fresh sub-agent context, explicit parallel dispatch, standards-source search wording); those refinements were not present in the installed revision and are superseded by the local M1 contract — re-evaluate on the next upstream review
+    date: 2026-12-12
+    commit: 793bb190af8077b579b3d0e1b6dcfc5f41c21f6f
+    outcome: merged (diff against the merge-base plus untracked files); sub-agent parts stay superseded by the local inline contract
 ---
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Two-axis review of the changes since a fixed point the user supplies:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
@@ -48,7 +48,7 @@ The issue tracker is described in `.ai/agents/issue-tracker.md`. If that file is
 
 Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`.
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not halfway through a pass.
 
@@ -94,13 +94,13 @@ Do the Standards pass fully, write down its findings, then do the Spec pass with
 
 **Standards pass brief** includes:
 
-- The full diff command and commit list.
+- Both diff commands and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (a sub-agent has no other access to it).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec pass brief** includes:
 
-- The diff command and commit list.
+- Both diff commands and the commit list.
 - The path or fetched contents of the spec and its task list.
 - The brief: "Report: (a) acceptance criteria / requirements the spec asked for that are missing or partial — quote the criterion and say what in the diff fails or omits it; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong; (d) planned tasks with no corresponding change in the diff. Quote the spec line or task ID for each finding and name the diff location that shows the problem or gap. Under 400 words."
 

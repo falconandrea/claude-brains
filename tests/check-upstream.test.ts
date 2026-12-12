@@ -49,6 +49,6 @@ test("every entry of skills-upstream.json names a skill and a full commit sha", 
   for (const [name, entry] of Object.entries(pins)) {
     assert.ok(existsSync(join(ROOT, ".agents", "skills", name)) || existsSync(join(ROOT, "extra", "skills", name)), `${name}: no such skill`);
     assert.match(entry.commit, /^[0-9a-f]{40}$/, `${name}: commit must be a full sha`);
-    assert.ok(["exact", "frontmatter"].includes(entry.basis), `${name}: unknown basis`);
+    assert.ok(["exact", "frontmatter", "reviewed"].includes(entry.basis), `${name}: unknown basis`);
   }
 });
