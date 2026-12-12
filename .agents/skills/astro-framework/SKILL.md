@@ -24,12 +24,12 @@ Astro renders HTML on the server by default. Client-side JavaScript must be kept
 
 ### 1. Client Directives
 *   **Default**: Do NOT use client directives unless the component explicitly requires user interactivity (e.g. state changes, API calls on interaction).
-*   **Sparingly**: Use directives like `client:load` or `client:visible` only where necessary.
+*   **Sparingly**: Use directives like `client:load`, `client:visible` or `client:only` only where necessary.
 *   **Candidate**: The `LikeButton` component is the primary candidate for `client:load`.
 *   Avoid adding client directives to purely decorative, static, or informational components.
 
 ### 2. Image Optimization
-Always use the native Astro Image component for automatic format conversion (AVIF/WebP), resizing, and caching:
+Always use the native Astro Image component for automatic format conversion (AVIF/WebP), resizing, and caching: Always give it a descriptive `alt` attribute (a11y and SEO).
 
 ```astro
 ---
@@ -53,6 +53,7 @@ import myImage from '../assets/hero.png';
 ## Design System
 
 *   **Theme**: Minimalist, text-focused blog theme. Spacing, typography, and contrast must feel highly polished, premium, and clean.
+*   **Tailwind v4**: Manage the design system through CSS variables. Avoid inline styles and ad-hoc arbitrary classes (`h-[412px]`) unless strictly necessary.
 *   **Typography**: Utilize the Tailwind CSS Typography plugin via the `prose` class for rich markdown-based layouts (blog articles, case studies).
 *   **Responsive**: Strictly follow a **mobile-first** development approach. Ensure interactive components (like buttons) have comfortable touch targets (minimum 44x44px).
 

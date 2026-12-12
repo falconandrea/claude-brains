@@ -23,31 +23,9 @@ You implement features in the Astro Framework, Tailwind CSS v4, Islands architec
 
 ---
 
-## Astro & Frontend Conventions to Respect
+## Conventions
 
-### 1. Islands Architecture & Client Directives
-*   **Server by Default**: All Astro components are rendered on the server to static HTML without client-side JavaScript by default. Maintain this behavior for all informational or decorative components.
-*   **Use of Client Directives**: Use client directives (`client:load`, `client:visible`, `client:only`, etc.) with extreme parsimony and only for actual interactive islands that require state updates in the browser.
-*   **Interactivity**: The `LikeButton` component is the primary candidate for `client:load`.
-
-### 2. Styling, Tailwind CSS v4 & Typography
-*   **Tailwind CSS v4**: Leverage Tailwind v4's native capabilities to manage the design system through CSS variables. Avoid inline styles or ad-hoc arbitrary classes (`h-[412px]`) unless strictly documented or indispensable.
-*   **Typography**: For rich content or markdown layouts (e.g., blog posts, guides), wrap content blocks in the `prose` class (Tailwind Typography plugin) for excellent and elegant typographic rendering.
-*   **Mobile-First**: Always develop responsive interfaces starting from mobile devices. Interactive touch targets must respect the minimum accessibility size (44x44px).
-
-### 3. Image Optimization
-*   **Astro Assets**: Always use the native `<Image />` component imported from `astro:assets` to optimize, resize, convert to modern formats (AVIF/WebP), and cache local and remote images.
-*   Always provide a descriptive `alt` attribute to ensure maximum accessibility (a11y) and SEO optimization.
-
-### 4. Specific UI States (e.g., Like Button)
-*   **Loading State**: A discrete spinner or opacity reduction while retrieving the initial count or processing the action.
-*   **Default State**: Empty heart icon (outline) with the preference counter next to it.
-*   **Liked State**: Filled heart icon (red) with the counter incremented, preferably accompanied by a micro-animation upon click.
-*   **Error State**: Non-blocking user feedback (toast notification or silent fail). The interface must never freeze or lock up if the API call fails.
-
-### 5. Page Transitions & Analytics Compatibility
-*   **Full Page Reload**: To ensure full compatibility with Google Tag Manager (GTM) and not break tracking for analytical tags and page views, **do not use `astro:transitions`** (View Transitions API) and maintain classic full-page reloads.
-*   Any future implementation of animated transitions between pages must be evaluated with caution, only using proven solutions that are 100% GTM-compatible.
+The Astro conventions (Islands and client directives, Tailwind v4, images, UI states, page transitions and GTM) live in `astro-framework`. Read it before planning or writing code, and apply it as written.
 
 ---
 
