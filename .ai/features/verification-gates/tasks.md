@@ -145,6 +145,12 @@ Feed the pilot findings back into the recipes. Decide on:
 - a light Stop hook (D4), only on changed files and guarded against loops;
 - which optional-tier items to adopt.
 
+Also: promote rules proven in two or more projects into the recipes and make
+`/setup` start a new project with them (a default `check`, the no-loosening
+wording and the standard config-contract tests). Do it after two or three
+rollouts, once it is clear what is really common; the private
+`cross-project.md` is the input.
+
 Update this spec's decisions. Order the remaining consumers in the rollout
 file and migrate them one at a time.
 
@@ -153,3 +159,18 @@ file and migrate them one at a time.
 - Verification: `npm test` for any catalog change; the decisions are recorded
   in the spec.
 - Satisfies: AC-9 follow-up, D4.
+
+## T10 — Cross-project lessons
+
+Status: done (2026-12-10) — wording only; first real use is the next rollout
+
+A private file, `~/.claude-brains/cross-project.md`, holds rules proven in one
+project and reusable on the same stack. `solution-capture` proposes a line for it
+(item 7). `verification-gates` reads it for the project's stack and offers its
+rules as candidate checks. A rule that is generic and verified in two or more
+projects is promoted to a recipe, without project names. `/setup` is unchanged
+for now.
+
+- Affected areas: `.agents/skills/solution-capture/SKILL.md`,
+  `.agents/skills/verification-gates/SKILL.md`, the private file.
+- Verification: `npm test`; `git diff --check`; no consumer names in the diff.

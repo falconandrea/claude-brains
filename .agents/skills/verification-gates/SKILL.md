@@ -27,6 +27,11 @@ configs and the CI workflow. Record:
 - the services the tests need (database, containers);
 - what CI runs.
 
+If `~/.claude-brains/cross-project.md` exists, read the sections for this
+project's stack: they list rules proven in other projects, with the check that
+enforces each. Use them as candidates in step 3, and never copy names or
+paths from that file into the project.
+
 Then read the recipe for the stack: [Laravel](references/laravel.md), or
 [TypeScript](references/typescript.md) for Next.js, Astro and Node.
 
@@ -61,8 +66,9 @@ Present:
    its package and config. Nothing is installed until approved.
 4. The `AGENTS.md` wording from step 5, naming this project's real config
    files.
-5. Candidate checks drawn from `.ai/memory/lessons.md`: lessons that a test,
-   arch rule, lint rule or config-contract test could enforce.
+5. Candidate checks drawn from `.ai/memory/lessons.md` and from the
+   cross-project file: lessons that a test, arch rule, lint rule or
+   config-contract test could enforce, marking which apply to this project.
 
 End the turn and wait. Approval covers only the items the user accepts.
 

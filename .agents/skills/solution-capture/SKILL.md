@@ -40,11 +40,15 @@ Before writing, present a proposal containing:
 4. the file, test, issue, PR, or ADR references supporting the root cause and
    applied solution;
 5. every remaining hypothesis, which must be removed from factual sections or
-   retained only as a clearly marked explanation under `Failed attempts`; and
+   retained only as a clearly marked explanation under `Failed attempts`;
 6. the enforcing check: whether a test, arch rule, lint rule, type or
    config-contract test can stop the problem from recurring. When one can,
    name its kind, its path and the failure message that tells the next agent
-   what to do instead; when none can, say why in one line.
+   what to do instead; when none can, say why in one line; and
+7. reuse: whether the lesson plausibly applies to other projects on the same
+   stack. When it does and `~/.claude-brains/cross-project.md` exists, propose
+   one line for it (rule, why, check if any). Never include project names in
+   a repository file.
 
 Correct unsupported claims before presenting the proposal. Ask the user to
 approve or reject this exact capture. End the turn at this gate. Invocation of
@@ -53,7 +57,8 @@ the skill, approval of the original fix, or silence does not approve the capture
 ## Write after approval
 
 Approval authorizes only these changes (the third only when the approved
-proposal includes an enforcing check):
+proposal includes an enforcing check, the fourth only when it includes a
+cross-project line):
 
 1. Create `.ai/memory/solutions/<category>/<problem-slug>.md` from
    `.ai/memory/solutions/_TEMPLATE.md` when the template exists, preserving this
@@ -102,6 +107,9 @@ proposal includes an enforcing check):
 3. Add the approved enforcing check, name it under `Prevention`, and append
    its path to the index line's `Refs:`. Run it: it passes on the current
    code, and, when practical, fails with the fix reverted.
+
+4. Append the approved line to `~/.claude-brains/cross-project.md`, under the
+   matching stack heading. This file is outside the repository: do not commit it.
 
 Use ISO-8601 calendar dates. `category` must match the directory. Keep `created`
 unchanged on later edits and use `updated` only as a maintenance signal, not a
