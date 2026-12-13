@@ -1,11 +1,15 @@
 ---
 name: review-diff
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews as separate passes in this session (sub-agents only on request) and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along three axes: Standards (does the code follow this repo's documented coding standards?), Spec (does the code match what the originating issue/spec asked for?) and Correctness (does it work, hold under real load and have tests where it is risky?). Runs the reviews as separate passes in this session (sub-agents only on request) and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 license: MIT
 metadata:
   management: local
   provenance: adopted
   origins:
+    - repository: https://github.com/DietrichGebert/ponytail
+      path: skills/ponytail-review/SKILL.md
+      commit: c11c373e (v5.4.0 line; ideas adapted, text not copied)
+      license: MIT
     - repository: https://github.com/mattpocock/skills
       path: skills/engineering/code-review/SKILL.md
       commit: unknown (imported via npx skills before local adoption; the original installed upstream revision was never pinned — the lock file recorded only a content hash)
@@ -18,20 +22,24 @@ metadata:
     (`spec.md` + `tasks.md`, including historical `prd-`/`tasks-` files),
     acceptance-criteria verification, verifiable-findings rules, the
     review-is-not-fixing boundary and the test-quality questions transferred
-    from an earlier reviewer role (C2). Declared management: local so upstream updates
-    can no longer silently overwrite these rules.
+    from an earlier reviewer role (C2). The Correctness axis and the three
+    lean smells (Existing Helper Ignored, Reinvented Platform, Dead Code) are
+    adapted from DietrichGebert/ponytail v5 (skills/ponytail-review). Declared
+    management: local so upstream updates can no longer silently overwrite
+    these rules.
   last_upstream_review:
     date: 2026-12-12
     commit: 793bb190af8077b579b3d0e1b6dcfc5f41c21f6f
     outcome: merged (diff against the merge-base plus untracked files); sub-agent parts stay superseded by the local inline contract
 ---
 
-Two-axis review of the changes since a fixed point the user supplies:
+Three-axis review of the changes since a fixed point the user supplies:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
+- **Correctness**: does the code work, hold at the expected load, and carry a test where it is risky?
 
-Run the two axes as **separate passes in this session**, one after the other, each judged only against its own sources so the axes don't contaminate each other; then aggregate. Use sub-agents (one per axis, in parallel) only when the user asks for them, or when the diff is too large to hold in one context.
+Run the three axes as **separate passes in this session**, one after the other, each judged only against its own sources so the axes don't contaminate each other; then aggregate. Use sub-agents (one per axis, in parallel) only when the user asks for them, or when the diff is too large to hold in one context.
 
 **Review is not fixing.** This skill reports findings; it does not edit code,
 write the missing work, or repair what it finds. Corrections are a separate
@@ -86,11 +94,14 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Speculative Generality**: abstraction, parameters, or hooks added for needs the spec doesn't have. → delete it; inline back until a real need shows.
 - **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
+- **Existing Helper Ignored**: new code redoes what a helper already in the repo does (name its path). → call the helper.
+- **Reinvented Platform**: hand-written code, or a new dependency, for what the standard library or the platform already provides (name the function or feature). → use that.
+- **Dead Code**: code, options or branches nothing reaches. → delete it.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 4. Run the two passes
+### 4. Run the three passes
 
-Do the Standards pass fully, write down its findings, then do the Spec pass without reusing the Standards reasoning. The prompts below are the briefs for each pass; hand them to sub-agents only if the user asked for that.
+Do the Standards pass fully and write down its findings, then the Spec pass, then the Correctness pass, each without reusing the earlier reasoning. The prompts below are the briefs for each pass; hand them to sub-agents only if the user asked for that.
 
 **Standards pass brief** includes:
 
@@ -104,15 +115,21 @@ Do the Standards pass fully, write down its findings, then do the Spec pass with
 - The path or fetched contents of the spec and its task list.
 - The brief: "Report: (a) acceptance criteria / requirements the spec asked for that are missing or partial — quote the criterion and say what in the diff fails or omits it; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong; (d) planned tasks with no corresponding change in the diff. Quote the spec line or task ID for each finding and name the diff location that shows the problem or gap. Under 400 words."
 
+**Correctness pass brief** includes:
+
+- Both diff commands and the commit list.
+- The code the diff touches, which the pass reads itself (a sub-agent gets the paths): the callers of every changed function, what the changed code calls, the tests, and the README and deploy config for the expected load (one person running a script, or many users and processes at once; say which load you assumed).
+- The brief: "Report only findings that come with a concrete case, 'this input or situation leads to this wrong result': (a) Bug: wrong result, crash, a missed edge case (empty, zero, last item, rounding, time zones, the values just below and just above each limit), a caller broken by a changed signature or behaviour; (b) Risk: injection, weak randomness, secrets, missing checks on user input, data loss (errors swallowed, writes in the wrong order, no transaction); (c) Scale: check-then-write races, the same work done by every process, unbounded growth, a query per item, O(n²) on large input; (d) Missing test: risky new logic (a branch, a parser, money, security, a data write, a bug fix) with no test that fails when it breaks; (e) Speed: a large slowdown is a finding, a small win is a suggestion. Re-read the lines before reporting and drop what the code disproves (the caller exists, the value can be empty). A `shortcut:` comment that names its limit is a decision, not a finding, unless the expected load already crosses it. Name the smallest fix in one line and do not apply it. Under 400 words."
+
 If the spec is missing, skip the Spec pass and note this in the final report.
 
 ### 5. Aggregate
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_). Drop or rewrite any finding that is not verifiable (no diff location, no cited requirement/standard, or a matter of taste presented as a defect); say so explicitly rather than passing it through.
+Present the three reports under `## Standards`, `## Spec` and `## Correctness` headings, verbatim or lightly cleaned, numbering findings continuously so the user can answer "fix 2 and 5". Do **not** merge or rerank findings, because the axes are deliberately separate (see _Why three axes_). Drop or rewrite any finding that is not verifiable (no diff location, no cited requirement/standard, or a matter of taste presented as a defect); say so explicitly rather than passing it through.
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
-## Test-quality questions (both axes)
+## Test-quality questions (all axes)
 
 When the diff adds or changes tests — or when you are tempted to request more tests — ask, per assertion:
 
@@ -122,11 +139,12 @@ When the diff adds or changes tests — or when you are tempted to request more 
 
 Read the existing tests before requesting more: a green suite or a coverage number alone does not prove protection, and sufficient existing coverage or a non-behavioral edit can justify requesting none. Request the smallest addition that would catch a real defect; when a verification gate or wrapper is configured by the diff, expect evidence of a representative valid input accepted and an invalid one rejected through the real entrypoint. Distinguish a missing observation from a demonstrated defect.
 
-## Why two axes
+## Why three axes
 
-A change can pass one axis and fail the other:
+A change can pass one axis and fail another:
 
 - Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
 - Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
+- Code that follows the conventions and the spec but fails on an empty list or under concurrent writes → **Standards and Spec pass, Correctness fail.**
 
-Reporting them separately stops one axis from masking the other.
+Reporting them separately stops one axis from masking another.

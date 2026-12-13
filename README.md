@@ -55,7 +55,7 @@ same skills and, for OpenCode, the role definitions as selectable agents.
 | `prototype` | Build a throwaway prototype to answer a design question. | mattpocock/skills |
 | `research` | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. | mattpocock/skills (manual copy) |
 | `resolving-merge-conflicts` | Use when you need to resolve an in-progress git merge/rebase conflict. | mattpocock/skills |
-| `review-diff` | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). | mattpocock/skills (manual copy) |
+| `review-diff` | Review the changes since a fixed point (commit, branch, tag, or merge-base) along three axes: Standards (does the code follow this repo's documented coding standards?), Spec (does the code match what the originating issue/spec asked for?) and Correctness (does it work, hold under real load and have tests where it is risky?). | mattpocock/skills (manual copy) |
 | `rewrite-prompt` | Rewrite a rough or dictated request into a well-formed prompt for Claude Code, following Anthropic's prompting guidance. | original |
 | `setup` | Bootstrap a new project. | original |
 | `solution-capture` | Propose and, only after approval, record a verified reusable solution in project memory. | original |
