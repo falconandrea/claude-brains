@@ -5,7 +5,9 @@
 // go through `npx skills update` and extra/skills/update-skills). Base commits
 // live in skills-upstream.json.
 //
-// States: up-to-date | auto-updatable | needs-merge | no-base | no-path.
+// States: up-to-date | auto-updatable | needs-merge | no-base | no-path | unreachable.
+// `unreachable` means GitHub could not be queried (offline, rate limit, not authenticated):
+// nothing was checked, and the script exits non-zero so a cron job cannot read it as success.
 //
 // Usage: node scripts/check-upstream.mjs [--pin] [--apply] [--prompt-file <path>] [skill...]
 //   (default)             read-only report; prints a paste-ready prompt per needs-merge skill
@@ -36,10 +38,14 @@ export const bodyOf = (text) => text.replace(/^---\n[\s\S]*?\n---\n/, "").trim()
 export const frontmatterCommit = (text) => text.match(/^\s+commit:\s*([0-9a-f]{40})\s*$/m)?.[1] ?? null;
 
 // state of one skill given what was learned about it
-export const classify = ({ path, pin, head, matchesPin }) => {
+// `head` is the upstream commit (null when GitHub could not be queried); `untouched` says whether
+// the skill's directory is identical between pin and head (true / false, null when the comparison failed)
+export const classify = ({ path, pin, head, matchesPin, untouched }) => {
   if (!path) return "no-path";
+  if (head === null) return "unreachable";
   if (!pin) return "no-base";
-  if (pin === head) return "up-to-date";
+  if (pin === head || untouched === true) return "up-to-date";
+  if (untouched === null) return "unreachable";
   return matchesPin ? "auto-updatable" : "needs-merge";
 };
 
@@ -59,10 +65,13 @@ export const mergePrompt = ({ name, localDir, repo, path, base, head }) =>
 
 // ---- GitHub access ----
 
+let lastError = null;
+
 const gh = (endpoint) => {
   try {
-    return JSON.parse(execFileSync("gh", ["api", endpoint], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }));
-  } catch {
+    return JSON.parse(execFileSync("gh", ["api", endpoint], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] }));
+  } catch (e) {
+    lastError = String(e.stderr || e.message || "gh failed").trim().split("\n")[0];
     return null;
   }
 };
@@ -90,10 +99,10 @@ const remoteText = (repo, path, ref) => {
 };
 
 // true when no file under `dir` differs between `base` and `head` (a base may be a repo-wide
-// snapshot newer than the last commit touching the directory)
+// snapshot newer than the last commit touching the directory); null when the comparison failed
 const untouchedBetween = (repo, dir, base, head) => {
   const cmp = gh(`repos/${repo}/compare/${base}...${head}`);
-  if (!cmp?.files) return false;
+  if (!cmp?.files) return null;
   if (cmp.total_commits === 0) return true;
   return cmp.files.length < 300 && !cmp.files.some((f) => f.filename.startsWith(`${dir}/`) && (f.additions > 0 || f.deletions > 0 || f.status !== "modified"));
 };
@@ -148,6 +157,7 @@ const run = () => {
     if (!localDir) continue;
     const entry = pins.skills[r.name] ?? null;
     let pin = r.path ? (entry?.commit ?? frontmatterCommit(readFileSync(join(localDir, "SKILL.md"), "utf8"))) : null;
+    lastError = null;
     const head = r.path ? remoteHead(r.repo, r.path) : null;
 
     if (flag("--pin") && r.path && !pin && head) {
@@ -161,10 +171,10 @@ const run = () => {
       pins.skills[r.name] = { repo: r.repo, path: r.path, commit: pin, basis: "frontmatter" };
     }
 
-    const moved = pin && head && pin !== head && !untouchedBetween(r.repo, r.path, pin, head);
-    const matchesPin = moved ? localMatches(r.repo, r.path, pin, localDir) : false;
-    const state = classify({ path: r.path, pin, head: moved ? head : pin, matchesPin });
-    report.push([r.name, state, pin?.slice(0, 8) ?? "-", head?.slice(0, 8) ?? "-"]);
+    const untouched = pin && head && pin !== head ? untouchedBetween(r.repo, r.path, pin, head) : undefined;
+    const matchesPin = untouched === false ? localMatches(r.repo, r.path, pin, localDir) : false;
+    const state = classify({ path: r.path, pin, head, matchesPin, untouched });
+    report.push([r.name, state, pin?.slice(0, 8) ?? "-", head?.slice(0, 8) ?? "-", state === "unreachable" ? (lastError ?? "GitHub query failed") : ""]);
 
     if (state === "needs-merge") prompts.push(mergePrompt({ name: r.name, localDir: localDir.replace(`${ROOT}/`, ""), repo: r.repo, path: r.path, base: pin, head }));
 
@@ -188,7 +198,7 @@ const run = () => {
   if (flag("--pin") || flag("--apply")) writePins(pins);
 
   const w = Math.max(...report.map((x) => x[0].length));
-  for (const [name, state, base, head] of report) console.log(`${name.padEnd(w)}  ${state.padEnd(15)} base ${base}  upstream ${head}`);
+  for (const [name, state, base, head, why] of report) console.log(`${name.padEnd(w)}  ${state.padEnd(15)} base ${base}  upstream ${head}${why ? `  (${why})` : ""}`);
   console.log(`\nLock-managed skills (${locked.size}) are not checked here: use extra/skills/update-skills.`);
   if (flag("--apply")) {
     execFileSync("node", [join(ROOT, "scripts", "generate-skills-catalog.mjs")], { stdio: "inherit" });
@@ -198,6 +208,11 @@ const run = () => {
     const text = prompts.join("\n\n---\n\n");
     console.log(`\n${prompts.length} skill(s) need a manual merge. Paste each prompt to an agent:\n\n${text}`);
     if (promptFile) writeFileSync(promptFile, text + "\n");
+  }
+  const unreachable = report.filter((x) => x[1] === "unreachable").length;
+  if (unreachable) {
+    console.error(`\n${unreachable} skill(s) could not be checked because GitHub was unreachable; this is not an up-to-date result.`);
+    process.exitCode = 2;
   }
 };
 

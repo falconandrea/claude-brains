@@ -18,6 +18,32 @@ test("classify covers each state of a manually copied skill", async () => {
   assert.equal(classify({ path: "p", pin: "a", head: "a", matchesPin: false }), "up-to-date");
   assert.equal(classify({ path: "p", pin: "a", head: "b", matchesPin: true }), "auto-updatable");
   assert.equal(classify({ path: "p", pin: "a", head: "b", matchesPin: false }), "needs-merge");
+  // base newer than the last change to the skill: upstream did not change it
+  assert.equal(classify({ path: "p", pin: "a", head: "b", matchesPin: false, untouched: true }), "up-to-date");
+  assert.equal(classify({ path: "p", pin: "a", head: "b", matchesPin: false, untouched: false }), "needs-merge");
+});
+
+test("classify reports unreachable instead of up-to-date when GitHub could not be queried", async () => {
+  const { classify } = await import("../scripts/check-upstream.mjs");
+  assert.equal(classify({ path: "p", pin: "a", head: null, matchesPin: false }), "unreachable");
+  assert.equal(classify({ path: "p", pin: null, head: null, matchesPin: false }), "unreachable");
+  assert.equal(classify({ path: "p", pin: "a", head: "b", matchesPin: false, untouched: null }), "unreachable");
+});
+
+test("check-upstream exits non-zero and says unreachable when gh fails", async () => {
+  const { mkdtempSync, writeFileSync, chmodSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { spawnSync } = await import("node:child_process");
+  const bin = mkdtempSync(join(tmpdir(), "fake-gh-"));
+  writeFileSync(join(bin, "gh"), "#!/bin/sh\necho 'gh: not logged in' >&2\nexit 1\n");
+  chmodSync(join(bin, "gh"), 0o755);
+  const r = spawnSync(process.execPath, [join(ROOT, "scripts", "check-upstream.mjs"), "choreograph"], {
+    encoding: "utf8",
+    env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
+  });
+  assert.equal(r.status, 2);
+  assert.match(r.stdout, /choreograph\s+unreachable/);
+  assert.doesNotMatch(r.stdout, /up-to-date/);
 });
 
 test("parseNotices reads repository and path, and drops wildcard paths", async () => {
