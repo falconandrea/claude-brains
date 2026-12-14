@@ -48,7 +48,7 @@ new one). Every finding must be independently verifiable: point at the diff
 location, cite the requirement or standard it violates, and state what would
 make the finding false.
 
-The issue tracker is described in `.ai/agents/issue-tracker.md`. If that file is missing, ask the user where issues live and record it there.
+The issue tracker is described in `.ai/agents/issue-tracker.md`. If that file is missing, do not stop: skip issue references, go to the planning documents in step 2 (`.ai/features/<slug>/spec.md` and `tasks.md`) and note in the report that no tracker was configured. Ask the user where issues live only when the commits reference issues and no planning document is found.
 
 ## Process
 
@@ -64,7 +64,7 @@ Before going further, confirm the fixed point resolves (`git rev-parse <fixed-po
 
 Look for the originating spec, in this order:
 
-1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in `.ai/agents/issue-tracker.md`.
+1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in `.ai/agents/issue-tracker.md` (skip this source when that file is missing).
 2. A path the user passed as an argument.
 3. The planning documents for the work under review: `.ai/features/<slug>/spec.md` with its `tasks.md`, or the historical `prd-<slug>.md` / `tasks-<slug>.md` files written by earlier workflows — match by branch name, feature slug or recent modification.
 4. A spec file under `.ai/features/`, `specs/`, or `docs/` matching the branch name or feature.
@@ -120,14 +120,24 @@ Do the Standards pass fully and write down its findings, then the Spec pass, the
 - Both diff commands and the commit list.
 - The code the diff touches, which the pass reads itself (a sub-agent gets the paths): the callers of every changed function, what the changed code calls, the tests, and the README and deploy config for the expected load (one person running a script, or many users and processes at once; say which load you assumed).
 - The brief: "Report only findings that come with a concrete case, 'this input or situation leads to this wrong result': (a) Bug: wrong result, crash, a missed edge case (empty, zero, last item, rounding, time zones, the values just below and just above each limit), a caller broken by a changed signature or behaviour; (b) Risk: injection, weak randomness, secrets, missing checks on user input, data loss (errors swallowed, writes in the wrong order, no transaction); (c) Scale: check-then-write races, the same work done by every process, unbounded growth, a query per item, O(n²) on large input; (d) Missing test: risky new logic (a branch, a parser, money, security, a data write, a bug fix) with no test that fails when it breaks; (e) Speed: a large slowdown is a finding, a small win is a suggestion. Re-read the lines before reporting and drop what the code disproves (the caller exists, the value can be empty). A `shortcut:` comment that names its limit is a decision, not a finding, unless the expected load already crosses it. Name the smallest fix in one line and do not apply it. Under 400 words."
+- Checks: run the tests, lint and typecheck the repo already configures when they are cheap, and say what ran. A throwaway probe (a scratch test or script outside the repo, never left behind) is the way to turn a suspected edge case into a concrete case.
+- When the diff is itself a set of fixes for an earlier review, add to the brief: "For each fix, probe the nearest inputs just outside the case the fix names (is the fix complete, or only for the listed examples?); check that no fix undoes or contradicts another fix or a downstream rule (a prompt, a caller, a spec criterion); check that any changed test was not bent to fit the new behaviour."
 
 If the spec is missing, skip the Spec pass and note this in the final report.
 
 ### 5. Aggregate
 
-Present the three reports under `## Standards`, `## Spec` and `## Correctness` headings, verbatim or lightly cleaned, numbering findings continuously so the user can answer "fix 2 and 5". Do **not** merge or rerank findings, because the axes are deliberately separate (see _Why three axes_). Drop or rewrite any finding that is not verifiable (no diff location, no cited requirement/standard, or a matter of taste presented as a defect); say so explicitly rather than passing it through.
+Present the three reports under `## Standards`, `## Spec` and `## Correctness` headings, verbatim or lightly cleaned, numbering findings continuously so the user can answer "fix 2 and 5". Tag each finding with a severity and order the findings **within each axis** by it:
+
+- `blocking`: a demonstrated wrong result, a broken requirement or a violated documented hard standard.
+- `should-fix`: a real gap or risk with a concrete case, not yet a wrong result.
+- `nit`: a judgement call (smell, naming, wording).
+
+Do **not** merge or rerank findings across axes, because the axes are deliberately separate (see _Why three axes_). Drop or rewrite any finding that is not verifiable (no diff location, no cited requirement/standard, or a matter of taste presented as a defect); say so explicitly rather than passing it through. A finding hedged with "possible" and no concrete case is not verifiable: either prove it (read the code, run a throwaway check) or demote it to a single `nit` line. When two axes report the same defect, keep it in the axis where it is strongest and give the other a one-line "see #N" instead of a second full finding.
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+
+State which checks the review actually ran (tests, lint, typecheck, throwaway probes) and which it did not.
 
 ## Test-quality questions (all axes)
 
