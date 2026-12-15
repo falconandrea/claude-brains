@@ -7,7 +7,7 @@ Current status of the repository. Task order and verification live in
 ## Status (2026-12-14)
 
 - MVP closed; T1 migration done, global links point here.
-- Latest release: `v0.2.1` (2026-12-14). Included since `v0.2.0`:
+- Latest release: `v0.3.0` (2026-12-15; shared catalog reader, `full.list` removed). `v0.2.1` (2026-12-14) included since `v0.2.0`:
   `check-upstream` and its fixes, upstream merges into `tdd`, `research`,
   `review-diff` and `grill-with-docs`, and the Correctness pass of
   `review-diff` (severity tags, de-duplication, fix-diff probes).
