@@ -18,4 +18,9 @@ Current status of the repository. Task order and verification live in
 
 - `verification-gates` T9 (retrospective, Stop hook, `/setup` defaults):
   waits on one or two consumer rollouts.
-- Both `backlog.md` items wait for `verification-gates` to close.
+- Next step: continue the `verification-gates` rollout (four consumers done
+  2026-12-09/10; two with pre-existing lint failures still to do), then T9
+  once the pilots have run one to two weeks.
+- `backlog.md` items (intent review, risk zones, minimal permission rules
+  (skipped for now), per-project stack skills) wait for `verification-gates` to close. The first
+  two become one small spec, with an effectiveness test planned afterwards.

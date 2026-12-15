@@ -12,9 +12,16 @@ to revisit it.
 - **Where it would go:** one sentence in the four `agents/developer-*.md`
   files (then regenerate `opencode/agents/`), or in `verification-gates` if
   that skill grows a spec-conformance step.
+- **Decision (2026-12-15):** add it, together with a short closing report
+  (what was verified and with which commands, deviations from the spec, whether
+  a sensitive zone was touched). The report must reference
+  `verification-before-completion`, not repeat its rules.
+- **Test plan:** after the change, run it on one or two consumer tasks and
+  check whether the deviations it lists are real and useful, not noise.
 - **Why parked:** `verification-gates` is still in progress; decide where the
   sentence belongs once it closes.
-- **Revisit:** after the `verification-gates` feature is closed.
+- **Revisit:** after the `verification-gates` feature is closed; write one
+  small spec with the risk-zones entry below.
 
 ## Stack skills per project instead of global
 
@@ -32,3 +39,39 @@ to revisit it.
 - **Why parked:** it is a structural installer change that touches consumers,
   so it needs a spec (`/spec-and-tasks`).
 - **Revisit:** after the `verification-gates` feature is closed.
+
+## Risk zones (two levels)
+
+- **What:** each project lists its sensitive areas (auth, payments, migrations,
+  secrets, deploy). A diff that touches one makes the `reviewer` raise a
+  high-severity finding, so the session proposes more review before saying
+  "done". Two levels only, normal and sensitive; the user decides the merge.
+- **Where it would go:** a "Risk zones" section in `templates/AGENTS.md`, one
+  line in `agents/reviewer.md` (then regenerate `opencode/agents/`), and an
+  extension of AR-21 in the `agent-readiness` checklist so it checks that the
+  list exists. No new skill: every skill adds to the per-turn listing cost.
+- **Test plan:** after inserting, run it on consumer diffs that do and do not
+  touch a listed zone, and measure whether it flags the right ones without
+  adding prompts.
+- **Recurring cost:** about 20-30 minutes per project to write the list
+  (estimate, unmeasured).
+- **Why parked:** it ships in the same small spec as the intent review.
+- **Revisit:** after the `verification-gates` feature is closed.
+
+## Minimal permission rules for unattended sessions
+
+- **What:** a short `permissions.deny` list for the few actions nobody wants an
+  agent to take unattended, documented in `templates/AGENTS.md` with a
+  copy-paste example. Candidates: force push, `--no-verify`, reading or
+  writing secret files. Hooks only for content checks, and only under spec
+  decision D4 (a fast, reliable `check`; a Stop hook can loop).
+- **Constraint:** keep prompts rare. Config-file edits are not blocked or
+  asked about, because a rule cannot tell tightening from loosening.
+- **Open:** verify the exact pattern syntax in the Claude Code documentation
+  before writing the example.
+- **Decision (2026-12-15):** skipped for now. The few rules worth having
+  (force push, `--no-verify`, secret files) are already covered by the user's
+  own settings, and more rules would add manual approvals.
+- **Why parked:** the spec calls loosening "a cheap safeguard, not a fix for an
+  observed problem"; decide inside T9 with data from the rollouts.
+- **Revisit:** T9 of `verification-gates`.
