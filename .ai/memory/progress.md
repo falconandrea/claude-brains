@@ -13,6 +13,17 @@ Current status of the repository. Task order and verification live in
   `review-diff` (severity tags, de-duplication, fix-diff probes).
 - The Correctness pass was tried on a consumer repo: it found bugs that a
   green test suite missed, and held up on a second run.
+- First A/B of `review-diff` against a plain, well-aimed review prompt
+  (2026-12-15, two consumer repos, one run per arm, same model, fresh
+  context, read-only): similar bugs found, each arm caught one real issue the
+  other missed, and the most serious finding was shared. The skill cost
+  roughly 1.4 to 2.6 times less, ran faster, and reported by axis with
+  severity tags and an explicit "checks run" section. So the evidence supports
+  "cheaper and better presented", not "finds more bugs". Limits: the
+  integration suites could not run in either repo, so the fix-diff probes were
+  never exercised; variance between runs of the same arm was high; a setup
+  mistake (an `--exclude '.env*'` in the snapshot copy) produced the same false
+  positive in both arms, so snapshot copies must not drop tracked files.
 
 ## Next
 

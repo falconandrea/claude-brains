@@ -90,5 +90,14 @@ to revisit it.
   `nodejs-backend-patterns`): give the same task with and
   without the skill and check whether the baseline breaks one of its rules.
   Write the success criteria before looking at the results.
+- **Done (2026-12-15):** first round for `review-diff`, two consumer repos,
+  one run per arm; result recorded in `progress.md`. The generic stack skills
+  are still untested.
+- **Method notes:** snapshot the working tree into one copy per arm
+  (`rsync`, then `git add -N .` in the copies only); never exclude tracked
+  files; run the arms with `--allowedTools Bash` and the write tools denied,
+  because `Bash(git diff:*)` patterns did not match in headless mode.
+- **Still open:** repeat on a repo whose tests can run, to exercise the
+  fix-diff probes; repeat each arm once more to measure variance.
 - **Why parked:** it spends subscription budget and needs a real target diff.
-- **Revisit:** when a review is due on another project (decided 2026-12-15).
+- **Revisit:** when a review is due on another project with runnable tests.
