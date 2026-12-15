@@ -8,6 +8,8 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from 
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { blockList } from "./catalog.mjs";
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "agents");
 const OUT = join(ROOT, "opencode", "agents");
@@ -16,10 +18,10 @@ export const convert = (text) => {
   const [, fm, ...rest] = text.split(/^---$/m);
   const body = rest.join("---");
   const get = (k) => fm.match(new RegExp(`^${k}:\\s*(.+)$`, "m"))?.[1].trim();
-  const skills = [...(fm.split(/^skills:\s*$/m)[1]?.split(/^\S/m)[0] ?? "").matchAll(/^\s+-\s+(\S+)/gm)].map((m) => m[1]);
+  const skills = blockList(fm, "skills");
   // `project-skills:` names skills the project installs itself (for example Laravel Boost);
   // they are not in the catalog but must stay allowed under the deny-all rule.
-  const projectSkills = [...(fm.split(/^project-skills:\s*$/m)[1]?.split(/^\S/m)[0] ?? "").matchAll(/^\s+-\s+(\S+)/gm)].map((m) => m[1]);
+  const projectSkills = blockList(fm, "project-skills");
   const readOnly = /^disallowedTools:.*\bEdit\b/m.test(fm);
   const perms = [
     ["skill", "*", "deny"],

@@ -6,6 +6,8 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { profileOwnSkills } from "./catalog.mjs";
+import { parseNotices } from "./check-upstream.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILLS = join(ROOT, ".agents", "skills");
@@ -50,21 +52,11 @@ export const parseFrontmatter = (text) => {
 
 const firstSentence = (s) => (s.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s).replaceAll("|", "\\|");
 
-const ownEntries = (name) => {
-  const path = join(ROOT, "profiles", `${name}.list`);
-  if (!existsSync(path)) return [];
-  return readFileSync(path, "utf8")
-    .split("\n")
-    .map((l) => l.trim())
-    .filter((l) => l && !l.startsWith("#") && !l.startsWith("@"));
-};
+const ownEntries = (name) => (existsSync(join(ROOT, "profiles", `${name}.list`)) ? profileOwnSkills(name, ROOT) : []);
 
 // Provenance owner is THIRD_PARTY_NOTICES.md: one row per third-party skill,
 // with the upstream URL. Skills without a row are original work.
-const upstreams = () => {
-  const rows = readFileSync(join(ROOT, "THIRD_PARTY_NOTICES.md"), "utf8").matchAll(/^\| `([^`]+)` \| https:\/\/github\.com\/([^/\s]+\/[^/\s)]+)/gm);
-  return new Map([...rows].map((m) => [m[1], m[2]]));
-};
+const upstreams = () => new Map(parseNotices(readFileSync(join(ROOT, "THIRD_PARTY_NOTICES.md"), "utf8")).map((r) => [r.name, r.repo]));
 
 export const block = () => {
   const origin = upstreams();

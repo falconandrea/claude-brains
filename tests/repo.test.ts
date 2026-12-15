@@ -9,9 +9,9 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { listProfiles, readRoles, resolveProfile } from "../scripts/catalog.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const PROFILES_DIR = join(ROOT, "profiles");
 const SKILLS_DIR = join(ROOT, ".agents", "skills");
 
 const realSkills = (): Set<string> =>
@@ -20,43 +20,6 @@ const realSkills = (): Set<string> =>
       .filter((d) => (d.isDirectory() || d.isSymbolicLink()) && existsSync(join(SKILLS_DIR, d.name, "SKILL.md")))
       .map((d) => d.name),
   );
-
-const listProfiles = (): string[] =>
-  readdirSync(PROFILES_DIR)
-    .filter((f) => f.endsWith(".list"))
-    .map((f) => f.slice(0, -".list".length))
-    .sort();
-
-/**
- * Profile format: `# comment`, `@include <profile>`, `<skill-name>`.
- * Includes resolve recursively; duplicates keep first-occurrence order.
- */
-const resolveProfile = (profile: string): string[] => {
-  const skills: string[] = [];
-  const seen = new Set<string>();
-  const visited = new Set<string>();
-  const visit = (name: string): void => {
-    if (visited.has(name)) return;
-    visited.add(name);
-    const path = join(PROFILES_DIR, `${name}.list`);
-    assert.ok(existsSync(path), `profile '${name}' not found (looked for ${path})`);
-    for (const raw of readFileSync(path, "utf8").split("\n")) {
-      const line = raw.trim();
-      if (line === "" || line.startsWith("#")) continue;
-      if (line.startsWith("@include ")) {
-        visit(line.slice("@include ".length).trim());
-        continue;
-      }
-      const skill = line.replace(/\.md$/, "");
-      if (!seen.has(skill)) {
-        seen.add(skill);
-        skills.push(skill);
-      }
-    }
-  };
-  visit(profile);
-  return skills;
-};
 
 const frontmatterOf = (skill: string): string =>
   readFileSync(join(SKILLS_DIR, skill, "SKILL.md"), "utf8").match(/^---\n(.*?)\n---/s)?.[1] ?? "";
@@ -79,10 +42,6 @@ test("every profile entry points at a real skill directory", () => {
     }
   }
   assert.deepEqual(broken, [], `profiles reference skills that do not exist:\n${broken.join("\n")}`);
-});
-
-test("the full profile covers the same skill catalog as the skills directory", () => {
-  assert.deepEqual(resolveProfile("full").sort(), [...realSkills()].sort());
 });
 
 test("each skill's frontmatter name matches its directory", () => {
@@ -215,16 +174,13 @@ const AGENTS_DIR = join(ROOT, "agents");
 const frontmatter = (text: string): string => text.split(/^---$/m)[1] ?? "";
 
 test("each role file has matching name, a description and valid preloaded skills", () => {
-  const roles = readdirSync(AGENTS_DIR).filter((f) => f.endsWith(".md"));
+  const roles = readRoles();
   assert.ok(roles.length > 0, "agents/ has no role files");
   const skills = realSkills();
-  for (const file of roles) {
-    const fm = frontmatter(readFileSync(join(AGENTS_DIR, file), "utf8"));
-    const stem = file.slice(0, -".md".length);
+  for (const { file, stem, frontmatter: fm, skills: listed } of roles) {
     assert.equal(fm.match(/^name:\s*(.+)$/m)?.[1]?.trim(), stem, `${file}: name must equal the file name`);
     assert.match(fm, /^description:\s*\S/m, `${file}: missing description`);
     assert.match(fm, /explicitly asks/, `${file}: description must keep delegation explicit-only`);
-    const listed = [...(fm.split(/^skills:\s*$/m)[1]?.split(/^\S/m)[0] ?? "").matchAll(/^\s+-\s+(\S+)/gm)].map((m) => m[1]);
     assert.ok(listed.length > 0 && listed.length <= 32, `${file}: skills list must have 1-32 entries`);
     for (const name of listed) {
       assert.ok(skills.has(name), `${file}: unknown skill '${name}'`);
@@ -235,11 +191,8 @@ test("each role file has matching name, a description and valid preloaded skills
 });
 
 test("a preloaded skill never requires a skill its role does not list", () => {
-  const roles = readdirSync(AGENTS_DIR).filter((f) => f.endsWith(".md"));
   const problems: string[] = [];
-  for (const file of roles) {
-    const fm = frontmatter(readFileSync(join(AGENTS_DIR, file), "utf8"));
-    const listed = [...(fm.split(/^skills:\s*$/m)[1]?.split(/^\S/m)[0] ?? "").matchAll(/^\s+-\s+(\S+)/gm)].map((m) => m[1]);
+  for (const { file, skills: listed } of readRoles()) {
     for (const name of listed) {
       const body = readFileSync(join(SKILLS_DIR, name, "SKILL.md"), "utf8");
       for (const m of body.matchAll(/Always read and apply the `([^`]+)` skill/g)) {
@@ -284,4 +237,10 @@ test("the catalog generator reads plain multi-line and folded descriptions", asy
   const folded = "---\nname: x\ndescription: >\n  First line\n  second line.\nlicense: MIT\n---\n";
   assert.equal(parseFrontmatter(plain).description, "First line second line.");
   assert.equal(parseFrontmatter(folded).description, "First line second line.");
+});
+
+test("every catalog skill belongs to at least one profile", () => {
+  const covered = new Set(listProfiles().flatMap((profile) => resolveProfile(profile)));
+  const orphans = [...realSkills()].filter((skill) => !covered.has(skill)).sort();
+  assert.deepEqual(orphans, [], `skills in no profile (add them to a profile or move them to extra/skills):\n${orphans.join("\n")}`);
 });

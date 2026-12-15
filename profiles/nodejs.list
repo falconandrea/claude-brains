@@ -3,3 +3,4 @@
 # If the project also serves a UI, prefer nextjs or add frontend skills manually.
 @include common
 nodejs-backend-patterns
+supabase-postgres-best-practices
