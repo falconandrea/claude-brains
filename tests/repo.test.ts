@@ -143,9 +143,9 @@ test("the bootstrap installer cannot replace locally managed skills", () => {
   }
 });
 
-test("the adopted skills grill-with-docs, research and to-spec carry provenance and stay out of the lock", () => {
+test("the adopted skills grill-with-docs and research carry provenance and stay out of the lock", () => {
   const lock = JSON.parse(readFileSync(join(ROOT, "skills-lock.json"), "utf8"));
-  for (const skill of ["grill-with-docs", "research", "to-spec"]) {
+  for (const skill of ["grill-with-docs", "research"]) {
     assert.ok(!(skill in lock.skills), `${skill} must not be upstream-lock-managed`);
     assert.ok(existsSync(join(SKILLS_DIR, skill, "LICENSE")), `${skill} must retain its upstream LICENSE`);
     const fm = frontmatterOf(skill);
@@ -176,10 +176,7 @@ const PI_PATTERNS: RegExp[] = [
   /\bpi (install|list|remove)\b/,
 ];
 
-const ALLOWED: Record<string, string> = {
-  "extra/skills/ponytail-review/SKILL.md":
-    "Provenance note: records that the upstream skill's mode-state commands belonged to an upstream extension for Pi, and that this adaptation drops them. It describes upstream, not a dependency.",
-};
+const ALLOWED: Record<string, string> = {};
 
 const SCANNED_ROOTS = [".agents", "extra", "profiles", "templates", "skills-lock.json", "update-upstream-skills.sh"];
 

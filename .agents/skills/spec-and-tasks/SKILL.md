@@ -137,10 +137,19 @@ empty):
   decides how on the live workspace. No placeholders — never "TBD/TODO", "add
   appropriate error handling", "similar to Task N". Tasks must be self-contained.
 - **Dependencies** — which tasks gate which (`T3` after `T1`).
+- **Slicing** — prefer vertical slices: each task cuts a narrow but complete
+  path through every layer it needs (schema, API, UI, tests) and can be demoed
+  or verified on its own, not a horizontal slice of one layer. Size each task
+  to fit one fresh context window. Do any prefactoring first ("make the change
+  easy, then make the easy change"). A wide mechanical refactor (rename, retype
+  a shared symbol) is the exception: sequence it as expand (add the new form
+  beside the old), migrate call sites in batches, then contract (delete the
+  old form).
 - **Affected areas** — files/directories expected to change, when known; mark
   uncertain ones as such instead of inventing paths.
 - **Verification per task** — the smallest check that proves the task's
-  behavior (per the project's Verification Policy). State who runs it: a
+  behavior (per the project's Verification Policy), at the highest existing
+  seam; add a new seam only when none fits. State who runs it: a
   shell-capable session executes it; a no-shell developer role hands execution to
   the orchestrating session and reports results as unexecuted until they arrive.
 - **Status** — one `Status:` field per task (`open` → `in-progress` → `done`).
@@ -187,9 +196,6 @@ implementing; do not start a review. Offer the routes:
   **by path** (never duplicate their content into the chat).
 - **Generic stack** — a fresh implementation session referencing the approved
   documents by path, applying `tdd` plus the project's stack skills.
-- **Tracker flow (optional)** — if the project uses `.ai/agents/issue-tracker.md`,
-  offer `to-tickets` to publish the tasks as tickets; the documents stay the
-  source of truth.
 - **Long planning chat** — if this session grew long, offer `/handoff` so a
   fresh chat can resume from the documents.
 

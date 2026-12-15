@@ -43,12 +43,6 @@
       "commit": "447ca70872026d5b79d6073a546dac082117fed7",
       "basis": "frontmatter"
     },
-    "ponytail-review": {
-      "repo": "DietrichGebert/ponytail",
-      "path": "skills/ponytail-review",
-      "commit": "356918eba965ee1eac64bd3a7f0dd02108350de5",
-      "basis": "frontmatter"
-    },
     "research": {
       "repo": "mattpocock/skills",
       "path": "skills/engineering/research",
@@ -66,12 +60,6 @@
       "path": "skills/engineering/tdd",
       "commit": "5bcbabacf49c8158152a05ce361e0b5b846dd888",
       "basis": "reviewed"
-    },
-    "to-spec": {
-      "repo": "mattpocock/skills",
-      "path": "skills/engineering/to-spec",
-      "commit": "5c89081d4bbeb3d039a42093653f90bb698d780e",
-      "basis": "frontmatter"
     },
     "verification-before-completion": {
       "repo": "obra/superpowers",

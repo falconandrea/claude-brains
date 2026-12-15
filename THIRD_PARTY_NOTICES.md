@@ -28,7 +28,6 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 | `next-bundle-optimizer` | https://github.com/vercel/next.js (`skills/next-bundle-optimizer`) | MIT | Vercel, Inc. | verified, see note N11 |
 | `next-performance` | https://github.com/vercel/next.js (`skills/next-performance`) | MIT | Vercel, Inc. | verified, see note N11 |
 | `nodejs-backend-patterns` | https://github.com/wshobson/agents (`plugins/javascript-typescript/skills/nodejs-backend-patterns`) | MIT | Seth Hobson | verified |
-| `ponytail-review` | https://github.com/DietrichGebert/ponytail (`skills/ponytail-review`), adapted | MIT | DietrichGebert | verified |
 | `prototype` | https://github.com/mattpocock/skills (`skills/engineering/prototype`) | MIT | Matt Pocock | verified |
 | `react-doctor` | https://github.com/millionco/react-doctor (`skills/react-doctor`) | Modified MIT (NOASSERTION) | Million Software, Inc. | verified, see note N4 |
 | `research` | https://github.com/mattpocock/skills (`skills/engineering/research`) | MIT | Matt Pocock | verified |
@@ -40,8 +39,6 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 | `supabase-postgres-best-practices` | https://github.com/supabase/agent-skills (`skills/supabase-postgres-best-practices`) | MIT | Supabase | verified |
 | `tailwind-design-system` | https://github.com/wshobson/agents (`plugins/frontend-mobile-development/skills/tailwind-design-system`) | MIT | Seth Hobson | verified |
 | `tdd` | https://github.com/mattpocock/skills (`skills/engineering/tdd`) | MIT | Matt Pocock | verified |
-| `to-spec` | https://github.com/mattpocock/skills (`skills/engineering/to-spec`) | MIT | Matt Pocock | verified |
-| `to-tickets` | https://github.com/mattpocock/skills (`skills/engineering/to-tickets`) | MIT | Matt Pocock | verified |
 | `typescript-expert` | https://github.com/davila7/claude-code-templates (`cli-tool/components/skills/development/typescript-expert`); text originates from carlrannaberg/claudekit; redistributed via sickn33/agentic-awesome-skills | MIT | Daniel (San) Ávila; claudekit contributors; Antigravity User | verified, see note N10 |
 | `ui-ux-pro-max` | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (`.claude/skills/ui-ux-pro-max`) | MIT | Next Level Builder | verified |
 | `vercel-composition-patterns` | https://github.com/vercel-labs/agent-skills (`skills/composition-patterns`) | MIT (declared) | Vercel (named as author; no copyright line upstream) | verified, see note N5 |
@@ -112,7 +109,7 @@ One full text per distinct licence and copyright holder. The skill folders that 
 
 ### A1. MIT - Matt Pocock
 
-Applies to: `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `improve-codebase-architecture`, `prototype`, `research`, `resolving-merge-conflicts`, `review-diff`, `tdd`, `to-spec`, `to-tickets`, `writing-for-agents`.
+Applies to: `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `improve-codebase-architecture`, `prototype`, `research`, `resolving-merge-conflicts`, `review-diff`, `tdd`, `writing-for-agents`.
 
 ```text
 MIT License
@@ -224,7 +221,7 @@ SOFTWARE.
 
 ### A6. MIT - DietrichGebert
 
-Applies to: `ponytail-review`.
+Applies to: `review-diff`.
 
 ```text
 MIT License

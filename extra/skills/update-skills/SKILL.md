@@ -58,7 +58,7 @@ The script cannot fix prose and diagrams. Review the leftovers it reported plus 
 - Tree/diagram blocks showing `CONTEXT.md` or `docs/adr/`: rewrite them to the `.ai/` layout (see domain-modeling's File structure section for the target shape).
 - Phrases like "at the repo root" around glossary/ADR paths: adjust to `.ai/context/` and `.ai/adr/`.
 - References to `/setup-matt-pocock-skills` (not installed): replace with "ask the user where issues live and record it in `.ai/agents/issue-tracker.md`".
-- Triage-label instructions (`ready-for-agent`) in to-spec/to-tickets: keep only where they describe a real tracker (GitHub/Linear); the local tracker uses `Status:` lines.
+- Triage-label instructions (`ready-for-agent`) in upstream tracker skills: keep only where they describe a real tracker (GitHub/Linear); the local tracker uses `Status:` lines.
 
 ### 5. Health checks
 
