@@ -10,6 +10,9 @@ permissions:
     resource: "nodejs-backend-patterns"
     effect: allow
   - action: skill
+    resource: "supabase-postgres-best-practices"
+    effect: allow
+  - action: skill
     resource: "typescript-expert"
     effect: allow
   - action: skill

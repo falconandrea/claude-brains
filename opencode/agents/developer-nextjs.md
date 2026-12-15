@@ -22,6 +22,9 @@ permissions:
     resource: "shadcn"
     effect: allow
   - action: skill
+    resource: "supabase-postgres-best-practices"
+    effect: allow
+  - action: skill
     resource: "react-doctor"
     effect: allow
   - action: skill

@@ -7,6 +7,7 @@ skills:
   - next-bundle-optimizer
   - vercel-react-best-practices
   - shadcn
+  - supabase-postgres-best-practices
   - react-doctor
   - tdd
   - diagnosing-bugs
