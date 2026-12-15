@@ -12,15 +12,12 @@ api-designer
 agent-readiness
 html-report
 nodejs-backend-patterns
-nodejs-best-practices
 next-bundle-optimizer
 next-performance
 nextjs
 react-doctor
 security-reviewer
 shadcn
-sql-pro
-test-master
 supabase-postgres-best-practices
 solution-capture
 typescript-expert
@@ -28,5 +25,4 @@ vercel-composition-patterns
 vercel-react-best-practices
 vercel-react-view-transitions
 find-skills
-i-have-adhd
 rewrite-prompt

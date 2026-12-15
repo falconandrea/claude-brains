@@ -280,3 +280,11 @@ test("the README skill catalog matches what the generator produces", async () =>
     "README.md skill catalog is out of date; run node scripts/generate-skills-catalog.mjs",
   );
 });
+
+test("the catalog generator reads plain multi-line and folded descriptions", async () => {
+  const { parseFrontmatter } = await import("../scripts/generate-skills-catalog.mjs");
+  const plain = "---\nname: x\ndescription:\n  First line\n  second line.\nlicense: MIT\n---\n";
+  const folded = "---\nname: x\ndescription: >\n  First line\n  second line.\nlicense: MIT\n---\n";
+  assert.equal(parseFrontmatter(plain).description, "First line second line.");
+  assert.equal(parseFrontmatter(folded).description, "First line second line.");
+});

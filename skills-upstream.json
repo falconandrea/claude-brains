@@ -31,17 +31,17 @@
       "commit": "6dc8f1d7cd7ce59b8b65b693f05050c9e7b70270",
       "basis": "frontmatter"
     },
-    "i-have-adhd": {
-      "repo": "ayghri/i-have-adhd",
-      "path": "skills/i-have-adhd",
-      "commit": "8b2ebe1769ebbba539ccfcd5176ea5b329926fe4",
-      "basis": "exact"
-    },
     "improve-animations": {
       "repo": "emilkowalski/skills",
       "path": "skills/improve-animations",
       "commit": "17a34418ac3085aa806f09be5669100ad13117a5",
       "basis": "exact"
+    },
+    "improve-codebase-architecture": {
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/improve-codebase-architecture",
+      "commit": "447ca70872026d5b79d6073a546dac082117fed7",
+      "basis": "frontmatter"
     },
     "ponytail-review": {
       "repo": "DietrichGebert/ponytail",

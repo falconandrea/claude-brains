@@ -38,6 +38,10 @@ to revisit it.
   only 7 days, so it is no basis for removing skills from the catalog.
 - **Why parked:** it is a structural installer change that touches consumers,
   so it needs a spec (`/spec-and-tasks`).
+- **Decision (2026-12-15):** do it soon, but first weigh pros and cons in the
+  spec. Pros: fewer listing tokens per turn, no copies of skills. Cons: state
+  spread over every project, the file must be regenerated whenever a profile
+  changes, and a project without the file silently gets every skill back.
 - **Revisit:** after the `verification-gates` feature is closed.
 
 ## Risk zones (two levels)
@@ -75,3 +79,16 @@ to revisit it.
 - **Why parked:** the spec calls loosening "a cheap safeguard, not a fix for an
   observed problem"; decide inside T9 with data from the rollouts.
 - **Revisit:** T9 of `verification-gates`.
+
+## A/B test of `review-diff` and of generic stack skills
+
+- **What:** run `review-diff` with and without the skill on the same real diff
+  from another project, in a dedicated session, and compare: known bug found,
+  false positives, tokens spent. Disable the skill in the baseline run with a
+  settings file that sets its `skillOverrides` to off.
+- **Same method for generic upstream skills** (`typescript-expert`,
+  `nodejs-backend-patterns`): give the same task with and
+  without the skill and check whether the baseline breaks one of its rules.
+  Write the success criteria before looking at the results.
+- **Why parked:** it spends subscription budget and needs a real target diff.
+- **Revisit:** when a review is due on another project (decided 2026-12-15).

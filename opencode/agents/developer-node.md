@@ -10,16 +10,10 @@ permissions:
     resource: "nodejs-backend-patterns"
     effect: allow
   - action: skill
-    resource: "nodejs-best-practices"
-    effect: allow
-  - action: skill
     resource: "typescript-expert"
     effect: allow
   - action: skill
     resource: "api-designer"
-    effect: allow
-  - action: skill
-    resource: "sql-pro"
     effect: allow
   - action: skill
     resource: "tdd"

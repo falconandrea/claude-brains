@@ -37,9 +37,6 @@ implement the plan.
 
 Do not run two interviews over the same decisions:
 
-- **`grilling`** — fast stress test in batched rounds: each round asks the
-  whole open frontier (numbered questions with recommendations), no artifacts.
-  Use it for ordinary brainstorming and decision stress-testing.
 - **`grill-with-docs`** (this skill) — one decision at a time, with a persisted
   checkpoint and document-backed output. Use it when the discussion must be
   recorded or must survive session boundaries.

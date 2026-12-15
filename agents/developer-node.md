@@ -3,10 +3,8 @@ name: developer-node
 description: Node.js / TypeScript backend developer role. Use only when the user explicitly asks for it or to implement an approved task list; never delegate to it automatically.
 skills:
   - nodejs-backend-patterns
-  - nodejs-best-practices
   - typescript-expert
   - api-designer
-  - sql-pro
   - tdd
   - diagnosing-bugs
   - verification-before-completion

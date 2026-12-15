@@ -35,7 +35,7 @@ export const parseFrontmatter = (text) => {
   const i = lines.findIndex((l) => l.startsWith("description:"));
   if (i >= 0) {
     let value = lines[i].slice("description:".length).trim();
-    if (/^[>|][+-]?$/.test(value)) {
+    if (value === "" || /^[>|][+-]?$/.test(value)) {
       const block = [];
       for (const l of lines.slice(i + 1)) {
         if (l && !/^\s/.test(l)) break;

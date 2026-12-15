@@ -1,6 +1,6 @@
 ---
 name: astro-framework
-description: "Use this skill whenever working on Astro projects. Triggers on requests involving Astro components, routing, static site generation (SSG), Islands Architecture, client directives (client:load, client:visible, etc.), Tailwind CSS v4 integration, image optimization, or UI features like the Like Button and page transitions."
+description: "Use this skill whenever working on Astro projects. Triggers on requests involving Astro components, routing, static site generation (SSG), Islands Architecture, client directives (client:load, client:visible, etc.), Tailwind CSS v4 integration, image optimization, or page transitions and analytics compatibility."
 license: MIT
 metadata:
   author: andreafalcon
@@ -25,7 +25,6 @@ Astro renders HTML on the server by default. Client-side JavaScript must be kept
 ### 1. Client Directives
 *   **Default**: Do NOT use client directives unless the component explicitly requires user interactivity (e.g. state changes, API calls on interaction).
 *   **Sparingly**: Use directives like `client:load`, `client:visible` or `client:only` only where necessary.
-*   **Candidate**: The `LikeButton` component is the primary candidate for `client:load`.
 *   Avoid adding client directives to purely decorative, static, or informational components.
 
 ### 2. Image Optimization
@@ -59,17 +58,9 @@ import myImage from '../assets/hero.png';
 
 ---
 
-## Specific UI States & Components
+## Page Transitions
 
-### 1. Like Button (Interactive Island)
-When implementing or modifying the `LikeButton` component, strictly follow these state transitions:
-
-*   **Loading State**: Display a subtle, non-intrusive spinner or a faded opacity state while fetching the initial like count or processing the request.
-*   **Default State**: Display an outline heart icon with the number of likes next to it.
-*   **Liked State**: Display a filled red heart icon with the incremented number. Trigger a subtle micro-animation (e.g., scale-up pop effect) on click.
-*   **Error State**: Trigger a toast notification or fail silently. **CRITICAL**: Never block the UI or let the button freeze if the backend request fails.
-
-### 2. Page Transitions & Analytics
+### Page Transitions & Analytics
 *   **Current Standard**: **Full Page Reloads Only**. Standard `astro:transitions` (View Transitions API) are explicitly **disabled or removed** to prevent breaking Google Tag Manager (GTM) event tracking and pageview triggers.
 *   **Future Re-evaluation**: Re-evaluate the inclusion of `astro:transitions` only if GTM support and pageview listeners natively improve or custom wrapper integration is validated.
 

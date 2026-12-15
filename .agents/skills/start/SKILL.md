@@ -21,7 +21,10 @@ You are a project navigator. Your job is to quickly orient the developer on wher
    - **Project Status**: current progress, last completed phase or feature.
    - **Stale context** ⚠️: which context files are outdated (from step 2).
    - **Next Steps**: what's planned next based on progress.md.
+   - **Architecture check** (only when step 4a says so): one line suggesting `/improve-codebase-architecture`.
    - **Lessons**: brief reminder of the most recent lessons to keep in mind.
+
+4a. **Architecture reminder** — look in `progress.md` for a line `Last architecture review: YYYY-MM-DD` (a `skipped` suffix counts as a review date). Suggest `/improve-codebase-architecture` in one line only if the date is older than 4 weeks, or the line is missing and `progress.md` lists completed work. Never suggest it twice in a session, and never run it yourself. If the user declines, offer to record `Last architecture review: <today> (skipped)` in `progress.md` so the reminder waits another 4 weeks.
 
 4. End with a prompt asking what to work on next, in the same language (e.g., "Ready to continue! What are we working on today?").
 

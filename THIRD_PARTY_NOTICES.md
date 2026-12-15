@@ -20,17 +20,14 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 | `find-skills` | https://github.com/vercel-labs/skills (`skills/find-skills`) | MIT | Vercel, Inc. | verified |
 | `frontend-design` | https://github.com/anthropics/skills (`skills/frontend-design`) | Apache-2.0 | Not stated in the licence file | verified, see note N3 |
 | `grill-with-docs` | https://github.com/mattpocock/skills (`skills/engineering/grill-with-docs`) | MIT | Matt Pocock | verified |
-| `grilling` | https://github.com/mattpocock/skills (`skills/productivity/grilling`) | MIT | Matt Pocock | verified |
 | `html-report` | https://github.com/alfonsograziano/skills (`skills/create-html-report`), derived | MIT | Alfonso Graziano | verified |
 | `humanizer` | https://github.com/blader/humanizer (v2.11.0 base); additional material from alfonsograziano/skills (`write-without-slop`, `remove-ai-slop`) | MIT | Siqi Chen; Alfonso Graziano | verified, see note N9 |
-| `i-have-adhd` | https://github.com/ayghri/i-have-adhd (`skills/i-have-adhd`) | MIT | Ayoub Ghriss | verified |
 | `improve-animations` | https://github.com/emilkowalski/skills (`skills/improve-animations`) | MIT | Emil Kowalski | verified |
 | `improve-codebase-architecture` | https://github.com/mattpocock/skills (`skills/engineering/improve-codebase-architecture`) | MIT | Matt Pocock | verified |
 | `karpathy-guidelines` | https://github.com/multica-ai/andrej-karpathy-skills (formerly forrestchang/andrej-karpathy-skills; `skills/karpathy-guidelines`) | MIT (declared) | Not stated (author: forrestchang per plugin.json) | verified, see note N8 |
 | `next-bundle-optimizer` | https://github.com/vercel/next.js (`skills/next-bundle-optimizer`) | MIT | Vercel, Inc. | verified, see note N11 |
 | `next-performance` | https://github.com/vercel/next.js (`skills/next-performance`) | MIT | Vercel, Inc. | verified, see note N11 |
 | `nodejs-backend-patterns` | https://github.com/wshobson/agents (`plugins/javascript-typescript/skills/nodejs-backend-patterns`) | MIT | Seth Hobson | verified |
-| `nodejs-best-practices` | https://github.com/vudovn/antigravity-kit (`.agents/skills/nodejs-best-practices`); redistributed via sickn33/agentic-awesome-skills | MIT | VUDOVN; Antigravity User | verified, see note N10 |
 | `ponytail-review` | https://github.com/DietrichGebert/ponytail (`skills/ponytail-review`), adapted | MIT | DietrichGebert | verified |
 | `prototype` | https://github.com/mattpocock/skills (`skills/engineering/prototype`) | MIT | Matt Pocock | verified |
 | `react-doctor` | https://github.com/millionco/react-doctor (`skills/react-doctor`) | Modified MIT (NOASSERTION) | Million Software, Inc. | verified, see note N4 |
@@ -40,12 +37,9 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 | `review-diff` | https://github.com/mattpocock/skills (`skills/engineering/code-review`) | MIT | Matt Pocock | verified |
 | `security-reviewer` | https://github.com/Jeffallan/claude-skills (`plugin/skills/security-reviewer`) | MIT | Not named in licence (author: Jeffallan) | verified, see notes N6, N7 |
 | `shadcn` | https://github.com/shadcn-ui/ui (`skills/shadcn`) | MIT | shadcn | verified |
-| `sql-pro` | https://github.com/Jeffallan/claude-skills (`plugin/skills/sql-pro`) | MIT | Not named in licence (author: Jeffallan) | verified, see note N6 |
 | `supabase-postgres-best-practices` | https://github.com/supabase/agent-skills (`skills/supabase-postgres-best-practices`) | MIT | Supabase | verified |
 | `tailwind-design-system` | https://github.com/wshobson/agents (`plugins/frontend-mobile-development/skills/tailwind-design-system`) | MIT | Seth Hobson | verified |
-| `tailwindcss-development` | https://github.com/laravel/boost (`.ai/tailwindcss/*/skill/tailwindcss-development`) | MIT | Taylor Otwell | verified |
 | `tdd` | https://github.com/mattpocock/skills (`skills/engineering/tdd`) | MIT | Matt Pocock | verified |
-| `test-master` | https://github.com/Jeffallan/claude-skills (`plugin/skills/test-master`); TDD material adapted from obra/superpowers | MIT | Not named in licence (author: Jeffallan); Jesse Vincent | verified, see note N6 |
 | `to-spec` | https://github.com/mattpocock/skills (`skills/engineering/to-spec`) | MIT | Matt Pocock | verified |
 | `to-tickets` | https://github.com/mattpocock/skills (`skills/engineering/to-tickets`) | MIT | Matt Pocock | verified |
 | `typescript-expert` | https://github.com/davila7/claude-code-templates (`cli-tool/components/skills/development/typescript-expert`); text originates from carlrannaberg/claudekit; redistributed via sickn33/agentic-awesome-skills | MIT | Daniel (San) Ávila; claudekit contributors; Antigravity User | verified, see note N10 |
@@ -106,8 +100,6 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
   (`source: community`) matches the `sickn33/agentic-awesome-skills` catalogue,
   and the text originates in the `claudekit` TypeScript expert agent (same
   opening paragraph; derivation by davila7 is inferred, not proven).
-  `nodejs-best-practices`: matches the `vudovn/antigravity-kit` text with the
-  `sickn33/agentic-awesome-skills` frontmatter and "When to Use" section added.
   All licences in the chain are MIT and reproduced below.
 - **N11 - MIT, 2025 notice.** `vercel/next.js` ships `license.md` (MIT,
   "Copyright (c) 2025 Vercel, Inc."), reproduced in A22. The skills live in its
@@ -120,7 +112,7 @@ One full text per distinct licence and copyright holder. The skill folders that 
 
 ### A1. MIT - Matt Pocock
 
-Applies to: `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `improve-codebase-architecture`, `prototype`, `research`, `resolving-merge-conflicts`, `review-diff`, `tdd`, `to-spec`, `to-tickets`, `writing-for-agents`.
+Applies to: `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `improve-codebase-architecture`, `prototype`, `research`, `resolving-merge-conflicts`, `review-diff`, `tdd`, `to-spec`, `to-tickets`, `writing-for-agents`.
 
 ```text
 MIT License
@@ -202,37 +194,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### A4. MIT - Ayoub Ghriss
-
-Applies to: `i-have-adhd`.
-
-```text
-MIT License
-
-Copyright (c) 2026 Ayoub Ghriss
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
 ### A5. MIT - Jesse Vincent
 
-Applies to: `test-master`, `verification-before-completion`.
+Applies to: `verification-before-completion`.
 
 ```text
 MIT License
@@ -288,7 +252,7 @@ SOFTWARE.
 
 ### A7. MIT - copyright holder not named (Jeffallan/claude-skills)
 
-Applies to: `api-designer`, `security-reviewer`, `sql-pro`, `test-master`.
+Applies to: `api-designer`, `security-reviewer`.
 
 ```text
 MIT License
@@ -313,35 +277,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-
-### A8. MIT - Taylor Otwell
-
-Applies to: `tailwindcss-development`.
-
-```text
-The MIT License (MIT)
-
-Copyright (c) Taylor Otwell
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-```
-
 
 ### A11. MIT - shadcn
 
@@ -541,40 +476,12 @@ SOFTWARE.
 
 ### A18. MIT - Antigravity User
 
-Applies to: `nodejs-best-practices`, `typescript-expert`.
+Applies to: `typescript-expert`.
 
 ```text
 MIT License
 
 Copyright (c) 2026 Antigravity User
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-### A19. MIT - VUDOVN
-
-Applies to: `nodejs-best-practices`.
-
-```text
-MIT License
-
-Copyright (c) 2026 VUDOVN
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

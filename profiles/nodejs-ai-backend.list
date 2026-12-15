@@ -3,6 +3,4 @@
 @include nodejs
 api-designer
 security-reviewer
-sql-pro
-test-master
 typescript-expert
