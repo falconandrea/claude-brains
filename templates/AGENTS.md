@@ -63,6 +63,9 @@ Skill details live in the skills themselves — do not preload or copy them here
 ## Conventions
 
 <!-- Customize per project -->
-- Follow existing code style and naming; comment only non-obvious logic; code and comments in English.
+- Follow existing code style and naming; code and comments in English.
+- Comments explain *why*: a non-obvious choice, workaround, external constraint or rejected alternative. If a line needs a *what* comment, rename or extract instead.
+- A comment describes the code as it is now. Change history belongs in the commit or PR, and removed code in Git.
+- A TODO/FIXME carries a concrete reason, and exists only when asked or truly needed.
 - Do not commit or push — the user reviews before committing.
 - Respond in Italian unless the context requires English. Be concise; ask when in doubt.

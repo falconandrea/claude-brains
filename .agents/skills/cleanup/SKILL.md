@@ -23,6 +23,22 @@ When this skill is invoked (e.g., via `/cleanup` or on demand), execute the foll
 *   Inspect comments in the modified code.
 *   **Remove all comments that describe WHAT the code is doing** if it is already obvious from the identifiers (e.g., `// Initialize user variable` before `const user = ...`).
 *   Keep only comments explaining **WHY** a non-obvious design decision or business logic constraint was implemented.
+*   Delete commented-out code introduced by the change: Git keeps it.
+*   Delete comments that narrate the change ("now uses X instead of Y", "added for Z"): that belongs in the commit message or PR.
+*   Keep a TODO/FIXME only with a concrete reason.
+*   Leave comments the change did not touch alone.
+
+Example:
+
+```ts
+// Bad: restates the code, narrates history
+// Now uses retry instead of a single call
+const res = await retry(fetchUser, 3); // call fetchUser 3 times
+
+// Good: states the constraint behind the choice
+// The upstream API returns 503 during its nightly deploy; three tries span that window.
+const res = await retry(fetchUser, 3);
+```
 
 ### 4. Verification Gate
 *   Run the project's test suite for the affected components (e.g., `php artisan test`, `npm run test`, or `jest`).
