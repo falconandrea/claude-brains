@@ -99,5 +99,26 @@ to revisit it.
   because `Bash(git diff:*)` patterns did not match in headless mode.
 - **Still open:** repeat on a repo whose tests can run, to exercise the
   fix-diff probes; repeat each arm once more to measure variance.
+- **Add `test-review` (from `extra/`) to the same session:** one more run on
+  the same diff, to see whether it finds test gaps that `review-diff`'s
+  "Test-quality questions" section misses. If it earns a place, wire it into
+  the `reviewer` role, not as an auto-invoked skill (listing cost).
+- **Do not edit `review-diff` until the test is done:** the global links point
+  at this working tree, so an edit changes the skill under measurement.
 - **Why parked:** it spends subscription budget and needs a real target diff.
 - **Revisit:** when a review is due on another project with runnable tests.
+
+## Optional skills in `extra/`, installable on demand
+
+- **What:** `extra/skills/` holds skills the installer does not link, so they
+  cannot be called with `/name` until someone links them by hand. Add an
+  installer option (for example `--with-extra <name>`, plus a way to list the
+  available extras) that links only the chosen ones and records them in the
+  install manifest so `--rollback` removes them.
+- **Candidates for `extra/` once it exists:** `handoff`, `rewrite-prompt`,
+  `long-horizon-brief` (make it manual first), `update-skills`, `test-review`.
+  Do not move skills there before the option exists: it removes their `/name`.
+- **Interim:** `long-horizon-brief` is the only candidate that costs listing
+  tokens; adding `disable-model-invocation: true` removes that cost now.
+- **Why parked:** an installer change that touches every consumer needs a spec.
+- **Revisit:** after the `verification-gates` feature is closed.
