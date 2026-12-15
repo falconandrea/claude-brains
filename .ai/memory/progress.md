@@ -35,3 +35,5 @@ Current status of the repository. Task order and verification live in
 - `backlog.md` items (intent review, risk zones, minimal permission rules
   (skipped for now), per-project stack skills) wait for `verification-gates` to close. The first
   two become one small spec, with an effectiveness test planned afterwards.
+
+Last architecture review: 2026-12-15 (done: shared `scripts/catalog.mjs` for profiles and role skills, `profiles/full.list` removed; provenance module left for later)
