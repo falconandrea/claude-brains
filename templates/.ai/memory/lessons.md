@@ -1,6 +1,6 @@
 # Lessons Learned
 
-> **PURPOSE**: Document mistakes, bugs, and their solutions so AI never repeats them.
+> Purpose: document mistakes, bugs, and their solutions so AI never repeats them.
 
 > Read this file at session start and check it before making changes: each entry is a mistake already paid for once, and repeating it costs time.
 
@@ -15,7 +15,7 @@ Each entry must be exactly **one line** following a git-log style format. Do not
 Format:
 `- [YYYY-MM-DD] [Category] [One-line summary of mistake and fix]. Refs: [file-name](relative/path/to/file), [PR #ID], or [ADR-name](relative/path/to/adr)`
 
-### What NOT to log (drop these)
+### What not to log (drop these)
 - Generic framework knowledge anyone can google ("eager load to avoid N+1", "use transactions for atomic writes", "type your props").
 - Bugs that were typos, one-off mistakes, or already-fixed-by-tooling (caught by Pint/PHPStan/ESLint).
 - Vague entries without a concrete trigger ("be careful with timestamps").

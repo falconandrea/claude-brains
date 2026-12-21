@@ -1,5 +1,5 @@
 # Tech Stack
 
-> Use the versions listed here. They match the lockfile, and a different version can break builds or behave differently from what the team tested. Ask before changing one.
+> Record stack choices, reasons and constraints here. Exact versions live in the manifest and lockfile; name a major version only when it changes how code is written. Ask before changing a choice.
 
 _Populate this file with your project's specific stack._

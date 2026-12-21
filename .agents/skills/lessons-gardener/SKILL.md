@@ -67,7 +67,7 @@ user approval.
 ## Output contract
 
 After approval, the rewritten file must:
-- Keep the same header (PURPOSE / CRITICAL / Format docs) — don't touch the preamble.
+- Keep the preamble (purpose, read note, format docs) unchanged, except to replace all-caps emphasis with plain wording as in the current template.
 - Preserve original dates when KEEP/COMPRESS; use today's date only for newly merged entries.
 - Sort by date descending (newest first) within each category, or globally if no categories are used.
 - Leave every retained solution with one resolving index link and no duplicate

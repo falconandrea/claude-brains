@@ -1,6 +1,6 @@
 # Project Progress Tracker
 
-> Short current-state snapshot. Update after completing any task.
+> Short current-state snapshot. Update it when a task from the task list completes or when the phase, a blocker or the next action changes; small fixes are not logged.
 
 **Last Updated**: [DATE]
 
