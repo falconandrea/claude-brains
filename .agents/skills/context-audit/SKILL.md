@@ -47,6 +47,9 @@ finding.
 - The user asks explicitly (`$context-audit` / `/context-audit`).
 - The user asks for a context/docs hygiene check, a staleness review, or wants
   to know whether documentation can be trusted before a feature.
+- The model changes (new default model or a switch of model family): rerun the
+  audit, because instructions written for an older model are the ones that go
+  stale.
 
 ## Process
 
@@ -149,6 +152,16 @@ unsupported by live references — but **do not prune**. Rewriting `lessons.md`
 belongs to `lessons-gardener` after a separate explicit invocation and
 approval; do not duplicate its workflow here.
 
+### 8. Check emphatic wording
+
+Flag instructions in auto-loaded files (`AGENTS.md`, `CLAUDE.md`, `.ai/context/`,
+`.ai/memory/lessons.md`) written with all-caps emphasis (`CRITICAL`,
+`IMPORTANT`, `MUST`, `NEVER`, `ALWAYS`) and no stated reason. Current models
+apply emphasized rules too broadly; a plain sentence that says why works
+better. A rule that truly cannot be broken belongs in a test, hook or CI check,
+not in louder wording. Report the line and a plain-sentence rewrite as a
+suggestion; do not edit.
+
 ## Output contract
 
 Produce a concise Markdown report in chat with exactly these sections:
@@ -159,7 +172,7 @@ Produce a concise Markdown report in chat with exactly these sections:
    when appropriate.
 3. **Findings** — each with: stable ID (`CA-n`); severity `high` / `medium` /
    `low`; category (`broken-reference`, `contradiction`, `stale-claim`,
-   `duplicate-authority`, `growth`, `lessons-hygiene`); the claim or problem;
+   `duplicate-authority`, `growth`, `lessons-hygiene`, `emphatic-wording`); the claim or problem;
    canonical owner; evidence with file paths and line numbers where possible;
    why it matters; suggested remediation; certainty `verified` or
    `needs confirmation`.

@@ -2,7 +2,7 @@
 
 > **PURPOSE**: Document mistakes, bugs, and their solutions so AI never repeats them.
 
-> **CRITICAL**: AI must read this file at session start and check it before making changes.
+> Read this file at session start and check it before making changes: each entry is a mistake already paid for once, and repeating it costs time.
 
 ---
 
