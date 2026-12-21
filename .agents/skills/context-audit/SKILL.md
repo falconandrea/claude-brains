@@ -127,6 +127,10 @@ in `AGENTS.md`, a copied skill catalog or workflow tutorial). Each finding must
 identify the fact type, both competing locations, the owner under the table
 above, and the evidence that both currently claim authority.
 
+A `TECH_STACK.md` that lists dependencies with exact versions also present in
+the manifest or lockfile is a duplicate of an implementation fact: report it
+as duplication (the manifest owns versions), not only when versions differ.
+
 Do not flag legitimate cross-references or summaries that clearly defer to the
 canonical owner ("see `.ai/memory/progress.md` for current status" is healthy).
 

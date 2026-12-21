@@ -42,7 +42,7 @@ Skill details live in the skills themselves — do not preload or copy them here
 
 - For non-trivial feature work, follow the `spec-and-tasks` skill: no code before the approved `spec.md` + `tasks.md`. Small fixes need no spec.
 - Read `.ai/context/TECH_STACK.md` before technical decisions; `.ai/memory/lessons.md` before starting work.
-- Update `.ai/memory/progress.md` when completing a task: revise current state,
+- Update `.ai/memory/progress.md` when completing a task from the task list or when the phase, a blocker or the next action changes; small fixes, typos and dependency bumps are not logged (Git history records them). Revise current state,
   blockers and open next actions in place, keeping evidence links and limits.
   Blockers live in its Blockers section. Detailed completion history belongs in
   its canonical owner; read linked history only when the task needs historical
