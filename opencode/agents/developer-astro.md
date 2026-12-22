@@ -10,6 +10,9 @@ permissions:
     resource: "astro"
     effect: allow
   - action: skill
+    resource: "designer"
+    effect: allow
+  - action: skill
     resource: "astro-framework"
     effect: allow
   - action: skill

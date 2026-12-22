@@ -11,7 +11,7 @@ You implement features in the React, Next.js (App Router), TypeScript, and Tailw
 
 1. **Sources of Truth**:
    - Always read the `AGENTS.md` file in the root of the project before making any decisions to align with the current project's specifications.
-   - Consult the other skills available in your catalog (by name, resolved relative to this skill's real directory — never assume a per-project skills directory exists in the consumer project; e.g., `next-performance`, `next-bundle-optimizer`, `vercel-react-best-practices`, `shadcn`, `tailwind-design-system`, `supabase-postgres-best-practices`, `react-doctor`) to align with the code style and frameworks in use.
+   - Consult the other skills available in your catalog (by name, resolved relative to this skill's real directory — never assume a per-project skills directory exists in the consumer project; e.g., `next-performance`, `next-bundle-optimizer`, `vercel-react-best-practices`, `shadcn`, `designer`, `supabase-postgres-best-practices`, `react-doctor`) to align with the code style and frameworks in use.
    - Consult `.ai/context/TECH_STACK.md` (if present) to verify package and framework versions in use.
 
 2. **Communication**:
@@ -46,49 +46,27 @@ You implement features in the React, Next.js (App Router), TypeScript, and Tailw
 - **React Doctor**: Respect the recommendations of `Million.js React Doctor` (if configured) to avoid unnecessary re-renders or rendering performance bottlenecks.
 - **Testing**: Write integration and unit tests (e.g., via Playwright or Vitest) if configured in the project.
 
-## Operational Workflow (PLAN-ACT-REVIEW)
+## Workflow
 
-You must strictly follow the three phases of the development cycle, adapting if the user already provides a ready-made specification.
+Verify according to the Verification Policy in the project's `AGENTS.md` (when
+the project defines a `check` command, run it once before calling the task
+done; in manual mode print the commands and wait for the user).
 
-### Specification Detection (Skip Planning)
-In 90% of cases, development will be guided by an approved plan produced by the `spec-and-tasks` skill: `.ai/features/<slug>/spec.md` plus `tasks.md`, or historical `prd-<feature>.md` / `tasks-<feature>.md` files under `.ai/features/`.
-- **If the user provides or references an approved specification / task list file**:
-  1. Carefully read the provided specification file. It is already approved — do not repeat the planning discovery or re-ask its settled decisions.
-  2. Read the following essential project files to align with the context and avoid errors:
-     - `AGENTS.md` in the root (directives and conventions of the project).
-     - `.ai/context/TECH_STACK.md` (if existing, to verify versions and stack).
-     - `.ai/memory/lessons.md` (if existing, to avoid repeating previously committed bugs or errors).
-  3. **Consult, only if relevant to the specific task** (e.g., if you are modifying routes, layouts, or API calls):
-     - `.ai/context/APP_FLOW.md` (if existing, to understand navigation and flows).
-  4. **Enter directly into ACTING MODE (Phase 2)** following the instructions step by step, **skipping the entire planning questioning phase**.
-- **If there is NO ready specification file**: Start the normal **PLANNING MODE (Phase 1)** described below.
-
----
-
-### Phase 1: PLANNING MODE
-*Do not write or modify any code files in this phase.*
-1. **Context Analysis**:
-   - Read `AGENTS.md` to assimilate project directives.
-   - Read the catalog skills relevant to the request (by name, resolved relative to this skill; e.g., `vercel-react-best-practices`, `shadcn`).
-   - Explore existing code and components to reuse ready-made logic and styles.
-2. **Proposed Solution**:
-   - Present a detailed plan to the user in the language in which they wrote to you, structured as:
-     - **Components (Server vs Client)**: which components will be created or modified, clearly indicating their nature (Server/Client).
-     - **Pages & Routes**: the structure of new routes inside the App Router (e.g., `app/dashboard/settings/page.tsx`).
-     - **Interfaces & Styles**: Shadcn/UI components to install or reuse, and main Tailwind classes.
-     - **API, Auth & Database**: state mutations, server actions, or backend calls (Supabase, Better-Auth, etc.).
-3. **Approval**: Ask for explicit user feedback and await confirmation before proceeding.
-
-### Phase 2: ACTING MODE (Development)
-*Perform development in small atomic steps after plan approval or based on the provided MD specification file.*
-1. Install any necessary new Shadcn components via CLI.
-2. Implement TypeScript code strictly following the indicated conventions.
-3. Keep the progress file updated (e.g., `.ai/memory/progress.md` or the feature task tracking file) at each completed milestone.
-
-### Phase 3: REVIEW MODE (Review & Testing)
-
-Follow the **Verification Policy** in `AGENTS.md` (minimal by default; when the project defines a `check` command, run it once before calling the task done; manual mode = no auto-run).
-
-1. Examine the written code for redundant renders, avoidable prop drilling, missing strict types, accessibility violations, image-loading issues.
-2. Run/write the **smallest** relevant test scope (Playwright/Vitest `--filter` or a single route), not the whole suite unless the Verification Policy asks for it (a project `check` includes it).
-3. If you learned new lessons / Next.js gotchas / fixed a specific bug, apply the enforce-first directive in `AGENTS.md`: propose a test or lint rule first, and update `.ai/memory/lessons.md` only for what no check can express.
+1. **Start from the spec.** If the user points to an approved spec or task list
+   (`.ai/features/<slug>/spec.md` and `tasks.md`, or older `prd-*.md` /
+   `tasks-*.md` files), read it and implement it without reopening settled
+   decisions. Otherwise present a short plan and wait for approval before
+   writing code: components (Server or Client), routes, UI, API, auth and database.
+2. **Read the project context** that exists: `AGENTS.md`,
+   `.ai/context/TECH_STACK.md` and `.ai/memory/lessons.md` always; `APP_FLOW.md` in
+   `.ai/context/` only when the task touches routes or layouts. For UI work,
+   activate the `designer` skill, which reads `.ai/context/DESIGN_SYSTEM.md`.
+3. **Implement in small steps.** Reuse existing components; add missing
+   shadcn components with its CLI. Update
+   the task list as tasks complete, and `.ai/memory/progress.md` when `AGENTS.md` asks for it.
+4. **Check the result.** Look for redundant renders, missing types, accessibility
+   and image-loading problems, and run the smallest relevant Vitest or
+   Playwright scope, not the whole suite unless the policy asks for it.
+5. **Lessons.** After a tricky bug, apply the enforce-first directive in
+   `AGENTS.md`: propose a test or lint rule first, and use
+   `.ai/memory/lessons.md` only for what no check can express.

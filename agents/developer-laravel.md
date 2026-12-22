@@ -1,8 +1,10 @@
 ---
 name: developer-laravel
 description: Laravel developer role. Use only when the user explicitly asks for it or to implement an approved task list; never delegate to it automatically.
+model: sonnet
 skills:
   - laravel
+  - designer
   - tdd
   - diagnosing-bugs
   - verification-before-completion

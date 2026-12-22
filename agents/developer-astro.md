@@ -1,8 +1,10 @@
 ---
 name: developer-astro
 description: Astro developer role. Use only when the user explicitly asks for it or to implement an approved task list; never delegate to it automatically.
+model: sonnet
 skills:
   - astro
+  - designer
   - astro-framework
   - tailwind-design-system
   - frontend-design

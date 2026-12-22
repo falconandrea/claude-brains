@@ -10,6 +10,9 @@ permissions:
     resource: "nextjs"
     effect: allow
   - action: skill
+    resource: "designer"
+    effect: allow
+  - action: skill
     resource: "next-performance"
     effect: allow
   - action: skill
