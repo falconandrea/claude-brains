@@ -21,7 +21,7 @@ AR-21 to check that the list exists (B5).
 
 ## T2 — Intent review and closing report in the developer roles
 
-Status: open
+Status: done (2026-12-22)
 
 Add the same text to the four developer roles (B1, B2), including the
 missing-list behavior, then regenerate the OpenCode agents.
