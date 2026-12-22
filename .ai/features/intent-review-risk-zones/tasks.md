@@ -35,7 +35,7 @@ missing-list behavior, then regenerate the OpenCode agents.
 
 ## T3 — Risk-zone flag in the reviewer role
 
-Status: open
+Status: done (2026-12-22)
 
 Add the flag (B4) and the missing-list behavior to the reviewer, then
 regenerate the OpenCode agents. Leave `review-diff` untouched.

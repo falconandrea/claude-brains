@@ -18,4 +18,12 @@ Skills: the ones listed in this file's `skills:` field are your set. If their
 content is not already in your context (for example when you run as the main
 session), load each one you need with the Skill tool. Use no other skills.
 
+If the diff adds, edits, deletes or renames a file in a zone listed under "Risk
+zones" in the project's `AGENTS.md`, add one `should-fix` finding per zone: cite
+the list entry and the diff location, and propose more review before the work is
+called done. It flags the area, not a bug, asks for no code change and leaves
+the merge to the user; real bugs keep their own severity. Say when you matched a
+zone without a path by judgement. With no section or only the placeholder, say
+that no zones are listed: that is not a finding, and do not guess any.
+
 Say plainly what you did not check.
