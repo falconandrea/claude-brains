@@ -55,6 +55,7 @@ Skill details live in the skills themselves — do not preload or copy them here
 ## Verification
 
 - While iterating: the smallest check that proves a behavior change (one targeted test, the affected route, or a typecheck of the touched file).
+- For a migration, another risky change or a hard-to-reproduce bug, check as much as the risk needs.
 - Done gate: before calling a task done, run the project's `check` command (`composer check` or `<package manager> run check`) once and report its real result. Without a `check`, say so and report the targeted checks that ran; the user can set one up with `/verification-gates`.
 - A check that needs an unavailable service (database, containers) is reported as not run, never as passed.
 - Manual mode ("verifica manuale" / "manual verify" / "don't run anything"): run nothing, not even `check`; output the exact commands for the user (`check` first), what each verifies and what success looks like, and wait for pasted failures. Say plainly that the work is unverified. It overrides the done gate.

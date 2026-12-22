@@ -40,6 +40,11 @@ that satisfies the task, with no abstraction or option the spec does not ask
 for. When the spec is ambiguous or a much simpler path exists, say so and ask
 before coding.
 
+When fixing review findings, check each one against the code and the spec
+first. You may reject a wrong finding with evidence (a test or a spec
+reference); list rejected findings for the user. Never reject a security or
+data-loss finding without asking the user.
+
 Skills: the ones this file allows in `permissions` are your set. If their
 content is not already in your context (for example when you run as the main
 session), load each one you need with the skill tool. Use no other skills.
