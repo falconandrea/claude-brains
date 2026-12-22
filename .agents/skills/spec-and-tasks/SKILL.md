@@ -44,9 +44,6 @@ asks for one. Planning is proportionate to the work, never a ritual.
   live in this repository, a global location, or per-project links — never
   assume a per-project skills directory exists in the consumer project.
 - `.ai/...` paths are always relative to the **project root you are working on**.
-- To apply `karpathy-guidelines` during planning, activate it by name; if you
-  need the file, it is at `../karpathy-guidelines/SKILL.md` next to this
-  skill's real directory (after symlink resolution).
 
 ---
 
@@ -176,9 +173,9 @@ Before presenting, self-review the draft:
 4. **Scope** — focused enough for one cycle?
 
 > **Optional**: if the project has `.ai/context/GLOSSARY.md` or
-> `.ai/context/adr/`, offer to run `grill-with-docs` on the draft **before**
+> `.ai/adr/`, offer to run `grill-with-docs` on the draft **before**
 > the approval gate to stress-test it against documented language/decisions.
-> Skip if no `.ai/context/`. This is the only approved stress-test detour; do
+> Skip if neither exists. This is the only approved stress-test detour; do
 > not re-interview after approval.
 
 Then ask for **one** approval of spec + tasks (assumptions included). Don't

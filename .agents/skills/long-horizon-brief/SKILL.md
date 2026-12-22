@@ -20,7 +20,7 @@ Ask the user these three questions together, in one shot. Do not write any brief
 
 | Answers | Action |
 |---|---|
-| Interactive OR cost-of-near-miss is low | **Stop.** This skill is overhead. Use `karpathy-guidelines` + `verification-before-completion` instead. |
+| Interactive OR cost-of-near-miss is low | **Stop.** This skill is overhead. Work normally and close with `verification-before-completion` instead. |
 | Goal still vague, no predicate in one line | **Stop.** Run scoping first: `grill-with-docs` or `spec-and-tasks`. Come back when the predicate is writable. |
 | Semi-autonomous + medium cost + predicate clear | **Brief stretto.** Load `references/task-brief-template.md`, fill only: TASK, DOES NOT COUNT, VERIFICATION. Skip the rest. |
 | Fully autonomous OR cost-of-near-miss is high | **Brief completo.** Load `references/task-brief-template.md`, fill every applicable block. |

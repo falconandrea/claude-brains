@@ -13,12 +13,6 @@
       "commit": "5feb47473c2b4f0b160c7d82f5361e0669e6864f",
       "basis": "exact"
     },
-    "find-skills": {
-      "repo": "vercel-labs/skills",
-      "path": "skills/find-skills",
-      "commit": "773fb2c7bbf16781670a3520affc4abd0c6151ae",
-      "basis": "exact"
-    },
     "grill-with-docs": {
       "repo": "mattpocock/skills",
       "path": "skills/engineering/grill-with-docs",
