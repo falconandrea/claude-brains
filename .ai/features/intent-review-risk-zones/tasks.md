@@ -8,7 +8,7 @@ T4 after T1–T3. T5 after merge.
 
 ## T1 — Risk zones in the template and the audit
 
-Status: open
+Status: done (2026-12-22)
 
 Add the "Risk zones" section to the project template (spec B3) and extend
 AR-21 to check that the list exists (B5).
