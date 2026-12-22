@@ -9,7 +9,7 @@ Fill only the blocks the triage called for. Blocks marked *(full brief only)* ar
 Examples:
 
 - **Bug fix**: "The reproduction script `repro.sh` exits 0 on the frozen failing input AND the existing test suite still passes with no behavioral change on the gold traces."
-- **Refactor**: "Module `X` is split per the target dependency graph in `docs/adr/007-split.md`, all public callers updated, the full CI suite is green, and there is no behavioral diff on the recorded traffic replay."
+- **Refactor**: "Module `X` is split per the target dependency graph in `.ai/adr/0007-split.md`, all public callers updated, the full CI suite is green, and there is no behavioral diff on the recorded traffic replay."
 - **Migration**: "The zero-downtime cutover script runs end-to-end on the staging replica of production shape, including the rollback path, within the defined maintenance window."
 
 ## DEFINITIONS *(full brief only)*

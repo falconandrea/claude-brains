@@ -68,6 +68,10 @@ other catalog skill (`skillOverrides`). Start a role as the whole session with
 `claude --agent <role> --settings ~/.claude-brains/roles/<role>.settings.json`.
 Skills outside the catalog (built-ins, plugins, `diagnose`) stay visible.
 
+The developer roles set `model: sonnet` and the reviewer `model: opus`; the
+planner inherits the session's model. Only Claude Code reads this field: the
+OpenCode generator leaves it out, and Codex receives skills, not roles.
+
 OpenCode: `opencode/agents/*.md` are generated from `agents/` with
 `node scripts/generate-opencode-agents.mjs` (a test fails when they drift;
 never edit them by hand). They become agents selectable with Shift+Tab with skills limited

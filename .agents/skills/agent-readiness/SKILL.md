@@ -1,6 +1,7 @@
 ---
 name: agent-readiness
 description: Audit whether a repository lets coding agents set up, implement, verify and recover work reliably. Use for agent-readiness or harness assessments; documentation hygiene alone belongs to context-audit.
+disable-model-invocation: true
 license: MIT
 metadata:
   management: local

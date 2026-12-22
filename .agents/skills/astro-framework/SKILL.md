@@ -51,7 +51,7 @@ import myImage from '../assets/hero.png';
 
 ## Design System
 
-*   **Theme**: Minimalist, text-focused blog theme. Spacing, typography, and contrast must feel highly polished, premium, and clean.
+*   **Theme**: Follow the project's `.ai/context/DESIGN_SYSTEM.md` when present; do not impose a visual style of your own.
 *   **Tailwind v4**: Manage the design system through CSS variables. Avoid inline styles and ad-hoc arbitrary classes (`h-[412px]`) unless strictly necessary.
 *   **Typography**: Utilize the Tailwind CSS Typography plugin via the `prose` class for rich markdown-based layouts (blog articles, case studies).
 *   **Responsive**: Strictly follow a **mobile-first** development approach. Ensure interactive components (like buttons) have comfortable touch targets (minimum 44x44px).
@@ -60,9 +60,11 @@ import myImage from '../assets/hero.png';
 
 ## Page Transitions
 
-### Page Transitions & Analytics
-*   **Current Standard**: **Full Page Reloads Only**. Standard `astro:transitions` (View Transitions API) are explicitly **disabled or removed** to prevent breaking Google Tag Manager (GTM) event tracking and pageview triggers.
-*   **Future Re-evaluation**: Re-evaluate the inclusion of `astro:transitions` only if GTM support and pageview listeners natively improve or custom wrapper integration is validated.
+Before adding or removing `astro:transitions` (View Transitions), check what the
+project already uses and whether it runs analytics or a tag manager.
+
+*   Client-side navigation does not reload the page, so scripts that count a pageview on load (Google Tag Manager, for example) miss later navigations. With analytics present, either keep full page reloads or send the pageview from the `astro:page-load` event, and verify that it fires once per navigation.
+*   Follow the choice recorded in the project's docs; if there is none, ask before switching.
 
 ---
 
@@ -70,6 +72,6 @@ import myImage from '../assets/hero.png';
 
 1. Is this component static? If yes, keep it a standard `.astro` file without client-side JS.
 2. Are you optimizing images with `astro:assets` `<Image />`? Do not use plain `<img>` tags for local assets.
-3. Are you using Tailwind CSS v4 classes properly? Keep color schemes curated and elegant.
+3. Do Tailwind CSS v4 classes use the project's design tokens?
 4. If writing article/content wrappers, are you wrapping them in a `prose` class block?
-5. Verify that Google Tag Manager compatibility is kept intact by ensuring NO client-side View Transitions bypass full page reloads.
+5. If you touched page transitions, do analytics pageviews still fire once per navigation?

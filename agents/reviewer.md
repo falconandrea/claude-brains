@@ -1,6 +1,7 @@
 ---
 name: reviewer
 description: Review role. Use only when the user explicitly asks for a review; never delegate to it automatically. Reports findings and never edits code.
+model: opus
 skills:
   - review-diff
   - security-reviewer

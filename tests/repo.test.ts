@@ -191,12 +191,14 @@ test("each role file has matching name, a description and valid preloaded skills
 });
 
 test("a preloaded skill never requires a skill its role does not list", () => {
+  const catalog = realSkills();
   const problems: string[] = [];
   for (const { file, skills: listed } of readRoles()) {
     for (const name of listed) {
       const body = readFileSync(join(SKILLS_DIR, name, "SKILL.md"), "utf8");
-      for (const m of body.matchAll(/Always read and apply the `([^`]+)` skill/g)) {
-        if (!listed.includes(m[1])) problems.push(`${file}: '${name}' requires '${m[1]}', which the role does not list`);
+      // Instructions only ("activate the `x` skill"); passing mentions are fine.
+      for (const m of body.matchAll(/\b(?:activate|apply|invoke|load|run|use)\s+(?:the\s+)?`\/?([a-z0-9-]+)`(?:\s+skill)?/gi)) {
+        if (catalog.has(m[1]!) && !listed.includes(m[1])) problems.push(`${file}: '${name}' requires '${m[1]}', which the role does not list`);
       }
     }
   }

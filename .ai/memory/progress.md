@@ -4,7 +4,7 @@ Current status of the repository. Task order and verification live in
 [`tasks.md`](../features/claude-brains-mvp/tasks.md); parked ideas in
 [`backlog.md`](../backlog.md). This file holds only what neither records.
 
-## Status (2026-12-14)
+## Status (2026-12-22)
 
 - MVP closed; T1 migration done, global links point here.
 - Latest release: `v0.3.0` (2026-12-15; shared catalog reader, `full.list` removed). `v0.2.1` (2026-12-14) included since `v0.2.0`:
@@ -24,6 +24,11 @@ Current status of the repository. Task order and verification live in
   never exercised; variance between runs of the same arm was high; a setup
   mistake (an `--exclude '.env*'` in the snapshot copy) produced the same false
   positive in both arms, so snapshot copies must not drop tracked files.
+- Catalog review of 2026-12-22, on branch `refactor/catalog-review-cleanup`,
+  awaiting the user's review: three skills removed, four made manual, ADRs
+  settled on `.ai/adr/`, stack skills shortened. Global
+  links are updated. The removals call for a minor release: ship them as
+  `v0.4.0` together with `feat/opus-5-6-guidance`.
 
 ## Next
 

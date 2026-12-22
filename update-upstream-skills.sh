@@ -62,9 +62,6 @@ install_skill "vercel/next.js" \
 install_skill "millionco/react-doctor" \
   "--skill react-doctor"
 
-install_skill "nextlevelbuilder/ui-ux-pro-max-skill" \
-  "--skill ui-ux-pro-max"
-
 install_skill "wshobson/agents" \
   "--skill tailwind-design-system"
 

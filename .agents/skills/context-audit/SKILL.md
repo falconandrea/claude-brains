@@ -29,7 +29,8 @@ Audit against this ownership table (from `templates/AGENTS.md`):
 | Fact type | Owner |
 |---|---|
 | Stable instructions and policy | `AGENTS.md` |
-| Product, architecture, domain, stack, design system, ADRs | `.ai/context/` |
+| Product, architecture, domain, stack, design system | `.ai/context/` |
+| Architecture decisions (ADRs) | `.ai/adr/` |
 | Approved feature requirements and tasks | `.ai/features/<feature>/` |
 | Reusable project-specific lessons | `.ai/memory/lessons.md` |
 | Current phase, active task, blockers, next actions | `.ai/memory/progress.md` |

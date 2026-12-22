@@ -10,6 +10,9 @@ permissions:
     resource: "laravel"
     effect: allow
   - action: skill
+    resource: "designer"
+    effect: allow
+  - action: skill
     resource: "tdd"
     effect: allow
   - action: skill

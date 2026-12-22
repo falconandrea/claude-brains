@@ -16,7 +16,6 @@ review-diff
 lessons-gardener
 progress-gardener
 context-audit
-find-skills
 agent-readiness
 html-report
 grill-with-docs
@@ -27,7 +26,6 @@ improve-codebase-architecture
 codebase-design
 domain-modeling
 prototype
-karpathy-guidelines
 research
 tdd
 verification-before-completion
