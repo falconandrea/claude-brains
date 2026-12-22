@@ -42,7 +42,25 @@ to revisit it.
   spec. Pros: fewer listing tokens per turn, no copies of skills. Cons: state
   spread over every project, the file must be regenerated whenever a profile
   changes, and a project without the file silently gets every skill back.
+- **Alternative measured (2026-12-22, Claude Code 2.1.355, scratch project):**
+  the `paths` frontmatter field keeps a skill out of the listing until a
+  matching file is read; brace globs and `**/*.blade.php` work. The catch:
+  typing `/<skill>` before that fails as "not installed". Not tested: skills
+  preloaded by a role. `paths` needs no per-project state, so the spec should
+  weigh it against `skillOverrides`, first for skills nobody types and no role
+  lists (`vercel-composition-patterns`, `vercel-react-view-transitions`).
 - **Revisit:** after the `verification-gates` feature is closed.
+
+## On-demand skills in the roles
+
+- **What:** a role's `skills:` list both preloads a skill and permits it, so a
+  large skill cannot be allowed without being preloaded. `developer-nextjs`
+  preloads about 19,000 tokens, of which `shadcn` and `next-bundle-optimizer`
+  are about 8,000. Add a second list (for example `on-demand-skills:`) that
+  the installer leaves enabled and the role loads only when a task needs it.
+- **Why parked:** it touches the installer, the OpenCode generator and the
+  tests, and that role is rarely used today.
+- **Revisit:** together with "Stack skills per project" above.
 
 ## Risk zones (two levels)
 
