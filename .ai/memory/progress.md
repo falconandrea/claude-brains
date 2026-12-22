@@ -35,8 +35,12 @@ Current status of the repository. Task order and verification live in
 - Next step: continue the `verification-gates` rollout (four consumers done
   2026-12-09/10; two with pre-existing lint failures still to do), then T9
   once the pilots have run one to two weeks.
-- `backlog.md` items (intent review, risk zones, minimal permission rules
-  (skipped for now), per-project stack skills) wait for `verification-gates` to close. The first
-  two become one small spec, with an effectiveness test planned afterwards.
+- Intent review and risk zones
+  ([spec](../features/intent-review-risk-zones/spec.md)): implemented on branch
+  `feat/intent-review-risk-zones`, awaiting PR review, not released. T5
+  (effectiveness tests on consumer projects,
+  [tasks](../features/intent-review-risk-zones/tasks.md)) is open.
+- `backlog.md` items (minimal permission rules (skipped for now), per-project
+  stack skills) wait for `verification-gates` to close.
 
 Last architecture review: 2026-12-15 (done: shared `scripts/catalog.mjs` for profiles and role skills, `profiles/full.list` removed; provenance module left for later)

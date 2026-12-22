@@ -3,26 +3,6 @@
 Ideas parked for later. Each entry says what it is, why it is parked, and when
 to revisit it.
 
-## Intent review in the developer roles
-
-- **What:** at the end of each task, the developer role rereads the task line
-  and the spec's acceptance criteria, compares them with the diff, and lists
-  any deviation. Today the roles verify only "with the project's commands"
-  (tests and checks), not conformance to the spec.
-- **Where it would go:** one sentence in the four `agents/developer-*.md`
-  files (then regenerate `opencode/agents/`), or in `verification-gates` if
-  that skill grows a spec-conformance step.
-- **Decision (2026-12-15):** add it, together with a short closing report
-  (what was verified and with which commands, deviations from the spec, whether
-  a sensitive zone was touched). The report must reference
-  `verification-before-completion`, not repeat its rules.
-- **Test plan:** after the change, run it on one or two consumer tasks and
-  check whether the deviations it lists are real and useful, not noise.
-- **Why parked:** `verification-gates` is still in progress; decide where the
-  sentence belongs once it closes.
-- **Revisit:** after the `verification-gates` feature is closed; write one
-  small spec with the risk-zones entry below.
-
 ## Stack skills per project instead of global
 
 - **What:** today the installer links every catalog skill into
@@ -61,24 +41,6 @@ to revisit it.
 - **Why parked:** it touches the installer, the OpenCode generator and the
   tests, and that role is rarely used today.
 - **Revisit:** together with "Stack skills per project" above.
-
-## Risk zones (two levels)
-
-- **What:** each project lists its sensitive areas (auth, payments, migrations,
-  secrets, deploy). A diff that touches one makes the `reviewer` raise a
-  high-severity finding, so the session proposes more review before saying
-  "done". Two levels only, normal and sensitive; the user decides the merge.
-- **Where it would go:** a "Risk zones" section in `templates/AGENTS.md`, one
-  line in `agents/reviewer.md` (then regenerate `opencode/agents/`), and an
-  extension of AR-21 in the `agent-readiness` checklist so it checks that the
-  list exists. No new skill: every skill adds to the per-turn listing cost.
-- **Test plan:** after inserting, run it on consumer diffs that do and do not
-  touch a listed zone, and measure whether it flags the right ones without
-  adding prompts.
-- **Recurring cost:** about 20-30 minutes per project to write the list
-  (estimate, unmeasured).
-- **Why parked:** it ships in the same small spec as the intent review.
-- **Revisit:** after the `verification-gates` feature is closed.
 
 ## Minimal permission rules for unattended sessions
 

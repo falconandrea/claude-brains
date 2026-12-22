@@ -48,7 +48,7 @@ regenerate the OpenCode agents. Leave `review-diff` untouched.
 
 ## T4 — Backlog and progress
 
-Status: open
+Status: done (2026-12-22)
 
 Remove the "Intent review in the developer roles" and "Risk zones (two levels)"
 entries from the backlog; their test plans live in T5. Update `progress.md`:
