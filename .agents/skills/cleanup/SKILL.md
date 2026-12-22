@@ -1,11 +1,12 @@
 ---
 name: cleanup
 description: Fast, mechanical single-pass code cleanup. Runs formatters, removes unused code/imports, prunes AI comment noise, and verifies tests remain green.
+disable-model-invocation: true
 ---
 
 # Code Cleanup & Simplification Skill
 
-Use this skill immediately after implementing a feature or completing a set of tasks (Step 6 of the feature workflow), and before running a full code review. It performs a lightweight, mechanical clean-pass to remove AI-generated bloat and format changes properly.
+Use this skill immediately after implementing a feature or completing a set of tasks, and before running a full code review. It performs a lightweight, mechanical clean-pass to remove AI-generated bloat and format changes properly.
 
 ## Guidelines & Process
 
