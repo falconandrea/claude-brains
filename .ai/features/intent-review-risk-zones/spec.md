@@ -124,8 +124,9 @@ Made without asking; veto any of them at PR review.
   before editing there.
 - **A5.** Only new projects get the section from the template. Existing
   projects add it by hand (backlog estimate, unmeasured: 20-30 minutes each).
-- **A6.** AR-21 accepts an equivalent list under another heading, since the
-  checklist judges capabilities, not required files.
+- **A6.** AR-21 accepts an equivalent list elsewhere only when a "Risk zones"
+  section in `AGENTS.md` points to it, because the roles read only that heading. The
+  checklist otherwise judges capabilities, not required files.
 - **A7.** A diff that edits or removes the list itself gets no special rule.
 - **A8.** No automated test asserts the wording or that the four developer
   texts stay identical; it is checked once by command.

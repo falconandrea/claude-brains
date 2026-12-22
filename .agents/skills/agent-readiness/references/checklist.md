@@ -25,7 +25,7 @@ the repository's work and operational consequences. Record unknowns explicitly.
 | AR-18 | Failures produce actionable output | Test/build logs, diagnostics and inspectable artifacts |
 | AR-19 | Credential handling reduces accidental disclosure | Ignore rules, example config, scanner; limits of inspected scope |
 | AR-20 | Dependency resolution and update practices suit the project | Lock/pin strategy and security update process |
-| AR-21 | Review and authorization boundaries are discoverable, including a list of sensitive areas | Review policy, deployment permissions, destructive operations; "Risk zones" in `AGENTS.md` or an equivalent list |
+| AR-21 | Review and authorization boundaries are discoverable, including a list of sensitive areas | Review policy, deployment permissions, destructive operations; "Risk zones" in `AGENTS.md` or an equivalent list that a "Risk zones" section there points to (the catalog roles read only that heading) |
 | AR-22 | Agent access is scoped to its work | Sandbox, credentials and runtime settings actually available |
 | AR-23 | Deployed behavior can be observed and recovered | Applicable logs, alerts, rollout and rollback procedures, data recovery |
 | AR-24 | Past failures leave reusable prevention | Regression tests or project-specific lessons tied to real incidents |
