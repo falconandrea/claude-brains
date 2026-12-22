@@ -26,7 +26,7 @@ Do NOT invoke for short sessions where the work is already done and committed �
 **Default: OS temp dir, outside the workspace** — handoffs are working artifacts, not committed history:
 
 ```
-$TMPDIR/opencode/handoffs/YYYY-MM-DD-HHMM-<topic>.md
+$TMPDIR/handoffs/YYYY-MM-DD-HHMM-<topic>.md
 ```
 
 **`--keep` flag:** if the user passes `--keep` (or explicitly asks to keep it in the repo), save to `docs/handoffs/YYYY-MM-DD-HHMM-<topic>.md` inside the workspace instead. Let the user decide whether to commit it.
@@ -48,11 +48,11 @@ Print the absolute path of the saved file at the end so the user (or next agent)
 
 Do not duplicate content already captured elsewhere. Reference it by absolute path or URL instead:
 
-- ❌ Don't paste the full spec — link `docs/specs/YYYY-MM-DD-<topic>-design.md`
-- ❌ Don't paste the full plan — link `docs/plans/YYYY-MM-DD-<feature>.md` and say which task is next
+- ❌ Don't paste the full spec — link `.ai/features/<feature>/spec.md`
+- ❌ Don't paste the task list — link `.ai/features/<feature>/tasks.md` and say which task is next
 - ❌ Don't paste the PRD — link the tracker issue
 - ❌ Don't paste the diff — say `git diff --stat` output and let the next agent run it
-- ❌ Don't paste ADRs — link `.ai/context/adr/NNNN-<topic>.md`
+- ❌ Don't paste ADRs — link `.ai/adr/NNNN-<topic>.md`
 - ❌ Don't paste GLOSSARY entries — link `.ai/context/GLOSSARY.md#<term>`
 
 The handoff is the **delta** between what's already documented and what's only in this session's head.
@@ -61,9 +61,8 @@ The handoff is the **delta** between what's already documented and what's only i
 
 End the document with a `## Suggested skills` section listing which skills the next agent should invoke, based on where the work is:
 
-- Mid-design, spec not yet approved → `brainstorming`
-- Spec approved, no implementation plan yet → `writing-plans`
-- Plan exists, mid-implementation → `tdd`
+- Spec or task list not yet approved → `spec-and-tasks`
+- Task list approved, mid-implementation → the stack skill (`laravel`, `nextjs`, `astro`) and `tdd`
 - Debugging a regression → `diagnosing-bugs`
 - Spec needs validation against domain language → `grill-with-docs`
 - About to claim work is done → `verification-before-completion`
@@ -108,9 +107,9 @@ If redaction removes information the next agent actually needs, replace with a p
 
 ## Pointers
 
-- Spec: docs/specs/...
-- Plan: docs/plans/... (next task: Task N)
-- ADRs: .ai/context/adr/...
+- Spec: .ai/features/<feature>/spec.md
+- Tasks: .ai/features/<feature>/tasks.md (next task: Task N)
+- ADRs: .ai/adr/...
 - Glossary: .ai/context/GLOSSARY.md
 - Uncommitted changes: <git diff --stat summary>
 

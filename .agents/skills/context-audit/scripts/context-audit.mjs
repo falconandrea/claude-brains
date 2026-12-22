@@ -23,7 +23,7 @@ const EXCLUDED_DIRS = new Set([
 const EXCLUDED_PATHS = new Set([".agents/skills"]);
 
 const ADR_CANDIDATES = [
-  "docs/adr", "docs/adrs", ".ai/context/adr", ".ai/context/adrs",
+  ".ai/adr", "docs/adr", "docs/adrs", ".ai/context/adr", ".ai/context/adrs",
   "adr", "adrs", "docs/decisions", "decisions",
 ];
 

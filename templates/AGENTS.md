@@ -9,7 +9,8 @@ One fact type, one owner:
 | Fact | Owner |
 |---|---|
 | Instructions and stable agent policy | `AGENTS.md` (this file) |
-| Product, architecture, domain, stack, design system, ADRs | `.ai/context/` |
+| Product, architecture, domain, stack, design system | `.ai/context/` |
+| Architecture decisions (ADRs) | `.ai/adr/` |
 | Approved feature requirements and ordered tasks | `.ai/features/<feature>/` |
 | Non-obvious, project-specific, reusable lessons | `.ai/memory/lessons.md` |
 | Current phase, active task, blockers, next actions | `.ai/memory/progress.md` |
