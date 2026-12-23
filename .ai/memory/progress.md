@@ -36,10 +36,11 @@ Current status of the repository. Task order and verification live in
   2026-12-09/10; two with pre-existing lint failures still to do), then T9
   once the pilots have run one to two weeks.
 - Intent review and risk zones
-  ([spec](../features/intent-review-risk-zones/spec.md)): implemented on branch
-  `feat/intent-review-risk-zones`, awaiting PR review, not released. T5
-  (effectiveness tests on consumer projects,
-  [tasks](../features/intent-review-risk-zones/tasks.md)) is open.
+  ([spec](../features/intent-review-risk-zones/spec.md)): merged
+  2026-12-23 (PR #3), not released. T5
+  (effectiveness tests, [tasks](../features/intent-review-risk-zones/tasks.md)):
+  first round on one consumer went as expected (2026-12-23); a second consumer
+  is still to try.
 - `backlog.md` items (minimal permission rules (skipped for now), per-project
   stack skills) wait for `verification-gates` to close.
 

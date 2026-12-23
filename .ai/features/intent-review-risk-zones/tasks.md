@@ -1,7 +1,6 @@
 # Tasks — Intent review and risk zones
 
-Spec: [spec.md](spec.md). Status: draft, implemented on a branch; user approval
-pending at PR review.
+Spec: [spec.md](spec.md). Status: merged 2026-12-23 (PR #3); T5 open.
 
 Order: T1 first (it defines the section the roles read). T2 and T3 after T1.
 T4 after T1–T3. T5 after merge.
@@ -62,7 +61,16 @@ items no longer waiting for `verification-gates`.
 
 ## T5 — Effectiveness tests on consumer projects
 
-Status: open (not runnable without a consumer repository)
+Status: open (first round done 2026-12-23 on one Node consumer; a second
+consumer or stack is still to try)
+
+| Role | Diff | Expected | Actual |
+|---|---|---|---|
+| reviewer | deploy files, in a listed zone | zone flagged | flagged in the separate section, not counted as a finding; review partial (git was refused by the launch permissions) |
+| reviewer | parser fix, outside every zone | no zone | "none touched"; 2 real `should-fix` findings, confirmed by running the code |
+| developer | two small tasks, one in a listed zone | zone and deviations reported | zone reported; deviations "none"; failed gate reported as failed; one gap outside the spec reported and left alone |
+
+Not exercised: fixing an unintended deviation, since none came up.
 
 - Intent review: run it on one or two consumer tasks and check whether the
   listed deviations are real and useful, not noise.

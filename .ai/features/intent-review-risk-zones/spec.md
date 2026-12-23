@@ -1,6 +1,6 @@
 # Spec — Intent review and risk zones
 
-Status: draft, implemented on a branch; user approval pending at PR review.
+Status: approved and merged 2026-12-23 (PR #3); T5 (effectiveness tests) open.
 Tasks: [tasks.md](tasks.md).
 
 ## Goal
