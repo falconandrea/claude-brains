@@ -205,6 +205,21 @@ test("a preloaded skill never requires a skill its role does not list", () => {
   assert.deepEqual(problems, [], `role skill sets contradict their skills:\n${problems.join("\n")}`);
 });
 
+test("the developer roles share the same instructions", () => {
+  // The "Skills:" paragraph is left out: it may name stack-specific skills (Laravel Boost).
+  const shared = (file: string): string[] =>
+    readFileSync(join(AGENTS_DIR, file), "utf8")
+      .replace(/^---\n.*?\n---\n/s, "")
+      .trim()
+      .split(/\n{2,}/)
+      .filter((p) => !p.startsWith("Skills:"));
+  const [first, ...others] = readdirSync(AGENTS_DIR).filter((f) => /^developer-.*\.md$/.test(f)).sort();
+  assert.ok(first && others.length > 0, "agents/ needs at least two developer roles to compare");
+  for (const file of others) {
+    assert.deepEqual(shared(file), shared(first), `${file} and ${first} differ: apply the same edit to every developer role`);
+  }
+});
+
 test("the reviewer role cannot edit files", () => {
   const fm = frontmatter(readFileSync(join(AGENTS_DIR, "reviewer.md"), "utf8"));
   assert.match(fm, /^disallowedTools:.*\bEdit\b.*\bWrite\b/m);
