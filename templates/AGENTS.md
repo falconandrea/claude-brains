@@ -64,7 +64,7 @@ Skill details live in the skills themselves — do not preload or copy them here
 
 ## Risk zones
 
-Two levels only: **sensitive** (listed below; a change there gets more review before merge) and **normal** (everything not listed).
+Two levels only: **sensitive** (listed below; the reviewer proposes more review before merge when a change touches one) and **normal** (everything not listed).
 
 <!-- List this project's sensitive areas below, preferably as paths. Examples: auth, payments, migrations, secrets, deploy. -->
 - _Not filled in yet._

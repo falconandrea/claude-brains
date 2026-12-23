@@ -14,14 +14,15 @@ sensitive area is flagged so the user can ask for more review before merging.
 ## Behavior
 
 **B1 — Intent review.** At the end of each task the developer rereads the task
-line and the acceptance criteria it satisfies, compares them with the diff and
-lists the deviations.
+line and the acceptance criteria it satisfies, compares them with the diff,
+fixes unintended deviations, verifies again and lists the ones that remain and
+why.
 
 **B2 — Closing report.** The developer ends with:
 
 - what was verified and with which commands, under the rules of
   `verification-before-completion` (referenced by name, not repeated);
-- deviations from the spec, stating "none" explicitly when there are none;
+- remaining deviations from the spec, stating "none" explicitly when there are none;
 - whether a risk zone was touched, and which one.
 
 **B3 — Risk zones.** `templates/AGENTS.md` has a short "Risk zones" section
@@ -29,13 +30,14 @@ with two levels only, normal and sensitive. The project lists its sensitive
 areas there, preferably as paths (examples: auth, payments, migrations,
 secrets, deploy). Anything not listed is normal.
 
-**B4 — Reviewer flag.** A diff that touches a listed zone yields a
-`should-fix` finding that names the zone and the diff location and proposes
-more review before the work is called done. It is a flag about the area, not a
-claimed bug, and asks for no code change. The user decides the merge.
+**B4 — Reviewer flag.** A diff that touches a listed zone adds one
+line per zone to a separate "Risk zones touched" section at the end of the
+report. The line names the zone and the diff location and proposes more review
+before merge. It is not a finding: it has no severity or number, is not counted
+and asks for no code change. The user decides the merge.
 
 **B5 — Audit.** AR-21 in the `agent-readiness` checklist also checks that the
-list of sensitive areas exists.
+list of sensitive areas exists; an unfilled placeholder does not count.
 
 ## Boundaries
 
@@ -81,9 +83,9 @@ Non-goals:
   for.
 - **D4.** Without a list, roles say so instead of guessing: a guessed zone
   looks like project policy when it is not.
-- **D5.** Severity is `should-fix`. `review-diff` has `blocking`, `should-fix`
-  and `nit`; `blocking` means a demonstrated wrong result, broken requirement
-  or violated hard standard, which a zone flag does not claim.
+- **D5.** The zone flag is not a finding and has no severity. The
+  `review-diff` severities describe defects; a flag that asks for no change
+  could never be closed, so a diff in a zone would never get a clean review.
 - **D6.** The wording for the reviewer lives in `agents/reviewer.md`, because
   `review-diff` is frozen until its A/B test ends.
 - **D7.** AR-21 is extended and keeps its ID; no new skill, since every skill
@@ -93,17 +95,18 @@ Non-goals:
 
 - **AC-1.** The four developer roles contain the same text, which requires at
   the end of each task a comparison of the task line and its acceptance
-  criteria with the diff, and a list of deviations.
+  criteria with the diff, a fix for unintended deviations, and a list of the
+  ones that remain and why.
 - **AC-2.** That text requires a closing report with the commands run and what
-  they verified, deviations (explicit "none"), and whether a risk zone was
+  they verified, remaining deviations (explicit "none"), and whether a risk zone was
   touched; it names `verification-before-completion` without restating its
   rules.
 - **AC-3.** `templates/AGENTS.md` has a "Risk zones" section with the two
   levels, the preference for paths, the five examples and a placeholder that
   cannot be mistaken for a filled list.
 - **AC-4.** Given a diff touching a listed zone, `agents/reviewer.md` requires
-  a `should-fix` finding that proposes more review, states it is not a claimed
-  bug, and leaves the merge to the user.
+  a separate "Risk zones touched" section that proposes more review, states
+  that its lines are not findings, and leaves the merge to the user.
 - **AC-5.** Given no section or only the placeholder, the developer and
   reviewer texts require saying so and forbid guessing zones.
 - **AC-6.** AR-21 keeps its ID and also checks that the list of sensitive areas
@@ -117,8 +120,8 @@ Non-goals:
 
 Made without asking; veto any of them at PR review.
 
-- **A1.** `should-fix` rather than `blocking` is what "high severity" means.
-- **A2.** One finding per touched zone, not one per file.
+- **A1.** Replaced at PR review (2026-12-23): the flag has no severity (D5).
+- **A2.** One line per touched zone, not one per file.
 - **A3.** A missing list is mentioned in one line, not raised as a finding.
 - **A4.** The developer only reports a touched zone; it does not pause or ask
   before editing there.
@@ -128,5 +131,6 @@ Made without asking; veto any of them at PR review.
   section in `AGENTS.md` points to it, because the roles read only that heading. The
   checklist otherwise judges capabilities, not required files.
 - **A7.** A diff that edits or removes the list itself gets no special rule.
-- **A8.** No automated test asserts the wording or that the four developer
-  texts stay identical; it is checked once by command.
+- **A8.** Replaced at PR review (2026-12-23): `tests/repo.test.ts` checks that
+  the four developer roles keep the same shared text. No test asserts the
+  wording itself.

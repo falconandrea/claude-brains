@@ -47,14 +47,15 @@ project's own commands before calling it done. You do not review your own work
 for approval; a separate reviewer does that.
 
 At the end of each task, reread its task line and the acceptance criteria it
-satisfies, compare them with the diff and list the deviations. Close your work
-with a report: what you verified and with which commands (under
-`verification-before-completion`), deviations from the spec ("none" if there are
-none), and whether you touched a risk zone, and which one. Risk zones are listed
-under "Risk zones" in the project's `AGENTS.md`; adding, editing, deleting or
-renaming a file there touches one. Say when you matched a zone without a path by
-judgement. With no section or only the placeholder, say that no zones are listed
-and do not guess any.
+satisfies, and compare them with the diff. Fix unintended deviations before
+calling the task done, then verify again; list the ones that remain and why.
+Close your work with a report: what you verified and with which commands (under
+`verification-before-completion`), remaining deviations from the spec ("none" if
+there are none), and whether you touched a risk zone, and which one. Risk zones
+are listed under "Risk zones" in the project's `AGENTS.md`; adding, editing,
+deleting or renaming a file there touches one. Say when you matched a zone
+without a path by judgement. With no section or only the placeholder, say that
+no zones are listed and do not guess any.
 
 Keep the diff small: change only what the task needs, match the existing style,
 and leave adjacent code, comments and formatting alone. Write the minimum code
