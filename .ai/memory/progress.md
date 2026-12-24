@@ -9,8 +9,9 @@ Current status of the repository. Task order and verification live in
 - MVP closed; T1 migration done, global links point here.
 - Latest release: `v0.4.0` (2026-12-22; catalog review: three skills removed, four
   made manual, ADRs on `.ai/adr/`, stack skills shortened, role models set).
-  The shortened skills and Sonnet developer roles are not yet tried on a real
-  task. `v0.3.0` (2026-12-15): shared catalog reader, `full.list` removed. `v0.2.1` (2026-12-14) included since `v0.2.0`:
+  First real task with the shortened skills and a Sonnet developer role
+  (2026-12-24, Laravel): project gate green, no blocking finding, 4 `should-fix`
+  from the review. One run, no comparison with another model. `v0.3.0` (2026-12-15): shared catalog reader, `full.list` removed. `v0.2.1` (2026-12-14) included since `v0.2.0`:
   `check-upstream` and its fixes, upstream merges into `tdd`, `research`,
   `review-diff` and `grill-with-docs`, and the Correctness pass of
   `review-diff` (severity tags, de-duplication, fix-diff probes).
@@ -39,10 +40,9 @@ Current status of the repository. Task order and verification live in
   it, left the `developer-nextjs` role (ordinary sessions keep both). A removed skill makes the next release a minor one.
 - Intent review and risk zones
   ([spec](../features/intent-review-risk-zones/spec.md)): merged
-  2026-12-23 (PR #3), not released. T5
-  (effectiveness tests, [tasks](../features/intent-review-risk-zones/tasks.md)):
-  first round on one consumer went as expected (2026-12-23); a second consumer
-  is still to try.
+  2026-12-23 (PR #3), not released. T5 closed 2026-12-24 after two consumers
+  ([results](../features/intent-review-risk-zones/tasks.md)): risk zones work;
+  intent review helps but misses some deviations, so the review stays necessary.
 - Per-project stack skills are shelved after a new measurement (see `backlog.md`).
 
 Last architecture review: 2026-12-15 (done: shared `scripts/catalog.mjs` for profiles and role skills, `profiles/full.list` removed; provenance module left for later)

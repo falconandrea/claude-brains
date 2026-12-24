@@ -1,6 +1,6 @@
 # Tasks — Intent review and risk zones
 
-Spec: [spec.md](spec.md). Status: merged 2026-12-23 (PR #3); T5 open.
+Spec: [spec.md](spec.md). Status: merged 2026-12-23 (PR #3); T5 done 2026-12-24.
 
 Order: T1 first (it defines the section the roles read). T2 and T3 after T1.
 T4 after T1–T3. T5 after merge.
@@ -61,8 +61,8 @@ items no longer waiting for `verification-gates`.
 
 ## T5 — Effectiveness tests on consumer projects
 
-Status: open (first round done 2026-12-23 on one Node consumer; a second
-consumer or stack is still to try)
+Status: done (2026-12-24; first round 2026-12-23 on a Node consumer, second
+2026-12-24 on a Laravel consumer)
 
 | Role | Diff | Expected | Actual |
 |---|---|---|---|
@@ -70,7 +70,20 @@ consumer or stack is still to try)
 | reviewer | parser fix, outside every zone | no zone | "none touched"; 2 real `should-fix` findings, confirmed by running the code |
 | developer | two small tasks, one in a listed zone | zone and deviations reported | zone reported; deviations "none"; failed gate reported as failed; one gap outside the spec reported and left alone |
 
-Not exercised: fixing an unintended deviation, since none came up.
+| developer (second round) | three tasks, a monthly usage limit, two listed zones | zones and deviations reported | both zones reported; one real deviation reported and left, called the only one; the reviewer found another |
+| reviewer (second round) | the same diff | the same zones, apart from findings | same two zones in the separate section, not counted; 4 `should-fix` and 3 `nit`; the two behavior bugs were confirmed by reading the code |
+
+Conclusions:
+
+- Risk zones work: the right zones both times, no extra prompts, never mixed
+  with findings. Limit: in the second round the approved spec already named
+  the two zones, so only the first round shows the roles finding them unaided.
+- Intent review is useful but does not replace the review. Its deviation was
+  real, not noise, but it missed an edge case written in the spec (a page that
+  should stop refreshing), although the developer had tests for the
+  neighboring case.
+- Not shown: an unintended deviation found and fixed by the developer. If it
+  happened, the reports do not say so.
 
 - Intent review: run it on one or two consumer tasks and check whether the
   listed deviations are real and useful, not noise.

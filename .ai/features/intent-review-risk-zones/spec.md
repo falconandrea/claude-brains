@@ -1,6 +1,7 @@
 # Spec — Intent review and risk zones
 
-Status: approved and merged 2026-12-23 (PR #3); T5 (effectiveness tests) open.
+Status: approved and merged 2026-12-23 (PR #3); T5 (effectiveness
+tests) done 2026-12-24.
 Tasks: [tasks.md](tasks.md).
 
 ## Goal
