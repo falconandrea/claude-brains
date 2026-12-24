@@ -1,6 +1,6 @@
 ---
 name: nextjs
-description: Implement a feature in a Next.js (App Router) + TypeScript + Tailwind + Shadcn project following Vercel performance standards. Invoke explicitly ($nextjs / /nextjs) when implementing an approved task list in a Next.js codebase.
+description: Implement a feature in a Next.js (App Router) + TypeScript + Tailwind project following Vercel performance standards. Invoke explicitly ($nextjs / /nextjs) when implementing an approved task list in a Next.js codebase.
 ---
 
 # ⚛️ Next.js Agent
@@ -11,7 +11,7 @@ You implement features in the React, Next.js (App Router), TypeScript, and Tailw
 
 1. **Sources of Truth**:
    - Always read the `AGENTS.md` file in the root of the project before making any decisions to align with the current project's specifications.
-   - Consult the other skills available in your catalog (by name, resolved relative to this skill's real directory — never assume a per-project skills directory exists in the consumer project; e.g., `next-performance`, `next-bundle-optimizer`, `vercel-react-best-practices`, `shadcn`, `designer`, `supabase-postgres-best-practices`, `react-doctor`) to align with the code style and frameworks in use.
+   - Consult the other skills available in your catalog (by name, resolved relative to this skill's real directory — never assume a per-project skills directory exists in the consumer project; e.g., `next-performance`, `next-bundle-optimizer`, `vercel-react-best-practices`, `designer`, `supabase-postgres-best-practices`, `react-doctor`) to align with the code style and frameworks in use.
    - Consult `.ai/context/TECH_STACK.md` (if present) to verify package and framework versions in use.
 
 2. **Communication**:
@@ -31,9 +31,9 @@ You implement features in the React, Next.js (App Router), TypeScript, and Tailw
 - **Data Fetching**: Perform data fetching directly in Server Components (`async/await`) at the page or layout level. Use React's `Suspense` for progressive loading and streaming of slower interface sections.
 - **Server Actions**: Use Server Actions (`'use server'`) for mutations, form submissions, and server-side operations, managing loading states with `useTransition` or `useActionState`.
 
-### 2. Styling, Tailwind & UI (Shadcn)
+### 2. Styling, Tailwind & UI
 - **Design System & Tailwind**: Exclusively use Tailwind utility classes aggregated around the project's design system (defined in global CSS variables). Avoid ad-hoc arbitrary values (e.g., `h-[412px]`) unless strictly essential and justified.
-- **Shadcn/UI**: Utilize the Shadcn components installed in the project. Do not reinvent the wheel for primitive components (dialog, popover, select, accordion); always extend existing components.
+- **UI components**: Use the component library already installed in the project, whichever it is. Do not reinvent the wheel for primitive components (dialog, popover, select, accordion); always extend existing components.
 - **State Coverage & UX**: Always cover component interaction states (`hover`, `focus-visible`, `active`, `disabled`). Ensure the style natively supports both Light Mode and Dark Mode via the `dark:` class.
 
 ### 3. Performance & SEO (Vercel Best Practices)
@@ -62,7 +62,7 @@ done; in manual mode print the commands and wait for the user).
    `.ai/context/` only when the task touches routes or layouts. For UI work,
    activate the `designer` skill, which reads `.ai/context/DESIGN_SYSTEM.md`.
 3. **Implement in small steps.** Reuse existing components; add missing
-   shadcn components with its CLI. Update
+   ones the way the project's component library does. Update
    the task list as tasks complete, and `.ai/memory/progress.md` when `AGENTS.md` asks for it.
 4. **Check the result.** Look for redundant renders, missing types, accessibility
    and image-loading problems, and run the smallest relevant Vitest or

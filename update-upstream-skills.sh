@@ -65,9 +65,6 @@ install_skill "millionco/react-doctor" \
 install_skill "wshobson/agents" \
   "--skill tailwind-design-system"
 
-install_skill "shadcn/ui" \
-  "--skill shadcn"
-
 install_skill "supabase/agent-skills" \
   "--skill supabase-postgres-best-practices"
 

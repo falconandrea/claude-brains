@@ -33,7 +33,6 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
 | `review-animations` | https://github.com/emilkowalski/skills (`skills/review-animations`) | MIT | Emil Kowalski | verified |
 | `review-diff` | https://github.com/mattpocock/skills (`skills/engineering/code-review`) | MIT | Matt Pocock | verified |
 | `security-reviewer` | https://github.com/Jeffallan/claude-skills (`plugin/skills/security-reviewer`) | MIT | Not named in licence (author: Jeffallan) | verified, see notes N6, N7 |
-| `shadcn` | https://github.com/shadcn-ui/ui (`skills/shadcn`) | MIT | shadcn | verified |
 | `supabase-postgres-best-practices` | https://github.com/supabase/agent-skills (`skills/supabase-postgres-best-practices`) | MIT | Supabase | verified |
 | `tailwind-design-system` | https://github.com/wshobson/agents (`plugins/frontend-mobile-development/skills/tailwind-design-system`) | MIT | Seth Hobson | verified |
 | `tdd` | https://github.com/mattpocock/skills (`skills/engineering/tdd`) | MIT | Matt Pocock | verified |
@@ -220,34 +219,6 @@ Applies to: `api-designer`, `security-reviewer`.
 MIT License
 
 Copyright (c) 2025
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-### A11. MIT - shadcn
-
-Applies to: `shadcn`.
-
-```text
-MIT License
-
-Copyright (c) 2023 shadcn
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

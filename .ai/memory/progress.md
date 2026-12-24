@@ -34,13 +34,15 @@ Current status of the repository. Task order and verification live in
   ([retrospective](../features/verification-gates/spec.md#retrospective-2026-12-24)):
   nine consumers have a `check`, no Stop hook. The skill and `/setup` changes
   are not released.
+- Not released (2026-12-24): `shadcn` removed from the catalog, and
+  `next-bundle-optimizer` updated; it and `next-performance`, which routes to
+  it, left the `developer-nextjs` role (ordinary sessions keep both). A removed skill makes the next release a minor one.
 - Intent review and risk zones
   ([spec](../features/intent-review-risk-zones/spec.md)): merged
   2026-12-23 (PR #3), not released. T5
   (effectiveness tests, [tasks](../features/intent-review-risk-zones/tasks.md)):
   first round on one consumer went as expected (2026-12-23); a second consumer
   is still to try.
-- `backlog.md` items that waited for `verification-gates` can now be picked up;
-  per-project stack skills come first and need a spec.
+- Per-project stack skills are shelved after a new measurement (see `backlog.md`).
 
 Last architecture review: 2026-12-15 (done: shared `scripts/catalog.mjs` for profiles and role skills, `profiles/full.list` removed; provenance module left for later)

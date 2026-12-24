@@ -5,10 +5,7 @@ model: sonnet
 skills:
   - nextjs
   - designer
-  - next-performance
-  - next-bundle-optimizer
   - vercel-react-best-practices
-  - shadcn
   - supabase-postgres-best-practices
   - react-doctor
   - tdd

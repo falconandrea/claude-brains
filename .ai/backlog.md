@@ -29,18 +29,11 @@ to revisit it.
   preloaded by a role. `paths` needs no per-project state, so the spec should
   weigh it against `skillOverrides`, first for skills nobody types and no role
   lists (`vercel-composition-patterns`, `vercel-react-view-transitions`).
-- **Revisit:** now possible; `verification-gates` closed on 2026-12-24.
-
-## On-demand skills in the roles
-
-- **What:** a role's `skills:` list both preloads a skill and permits it, so a
-  large skill cannot be allowed without being preloaded. `developer-nextjs`
-  preloads about 19,000 tokens, of which `shadcn` and `next-bundle-optimizer`
-  are about 8,000. Add a second list (for example `on-demand-skills:`) that
-  the installer leaves enabled and the role loads only when a task needs it.
-- **Why parked:** it touches the installer, the OpenCode generator and the
-  tests, and that role is rarely used today.
-- **Revisit:** together with "Stack skills per project" above.
+- **Decision (2026-12-24):** shelved. After `v0.4.0` the listing of the 42
+  automatic catalog skills is about 3,000 tokens (characters divided by four),
+  and at most 1,700 of them are stack-specific. That does not justify an
+  installer change that touches every consumer.
+- **Revisit:** if the automatic catalog listing grows past about 6,000 tokens.
 
 ## Minimal permission rules for unattended sessions
 

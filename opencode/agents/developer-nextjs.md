@@ -13,16 +13,7 @@ permissions:
     resource: "designer"
     effect: allow
   - action: skill
-    resource: "next-performance"
-    effect: allow
-  - action: skill
-    resource: "next-bundle-optimizer"
-    effect: allow
-  - action: skill
     resource: "vercel-react-best-practices"
-    effect: allow
-  - action: skill
-    resource: "shadcn"
     effect: allow
   - action: skill
     resource: "supabase-postgres-best-practices"
