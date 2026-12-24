@@ -90,7 +90,7 @@ In scope: `templates/AGENTS.md`, `solution-capture`, `lessons-gardener`,
 `astro` skills, a new recipe skill (D7), and one pilot consumer.
 
 Non-goals for this cycle:
-- Stop or other enforcement hooks (revisited in T9).
+- Stop or other enforcement hooks (T9 decided against a Stop hook, D4).
 - A subagent that reads logs.
 - Mutation testing by default, formal methods, deterministic simulation
   testing.
@@ -147,8 +147,10 @@ Non-goals for this cycle:
 - **D3.** No subagent for logs: quiet reporters plus the existing output
   condenser. A subagent starts cold and the main agent needs the failure
   details anyway.
-- **D4.** Hooks are deferred until a pilot `check` is fast and reliable. A
-  Stop hook fires on every turn and can loop.
+- **D4.** No Stop hook (decided 2026-12-24 in T9; it was deferred until the
+  pilots had run). `check` takes from seconds to almost five minutes, false
+  blocks were nearly as frequent as real catches, and CI covers what local
+  runs miss.
 - **D5.** Tightening is free and loosening needs approval. This resolves the
   external draft's contradiction between "never edit config" and "add a rule
   per module".
@@ -166,6 +168,29 @@ Non-goals for this cycle:
   already ship (`eslint-plugin-react-hooks` 7.x, directly or via
   `eslint-config-next` 16). The rules actually active are verified per project
   in T1.
+
+- **D10.** No optional-tier tool is adopted by default: no failure in the
+  rollouts would have been caught by one. Each project decides on its own
+  triggers.
+- **D11.** CI runs `check` itself instead of a parallel list of steps, where
+  service setup allows it.
+- **D12.** `/setup` writes no code, so it does not create a `check`. It lists
+  `/verification-gates` as the task after the project skeleton.
+
+## Retrospective (2026-12-24)
+
+Nine consumers have a `check` on their main branch; seven run it in CI. Session
+transcripts since 2026-12-09 hold roughly one hundred local runs. The count is
+approximate because some piped outputs hide the result.
+
+- Real problems: six lint errors, two type errors, two broken feature tests
+  (CI reported these before the local run).
+- False blocks: a test report file left in the tree; two tests that depended on
+  the checkout path.
+- Unresolved: one concurrency test that failed once in CI, either a bug or a
+  flaky test.
+- The two-minute target (A2) holds except where database suites run inside
+  `check` (up to 283 s of tests).
 
 ## Observable acceptance criteria
 

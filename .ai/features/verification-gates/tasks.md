@@ -1,6 +1,6 @@
 # Tasks — Verification gates
 
-Spec: [spec.md](spec.md). Status: approved 2026-12-09; T1–T8 done, T9 open. Commit and push
+Spec: [spec.md](spec.md). Status: approved 2026-12-09; all tasks done (T9 on 2026-12-24). Commit and push
 only when the user asks.
 
 Order: T1 and T2 can start independently. T3 after T2. T4 after T1. T5 after
@@ -139,7 +139,12 @@ pre-existing failures in the rollout file.
 
 ## T9 — Retrospective and next consumers
 
-Status: open — after T8
+Status: done (2026-12-24)
+
+Outcome: no Stop hook (D4), no optional-tier default (D10), CI runs `check`
+(D11), `/setup` points to `/verification-gates` (D12). The recipes gained the
+rollout findings and two Cloudflare contract tests. The figures are in the
+spec's retrospective.
 
 Feed the pilot findings back into the recipes. Decide on:
 - a light Stop hook (D4), only on changed files and guarded against loops;

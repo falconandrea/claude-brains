@@ -29,7 +29,7 @@ to revisit it.
   preloaded by a role. `paths` needs no per-project state, so the spec should
   weigh it against `skillOverrides`, first for skills nobody types and no role
   lists (`vercel-composition-patterns`, `vercel-react-view-transitions`).
-- **Revisit:** after the `verification-gates` feature is closed.
+- **Revisit:** now possible; `verification-gates` closed on 2026-12-24.
 
 ## On-demand skills in the roles
 
@@ -57,8 +57,9 @@ to revisit it.
   (force push, `--no-verify`, secret files) are already covered by the user's
   own settings, and more rules would add manual approvals.
 - **Why parked:** the spec calls loosening "a cheap safeguard, not a fix for an
-  observed problem"; decide inside T9 with data from the rollouts.
-- **Revisit:** T9 of `verification-gates`.
+  observed problem". The `verification-gates` rollouts gave no reason to change
+  that (T9, 2026-12-24).
+- **Revisit:** when an agent actually takes one of these actions unattended.
 
 ## A/B test of `review-diff` and of generic stack skills
 
@@ -101,4 +102,4 @@ to revisit it.
 - **Interim:** `long-horizon-brief` is the only candidate that costs listing
   tokens; adding `disable-model-invocation: true` removes that cost now.
 - **Why parked:** an installer change that touches every consumer needs a spec.
-- **Revisit:** after the `verification-gates` feature is closed.
+- **Revisit:** now possible; `verification-gates` closed on 2026-12-24.

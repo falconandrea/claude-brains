@@ -28,8 +28,11 @@ command.
   `pest --compact`. These flags were not observed on these consumers; check
   them in step 2.
 
-Only passing runs were observed through pao. Check in step 2 that a failing
-run prints enough detail to fix the failure.
+Failing runs through pao give enough detail to fix the failure: PHPStan prints
+file, line and message. Pest can print far too much, because a failed
+assertion on a rendered page includes the whole HTML (123 KB observed for two
+failed tests). Send the output to a file, then read the test names and the
+start of each message instead of the full result.
 
 A Pest run that aborts with a fatal error prints a full stack trace (about
 24 KB observed), whatever the reporter. In the observed case the cause was an

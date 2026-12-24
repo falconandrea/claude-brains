@@ -4,7 +4,7 @@ Current status of the repository. Task order and verification live in
 [`tasks.md`](../features/claude-brains-mvp/tasks.md); parked ideas in
 [`backlog.md`](../backlog.md). This file holds only what neither records.
 
-## Status (2026-12-22)
+## Status (2026-12-24)
 
 - MVP closed; T1 migration done, global links point here.
 - Latest release: `v0.4.0` (2026-12-22; catalog review: three skills removed, four
@@ -30,18 +30,17 @@ Current status of the repository. Task order and verification live in
 
 ## Next
 
-- `verification-gates` T9 (retrospective, Stop hook, `/setup` defaults):
-  waits on one or two consumer rollouts.
-- Next step: continue the `verification-gates` rollout (four consumers done
-  2026-12-09/10; two with pre-existing lint failures still to do), then T9
-  once the pilots have run one to two weeks.
+- `verification-gates` closed 2026-12-24 with T9
+  ([retrospective](../features/verification-gates/spec.md#retrospective-2026-12-24)):
+  nine consumers have a `check`, no Stop hook. The skill and `/setup` changes
+  are not released.
 - Intent review and risk zones
   ([spec](../features/intent-review-risk-zones/spec.md)): merged
   2026-12-23 (PR #3), not released. T5
   (effectiveness tests, [tasks](../features/intent-review-risk-zones/tasks.md)):
   first round on one consumer went as expected (2026-12-23); a second consumer
   is still to try.
-- `backlog.md` items (minimal permission rules (skipped for now), per-project
-  stack skills) wait for `verification-gates` to close.
+- `backlog.md` items that waited for `verification-gates` can now be picked up;
+  per-project stack skills come first and need a spec.
 
 Last architecture review: 2026-12-15 (done: shared `scripts/catalog.mjs` for profiles and role skills, `profiles/full.list` removed; provenance module left for later)

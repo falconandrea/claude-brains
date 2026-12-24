@@ -57,7 +57,9 @@ Present:
 
 1. The `check` composition: which commands, in which order, with which flags.
    It reuses existing scripts. Slow suites (end-to-end, mutation) become
-   separate named commands.
+   separate named commands. When CI runs the same steps one by one, propose
+   replacing them with `check`, after any service setup and with the same job
+   name, so the local and CI gates cannot drift apart.
 2. The pre-existing failures, each with a disposition:
    - mechanical fix in its own change (formatting);
    - one-time baseline (static analysis);
@@ -77,7 +79,12 @@ End the turn and wait. Approval covers only the items the user accepts.
 Add the approved scripts, configs, baselines and checks. Run `check` end to
 end and record the exit status, duration and output size. When it runs
 longer than about two minutes, split it into a fast `check` and a named slow
-command, and report the split.
+command, and report the split. Suites that need a database are the usual
+cause: name them separately and keep them in CI.
+
+Confirm that files written by the tools themselves (test reports, caches,
+coverage) are ignored by git and by the formatter. A leftover report makes the
+next `check` fail on a file nobody wrote.
 
 Done when `check` exits 0 on the current code, or exits non-zero only on the
 failures the user chose to leave open, each one listed.
@@ -117,6 +124,6 @@ reliable:
 4. Dead-code detection.
 5. Anything else in the optional tier, when its trigger applies.
 
-Hooks that block the agent from stopping while `check` fails stay out until
-`check` is fast and reliable in that project. A Stop hook fires on every
-turn and can loop on a failure the agent cannot fix.
+Do not add a Stop hook that runs `check`. It fires on every turn, costs from
+seconds to minutes each time, and can loop on a failure the agent cannot fix.
+The `AGENTS.md` done gate plus `check` in CI covers the same ground.

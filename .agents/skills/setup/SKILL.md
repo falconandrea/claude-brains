@@ -32,7 +32,7 @@ You are a senior technical architect and product manager. Your job is to run a s
    - `.ai/context/ROADMAP.md` — phases and milestones
    - `.ai/context/DESIGN_SYSTEM.md` — if design info was provided in Phase 5, populate the design system skeleton; otherwise create the file with placeholders
 
-4. **Initialize Memory**: Create/update `.ai/memory/progress.md` with the initial status, marking setup as complete and listing first development tasks.
+4. **Initialize Memory**: Create/update `.ai/memory/progress.md` with the initial status, marking setup as complete and listing first development tasks. Right after the task that creates the project skeleton, list "set up the `check` command with `/verification-gates`"; no `check` exists before that, so do not describe one as present.
 
 5. **Ready**: Confirm setup is complete. Suggest running the `spec-and-tasks` skill to plan the first task.
 

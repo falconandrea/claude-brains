@@ -26,8 +26,11 @@ the observed consumers.
   the default output was 9 lines for 590 passing tests. With both variables
   unset it was 177 lines. `--reporter=dot` made it larger (132 lines), so add
   no reporter flag.
-- Only passing runs were observed. Check in step 2 that a failing run prints
-  enough detail to fix the failure.
+- A failing Vitest run prints the test name, the assertion and the source
+  lines, which is enough to fix it.
+- A Vitest JSON report (`.vitest/json/output.json` observed) left in the tree
+  fails the format step of the next run. Add `.vitest/` to `.gitignore` when
+  the project writes one.
 - ESLint warnings do not fail the gate: only `error`-level rules do.
   `--max-warnings=0` makes warnings fail too, and is a tightening to propose
   separately.
@@ -67,6 +70,17 @@ read the config files and assert the invariant. Examples:
 - the framework config keeps a required `trailingSlash` mode;
 - an env value is redeclared in the runtime stage of the Dockerfile;
 - the edge-cache header rule is still present.
+
+Two contract tests proven in more than one project on Cloudflare Workers:
+- `workers_dev` and `preview_urls` are both `false` at the top level of
+  `wrangler.jsonc`, because `wrangler deploy` re-applies them over a dashboard
+  change;
+- `public/_headers` holds at most 100 rules, the Static Assets limit.
+
+Strip comments before matching a source or config file, since prose can
+satisfy the pattern. Prove each test fails on a mutation. Keep assertions
+independent of the checkout path: a test that forbade the word `private` in
+logs failed when the repository sat under `/private`.
 
 Lessons about AI output integrity become tests over the merge or patch
 logic.
