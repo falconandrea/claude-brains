@@ -167,6 +167,11 @@ better. A rule that truly cannot be broken belongs in a test, hook or CI check,
 not in louder wording. Report the line and a plain-sentence rewrite as a
 suggestion; do not edit.
 
+Skip blocks that a tool generates and rewrites, such as the text between
+`<laravel-boost-guidelines>` and `</laravel-boost-guidelines>`: the project does
+not own that wording, and an edit there is lost at the next update. Name the
+skipped block under "Audit scope". Text outside the markers is still checked.
+
 ## Output contract
 
 Produce a concise Markdown report in chat with exactly these sections:

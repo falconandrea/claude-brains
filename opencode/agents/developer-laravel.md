@@ -69,5 +69,9 @@ skills. Laravel Boost installs the framework skills (for example
 `laravel-best-practices`, `testing-best-practices`, `livewire-development`,
 `volt-development`) into the project itself, matched to its package versions:
 load the ones the project has with the skill tool when the task touches them.
+If `AGENTS.md` requires Boost skills or its MCP server and they are not
+available, keep working and name each missing one in the closing report as a
+project setup problem: the user can rerun `php artisan boost:install` and select
+the agent in use. Do not run it yourself, because it rewrites project files.
 
 Follow the project's `AGENTS.md` and report the real command output.
