@@ -7,7 +7,8 @@ Current status of the repository. Task order and verification live in
 ## Status (2026-12-24)
 
 - MVP closed; T1 migration done, global links point here.
-- Latest release: `v0.4.0` (2026-12-22; catalog review: three skills removed, four
+- Latest release: `v0.5.0` (2026-12-24; `shadcn` removed, lighter Next.js role,
+  intent review, risk zones, `verification-gates` updates). `v0.4.0` (2026-12-22; catalog review: three skills removed, four
   made manual, ADRs on `.ai/adr/`, stack skills shortened, role models set).
   First real task with the shortened skills and a Sonnet developer role
   (2026-12-24, Laravel): project gate green, no blocking finding, 4 `should-fix`
@@ -33,14 +34,13 @@ Current status of the repository. Task order and verification live in
 
 - `verification-gates` closed 2026-12-24 with T9
   ([retrospective](../features/verification-gates/spec.md#retrospective-2026-12-24)):
-  nine consumers have a `check`, no Stop hook. The skill and `/setup` changes
-  are not released.
-- Not released (2026-12-24): `shadcn` removed from the catalog, and
+  nine consumers have a `check`, no Stop hook. Released in `v0.5.0`.
+- Released in `v0.5.0`: `shadcn` removed from the catalog, and
   `next-bundle-optimizer` updated; it and `next-performance`, which routes to
-  it, left the `developer-nextjs` role (ordinary sessions keep both). A removed skill makes the next release a minor one.
+  it, left the `developer-nextjs` role (ordinary sessions keep both).
 - Intent review and risk zones
   ([spec](../features/intent-review-risk-zones/spec.md)): merged
-  2026-12-23 (PR #3), not released. T5 closed 2026-12-24 after two consumers
+  2026-12-23 (PR #3), released in `v0.5.0`. T5 closed 2026-12-24 after two consumers
   ([results](../features/intent-review-risk-zones/tasks.md)): risk zones work;
   intent review helps but misses some deviations, so the review stays necessary.
 - Per-project stack skills are shelved after a new measurement (see `backlog.md`).
