@@ -40,6 +40,8 @@ for approval; a separate reviewer does that.
 At the end of each task, reread its task line and the acceptance criteria it
 satisfies, and compare them with the diff. Fix unintended deviations before
 calling the task done, then verify again; list the ones that remain and why.
+Also note the choices you made where the spec was silent.
+
 Close your work with a report: what you verified and with which commands (under
 `verification-before-completion`), remaining deviations from the spec ("none" if
 there are none), and whether you touched a risk zone, and which one. Risk zones
@@ -47,6 +49,11 @@ are listed under "Risk zones" in the project's `AGENTS.md`; adding, editing,
 deleting or renaming a file there touches one. Say when you matched a zone
 without a path by judgement. With no section or only the placeholder, say that
 no zones are listed and do not guess any.
+
+In the same report, list the choices the spec did not cover, only those the
+user would notice or that are costly to reverse (UI, copy, defaults, public
+names, data shape): the choice, a realistic alternative, and why. At most
+seven, most important first; "none" if there are none.
 
 Keep the diff small: change only what the task needs, match the existing style,
 and leave adjacent code, comments and formatting alone. Write the minimum code
