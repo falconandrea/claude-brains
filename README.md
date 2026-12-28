@@ -287,9 +287,11 @@ recognises such an install and stops without changing anything. Roll back with
 the previous version, then install again:
 
 ```sh
+git fetch --tags
 git checkout v0.5.0
 ./install-global-skills.sh --rollback
 git checkout main
+git pull
 ./install-global-skills.sh --apply    # add the --with-... flags you used before
 ```
 

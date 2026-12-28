@@ -122,7 +122,9 @@ throwaway plugins in isolated configurations:
   does not list, optional ones included.
 - **AC-8** An install made before the rename gets the upgrade steps and no
   change on disk.
-- **AC-9** `extra/` is gone and no file outside `.ai/` history refers to it.
+- **AC-9** `extra/` is gone and no file outside `.ai/` history refers to it,
+  except the upgrade note in the README, which tells users what to do with
+  links they made to it by hand.
 - **AC-10** In an isolated Codex configuration, adding `core` shows only the
   `core` skills.
 - **AC-11** The README explains both ways, when to use each, the Codex steps,
