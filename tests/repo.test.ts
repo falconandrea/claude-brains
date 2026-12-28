@@ -118,6 +118,12 @@ test("the adopted skills grill-with-docs and research carry provenance and stay 
   }
 });
 
+test("the optional skills meant to be started by hand are never started by the model", () => {
+  for (const skill of ["update-skills", "test-review"]) {
+    assert.match(frontmatterOf(skill), /^disable-model-invocation: true$/m, skill);
+  }
+});
+
 test("the repository ships its own MIT licence", () => {
   assert.match(readFileSync(join(ROOT, "LICENSE"), "utf8"), /^MIT License\n/);
 });

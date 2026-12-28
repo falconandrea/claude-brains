@@ -33,6 +33,29 @@ test("the marketplace file matches what the generator produces from packages.jso
   );
 });
 
+test("the published marketplace file has the skills, roles and dependencies packages.json defines", () => {
+  // Reads both files directly: comparing with the generator would hide its mistakes.
+  const readJson = (...path: string[]) => JSON.parse(readFileSync(join(REPO_ROOT, ...path), "utf8"));
+  type Definition = Partial<Record<"profiles" | "skills" | "exclude" | "roles" | "dependencies", string[]>>;
+  const defined = readJson("packages.json") as Record<string, Definition>;
+  const { plugins } = readJson(".claude-plugin", "marketplace.json") as {
+    plugins: { name: string; source: string; strict: boolean; skills: string[]; agents?: string[]; dependencies?: string[] }[];
+  };
+  assert.deepEqual(plugins.map((p) => p.name).sort(), Object.keys(defined).sort());
+  for (const plugin of plugins) {
+    const { profiles = [], skills = [], exclude = [], roles = [], dependencies = [] } = defined[plugin.name]!;
+    const expected = new Set([...profiles.flatMap((p) => profileOwnSkills(p)), ...skills]);
+    for (const skill of exclude) expected.delete(skill);
+    assert.deepEqual([...plugin.skills].sort(), [...expected].map((s) => `./.agents/skills/${s}`).sort(), `${plugin.name}: skills`);
+    assert.deepEqual([...(plugin.agents ?? [])].sort(), roles.map((r) => `./roles/${r}.md`).sort(), `${plugin.name}: roles`);
+    assert.deepEqual([...(plugin.dependencies ?? [])].sort(), [...dependencies].sort(), `${plugin.name}: dependencies`);
+    assert.equal(plugin.strict, false, `${plugin.name}: strict`);
+    assert.equal(plugin.source, "./", `${plugin.name}: source`);
+    for (const skill of plugin.skills) assert.ok(existsSync(join(REPO_ROOT, skill, "SKILL.md")), `${plugin.name}: ${skill} is missing`);
+    for (const role of plugin.agents ?? []) assert.ok(existsSync(join(REPO_ROOT, role)), `${plugin.name}: ${role} is missing`);
+  }
+});
+
 test("every catalog skill is in exactly one package", () => {
   const catalog = readdirSync(join(REPO_ROOT, ".agents", "skills")).filter((s) => existsSync(join(REPO_ROOT, ".agents", "skills", s, "SKILL.md")));
   assert.deepEqual(packages.flatMap((p) => p.skills).sort(), catalog.sort());
