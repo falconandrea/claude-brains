@@ -24,6 +24,8 @@ links point to this repository.
 | Interview record behind the spec | `.ai/features/claude-brains-mvp/grill-checkpoint.md` |
 | Stable repository policy | this file |
 | Current status and what is waiting | `.ai/memory/progress.md` |
+| Plugin packages (skills, roles, dependencies) | `packages.json`; `.claude-plugin/marketplace.json` is generated from it |
+| Optional skills, left out by the installer | `profiles/optional.list` |
 | Skill provenance (upstream skills) | `skills-lock.json` |
 | Base commits of hand-copied upstream skills | `skills-upstream.json` |
 | Skill licences | `THIRD_PARTY_NOTICES.md` (source, licence, holder per third-party skill); repo content: root `LICENSE` (MIT) |
@@ -53,6 +55,15 @@ links point to this repository.
   English. Commits use Conventional Commits:
   `<type>[optional scope][optional !]: <description>`.
 - Do not commit or push unless the user asks; the user reviews first.
+
+## Two ways to install
+
+The catalog reaches users as live links (`install-global-skills.sh`) or as
+plugin packages (the marketplace in this repository). Both read the same skill
+and role files. `.claude-plugin/marketplace.json` is generated with
+`node scripts/generate-marketplace.mjs`; a test fails when it drifts, and never
+edit it by hand. Each skill belongs to exactly one package. Never create an
+`agents/` folder in the root: Claude Code would load it into every package.
 
 ## Roles
 
@@ -117,7 +128,10 @@ at `v0.1.0`. Release only when the user asks.
 
 Steps, on a clean `main` aligned with origin and with `npm test` passing:
 
-1. Set `version` in `package.json` to the new version.
+1. Set `version` in `package.json` to the new version and run
+   `node scripts/generate-marketplace.mjs`: plugin users receive an update only
+   when the version in the marketplace changes. Then run
+   `claude plugin validate .`.
 2. Commit `chore(release): x.y.z`.
 3. `git tag -a vx.y.z -m "vx.y.z"`, then push the commit and the tag.
 4. `gh release create vx.y.z --title "vx.y.z" --notes-file <notes>`. Write the

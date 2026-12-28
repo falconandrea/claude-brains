@@ -1,9 +1,9 @@
 # claude-brains
 
 A shared catalog of skills, role definitions and project templates for
-[Claude Code](https://code.claude.com/docs). One checkout feeds every project
-on a machine: the installer links the catalog into `~/.claude`, so an edit
-here reaches all projects on their next session.
+[Claude Code](https://code.claude.com/docs). There are two ways to use it:
+install only the packages you want as plugins, or clone the repository and
+link the whole catalog into `~/.claude`. See [Install](#install).
 
 Codex and OpenCode are supported as secondary harnesses: they can receive the
 same skills and, for OpenCode, the role definitions as selectable agents.
@@ -16,6 +16,8 @@ same skills and, for OpenCode, the role definitions as selectable agents.
 | `roles/` | Role definitions: `planner`, `developer-laravel`, `developer-astro`, `developer-nextjs`, `developer-node`, `reviewer`. |
 | `opencode/agents/` | OpenCode versions of the roles, generated from `roles/`. |
 | `profiles/` | Reference lists of skills per stack (Laravel, Next.js, Astro, Node.js, frontend), plus `optional.list`: the skills installed only on request. |
+| `packages.json` | The plugin packages: which skills and roles each one holds, and what it depends on. |
+| `.claude-plugin/` | The plugin marketplace file, generated from `packages.json`. |
 | `templates/` | A starting `AGENTS.md` and `CLAUDE.md` for new projects. |
 | `skills-lock.json` | Provenance of the skills that track an upstream repository. |
 | `skills-upstream.json` | Base commits of the skills copied by hand from an upstream repository. |
@@ -173,14 +175,72 @@ same skills and, for OpenCode, the role definitions as selectable agents.
 
 <!-- skills:end -->
 
-## Requirements
+## Install
+
+| | Plugins | Installer |
+|---|---|---|
+| Choose it when | you want to use some of the skills | you want the whole catalog, or to edit it |
+| You get | the packages you pick | every skill except the optional ones, and all the roles |
+| Needs a clone | no | yes, kept in place |
+| Updates | at each release | live: an edit in the checkout reaches every project on its next session |
+| Skill names | with the package: `/core:handoff` | plain: `/handoff` |
+| A role as the whole session | sees the skills of every enabled plugin | sees only its own skills from the catalog |
+| Harnesses | Claude Code, Codex (skills only) | Claude Code, Codex, OpenCode |
+
+Choose one per machine: with both, the same skills appear twice.
+
+## Install as plugins
+
+In a terminal, add the marketplace once, then install what you need:
+
+```sh
+claude plugin marketplace add falconandrea/claude-brains
+claude plugin install laravel@claude-brains
+```
+
+| Package | Contents | Also installs |
+|---|---|---|
+| `core` | process skills for any stack; roles `planner` and `reviewer` | |
+| `design` | product design, design systems, motion, browser testing | |
+| `postgres` | Postgres best practices | |
+| `laravel` | Laravel skill; role `developer-laravel` | `core`, `design` |
+| `astro` | Astro skills; role `developer-astro` | `core`, `design` |
+| `nextjs` | Next.js and React skills; role `developer-nextjs` | `core`, `design`, `postgres` |
+| `node` | Node.js, API and TypeScript skills; role `developer-node` | `core`, `postgres` |
+| `optional` | the [optional skills](#optional-skills) | |
+
+Skills and roles carry the package name: `/core:handoff`,
+`laravel:developer-laravel`. To run a role, ask for it by name in a session.
+The exact list of skills is in [`packages.json`](packages.json) and the
+[profiles](profiles/) it names.
+
+To move to a new release:
+
+```sh
+claude plugin marketplace update claude-brains
+claude plugin update laravel@claude-brains   # repeat for each installed package
+```
+
+### Codex
+
+Codex reads the same marketplace, but it installs neither the dependencies nor
+the roles. Add the packages in the "Also installs" column yourself:
+
+```sh
+codex plugin marketplace add falconandrea/claude-brains
+codex plugin add core@claude-brains
+codex plugin add design@claude-brains
+codex plugin add laravel@claude-brains
+```
+
+## Install with the installer
+
+Requirements:
 
 - macOS or Linux with Bash.
 - Node.js 24 (only for the tests and the generators).
 - `npx skills` (from [vercel-labs/skills](https://github.com/vercel-labs/skills))
   only when updating upstream skills.
-
-## Install
 
 Clone the repository anywhere and run the installer from the checkout. The
 links point into the checkout, so keep it in place after installing.
@@ -196,16 +256,28 @@ Optional flags for `--apply`:
 
 - `--with-agents-skills` also links the skills into `~/.agents/skills` (Codex, OpenCode).
 - `--with-opencode-agents` also links the roles into `~/.config/opencode/agents`.
-- `--with-optional <name>` also links one optional skill; repeat it for more.
-
-Later `--apply` runs keep the optional skills already linked, without the
-flag. To drop one, delete its link in `~/.claude/skills` (and in
-`~/.agents/skills` if you use it); the next `--apply` forgets it.
+- `--with-optional <name>` also links one [optional skill](#optional-skills); repeat it for more.
 
 The installer never overwrites anything. A name that is already taken, or a
 link whose skill has left the catalog, is reported and the run ends as
 `INCOMPLETE` with instructions. Every link it creates is recorded in
 `~/.claude-brains/manifest`, which is what `--rollback` and `--doctor` read.
+
+### Optional skills
+
+`cloudflare-workers-migration`, `humanizer`, `test-review` and `update-skills`
+are useful only now and then, so the installer leaves them out. Name the ones
+you want:
+
+```sh
+./install-global-skills.sh --apply --with-optional humanizer
+```
+
+Later `--apply` runs keep the optional skills already linked, without the
+flag. To drop one, delete its link in `~/.claude/skills` (and in
+`~/.agents/skills` if you use it); the next `--apply` forgets it.
+
+With plugins, the `optional` package installs all four.
 
 ### Upgrading from v0.5.0 or earlier
 
@@ -221,13 +293,16 @@ git checkout main
 ./install-global-skills.sh --apply    # add the --with-... flags you used before
 ```
 
+The skills once in `extra/skills/` are now [optional skills](#optional-skills).
+If you linked one by hand, delete that link and use `--with-optional`.
+
 ## Roles
 
 A role is a Claude Code agent with its own instructions and a fixed set of
 skills: the `skills:` list in `roles/<role>.md` is the single source of truth
 for that set.
 
-Run a role as the whole session:
+With the installer, run a role as the whole session:
 
 ```sh
 claude --agent developer-nextjs --settings ~/.claude-brains/roles/developer-nextjs.settings.json
@@ -235,7 +310,9 @@ claude --agent developer-nextjs --settings ~/.claude-brains/roles/developer-next
 
 The settings file is written by the installer. It switches off every catalog
 skill the role does not list, so the session only sees the skills it needs.
-Skills from outside the catalog (built-ins, plugins) stay available.
+Skills from outside the catalog (built-ins, plugins) stay available. This
+does not work for the catalog installed as plugins: Claude Code cannot switch
+off single skills of a plugin.
 
 A role can also be delegated to from a normal session when you ask for it by
 name. Roles never start on their own.
@@ -280,7 +357,11 @@ example once a month.
 npm test                                  # installer, catalog and generator tests
 node scripts/generate-opencode-agents.mjs # regenerate opencode/agents/ after editing roles/
 node scripts/generate-skills-catalog.mjs  # regenerate the skill catalog above after adding or editing a skill
+node scripts/generate-marketplace.mjs     # regenerate .claude-plugin/ after editing packages.json, a profile or the version
 ```
+
+Every skill must be in exactly one package: a new one goes into a profile that
+a package uses, or into `packages.json` directly. The tests check it.
 
 Repository conventions (where facts live, how changes are verified) are in
 [`AGENTS.md`](AGENTS.md).

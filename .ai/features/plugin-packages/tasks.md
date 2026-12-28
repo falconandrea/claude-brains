@@ -13,7 +13,7 @@ roles at once. The branch reaches the main checkout only during T5.
 
 ## T1 — Move the role files to `roles/`
 
-Status: open
+Status: done 2026-12-28, on `feat/plugin-packages`
 
 Rename `agents/` to `roles/` and update everything that reads it: installer,
 catalog module, OpenCode generator, tests and repository docs. An install made
@@ -28,7 +28,7 @@ nothing on disk.
 
 ## T2 — Merge `extra/` into the catalog as optional skills
 
-Status: open. After T1.
+Status: done 2026-12-28, on `feat/plugin-packages`. After T1.
 
 Move the four skills, add `profiles/optional.list`, make `update-skills` and
 `test-review` manual, and add `--with-optional <name>` to the installer
@@ -46,7 +46,7 @@ catalog marks the optional skills.
 
 ## T3 — Generate the marketplace
 
-Status: open. After T2.
+Status: done 2026-12-28, on `feat/plugin-packages`. After T2.
 
 Add `packages.json` and the generator for `.claude-plugin/marketplace.json`.
 Add tests for drift, one package per skill, and role skills reachable through
@@ -58,7 +58,7 @@ the package or its dependencies.
 
 ## T4 — Try the packages for real, then document them
 
-Status: open. After T3.
+Status: done 2026-12-28, on `feat/plugin-packages`. After T3.
 
 From the local checkout, with isolated configurations, install `laravel` in
 Claude Code and `core` in Codex, and compare the listed skills and roles with
@@ -71,6 +71,22 @@ README sections, and add the marketplace step to the release steps in
 - Verification: the recorded command output for AC-1, AC-2 and AC-10;
   `npm test`; `git diff --check`; links checked.
 - Satisfies: AC-1, AC-2, AC-10, AC-11.
+
+Recorded results (Claude Code 2.1.358, codex-cli 0.179.0, isolated homes):
+
+- AC-1: `claude plugin install laravel@claude-brains` printed "(+ 2
+  dependencies: design, core)". The session's init event listed the plugin
+  roles `core:planner`, `core:reviewer`, `laravel:developer-laravel` and 38
+  plugin skills: 28 `core`, 9 `design`, 1 `laravel`.
+- AC-2: checked without a login, so not with a real model. Claude Code ran
+  against a local stand-in for the API that ordered the delegation and saved
+  the requests. The `developer-laravel` request held the full text of all five
+  skills.
+- AC-10: `codex debug prompt-input` after `codex plugin add core@claude-brains`
+  listed 23 skills, all from `core`. The other five of the package set
+  `allow_implicit_invocation: false`, so Codex keeps them out of the prompt.
+- The README upgrade steps, from v0.5.0 to this branch in a temporary clone and
+  home, ended with `RESULT: COMPLETE` and a clean `--doctor`.
 
 ## T5 — Upgrade the maintainer's machine
 
