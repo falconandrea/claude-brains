@@ -90,7 +90,8 @@ Recorded results (Claude Code 2.1.358, codex-cli 0.179.0, isolated homes):
 
 ## T5 — Upgrade the maintainer's machine
 
-Status: open. After T4, only with the user's explicit approval.
+Status: upgrade done 2026-12-28; open until the user has tried one role session.
+After T4, only with the user's explicit approval.
 
 Run `--rollback` with the current installer before the branch is merged into
 the main checkout, then merge and run `--apply` from there. Follow the README
@@ -102,3 +103,19 @@ options in use today. Update the backlog entry and `progress.md`.
 - Verification: `--apply` ends with `RESULT: COMPLETE`, `--doctor` finds no
   issue, and the user starts one role session to confirm nothing changed.
 - Satisfies: AC-5, AC-7 on the real install.
+
+Recorded results (2026-12-28, real home, from `97e99d5` to `ebb2317`):
+
+- Before the upgrade, SIGHUP during `--apply` was fixed: it now undoes the
+  links like INT and TERM and exits with 129. `npm test`: 89 passed.
+- `--rollback` with the old installer: 114 removed, 0 preserved, no link to
+  this repository left. Then a fast-forward merge into the local `main`.
+- `--apply --with-agents-skills --with-opencode-agents`: 114 linked,
+  `RESULT: COMPLETE`. `--doctor` with the same options found no issue.
+- The 114 link paths are the same as before, none broken; the six Claude Code
+  roles point to `roles/` and no optional skill is linked. Each of the six role
+  settings files switches off every catalog skill the role does not list,
+  the four optional ones included.
+
+Still to do: the user's own session with a real role, the push, the marketplace
+test from GitHub (it needs the push) and the `v0.6.0` release.

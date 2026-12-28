@@ -98,3 +98,6 @@ to revisit it.
 - **Decision (2026-12-28):** replaced by the approved spec
   [`plugin-packages`](features/plugin-packages/spec.md): `extra/` is removed, its
   skills become optional ones in the catalog, and no catalog skill moves out.
+- **Status (2026-12-28):** built, merged into the local `main` and installed on
+  the maintainer's machine; `--with-optional <name>` links an optional skill.
+  Not pushed or released yet: what is left is in `memory/progress.md`.
