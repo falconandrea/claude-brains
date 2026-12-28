@@ -12,7 +12,7 @@ This review surveyed the 68-skill inventory and examined a sample of process, As
 
 ## 2. Resolve a contradiction in the Next.js and Astro roles
 
-Both [developer-nextjs](../../agents/developer-nextjs.md) and [developer-astro](../../agents/developer-astro.md) restrict the agent to their listed skills. Their respective [Next.js](../../.agents/skills/nextjs/SKILL.md) and [Astro](../../.agents/skills/astro/SKILL.md) skills require it to activate `karpathy-guidelines`, which neither role lists. An agent following either role cannot satisfy both instructions. The suite passed with this contradiction present.
+Both [developer-nextjs](../../roles/developer-nextjs.md) and [developer-astro](../../roles/developer-astro.md) restrict the agent to their listed skills. Their respective [Next.js](../../.agents/skills/nextjs/SKILL.md) and [Astro](../../.agents/skills/astro/SKILL.md) skills require it to activate `karpathy-guidelines`, which neither role lists. An agent following either role cannot satisfy both instructions. The suite passed with this contradiction present.
 
 This would be my first correction. Remove the mandatory activation from the stack skills and let each role own the decision to include it. A targeted check could catch future mandatory skill references that a role forbids.
 

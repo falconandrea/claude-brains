@@ -13,8 +13,8 @@ same skills and, for OpenCode, the role definitions as selectable agents.
 | Path | Contents |
 |---|---|
 | `.agents/skills/` | The skill catalog. Each skill is a folder with a `SKILL.md`. |
-| `agents/` | Role definitions: `planner`, `developer-laravel`, `developer-astro`, `developer-nextjs`, `developer-node`, `reviewer`. |
-| `opencode/agents/` | OpenCode versions of the roles, generated from `agents/`. |
+| `roles/` | Role definitions: `planner`, `developer-laravel`, `developer-astro`, `developer-nextjs`, `developer-node`, `reviewer`. |
+| `opencode/agents/` | OpenCode versions of the roles, generated from `roles/`. |
 | `profiles/` | Reference lists of skills per stack (Laravel, Next.js, Astro, Node.js, frontend). |
 | `templates/` | A starting `AGENTS.md` and `CLAUDE.md` for new projects. |
 | `extra/skills/` | Optional skills that the installer does not link. |
@@ -191,10 +191,24 @@ link whose skill has left the catalog, is reported and the run ends as
 `INCOMPLETE` with instructions. Every link it creates is recorded in
 `~/.claude-brains/manifest`, which is what `--rollback` and `--doctor` read.
 
+### Upgrading from v0.5.0 or earlier
+
+The role files moved from `agents/` to `roles/`, so an install made by v0.5.0
+or earlier has role links that no longer work. The current installer
+recognises such an install and stops without changing anything. Roll back with
+the previous version, then install again:
+
+```sh
+git checkout v0.5.0
+./install-global-skills.sh --rollback
+git checkout main
+./install-global-skills.sh --apply    # add the --with-... flags you used before
+```
+
 ## Roles
 
 A role is a Claude Code agent with its own instructions and a fixed set of
-skills: the `skills:` list in `agents/<role>.md` is the single source of truth
+skills: the `skills:` list in `roles/<role>.md` is the single source of truth
 for that set.
 
 Run a role as the whole session:
@@ -248,7 +262,7 @@ example once a month.
 
 ```sh
 npm test                                  # installer, catalog and generator tests
-node scripts/generate-opencode-agents.mjs # regenerate opencode/agents/ after editing agents/
+node scripts/generate-opencode-agents.mjs # regenerate opencode/agents/ after editing roles/
 node scripts/generate-skills-catalog.mjs  # regenerate the skill catalog above after adding or editing a skill
 ```
 

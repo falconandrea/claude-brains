@@ -3,7 +3,7 @@
 # The default is a read-only preview.
 #
 # Resources managed here: one symlink per catalog skill in DIR/.claude/skills
-# and one per role file (agents/*.md) in DIR/.claude/agents (Claude Code), plus
+# and one per role file (roles/*.md) in DIR/.claude/agents (Claude Code), plus
 # one generated settings file per role in DIR/.claude-brains/roles, and, only with --with-agents-skills, in DIR/.agents/skills
 # (Codex, OpenCode). Every link is recorded in a manifest under
 # DIR/.claude-brains/. Conflicts and unfinished steps produce an explicit
@@ -14,7 +14,9 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 SKILLS_DIR="$SCRIPT_DIR/.agents/skills"
-ROLES_SRC="$SCRIPT_DIR/agents"
+ROLES_SRC="$SCRIPT_DIR/roles"
+# Where the role files lived up to v0.5.0; only used to recognise such installs.
+OLD_ROLES_SRC="$SCRIPT_DIR/agents"
 OPENCODE_SRC="$SCRIPT_DIR/opencode/agents"
 HOME_DIR="$HOME"
 MODE=preview
@@ -28,7 +30,7 @@ Usage: ./install-global-skills.sh [--apply | --rollback | --doctor]
                                   [--home DIR]
 
 Default: print a read-only preview. --apply links every catalog skill into
-DIR/.claude/skills and each role file (agents/*.md) into DIR/.claude/agents
+DIR/.claude/skills and each role file (roles/*.md) into DIR/.claude/agents
 (Claude Code), writes a settings file per role under DIR/.claude-brains/roles
 and, with --with-agents-skills, also into
 DIR/.agents/skills (Codex, OpenCode). With --with-opencode-agents it also links
@@ -81,7 +83,7 @@ TMP_TRACK=""
 
 is_skill() { [ -d "$1" ] && [ -f "$1/SKILL.md" ]; }
 
-# Role files: agents/<name>.md whose frontmatter `name` matches the file stem.
+# Role files: roles/<name>.md whose frontmatter `name` matches the file stem.
 role_files() {
     local f
     for f in "${1:-$ROLES_SRC}"/*.md; do [ -f "$f" ] && printf '%s\n' "$f"; done
@@ -219,6 +221,32 @@ manifest_relocation_evidence() {
     return 1
 }
 
+# True when the manifest was written by this checkout before the role files moved
+# from agents/ to roles/: its role links point at files that no longer exist.
+manifest_before_role_rename() {
+    [ -f "$MANIFEST" ] || return 1
+    local rel src
+    while IFS="$(printf '\t')" read -r rel src; do
+        case "${rel:-}" in
+            .claude/agents/*) [ "$src" != "$OLD_ROLES_SRC/${rel##*/}" ] || return 0 ;;
+        esac
+    done < "$MANIFEST"
+    return 1
+}
+
+role_rename_message() {
+    cat <<'UPGRADE'
+OLD INSTALL: these links were made before the role files moved from agents/ to
+roles/. Follow the steps in README.md, section "Upgrading from v0.5.0 or
+earlier": roll back with the previous version, then apply with this one.
+UPGRADE
+}
+
+role_rename_error() {
+    { role_rename_message; say "ERROR: no changes were made."; } >&2
+    exit 1
+}
+
 relocation_error() {
     say "ERROR: CHECKOUT RELOCATED — the manifest records sources from another checkout." >&2
     manifest_relocation_evidence >&2 || :
@@ -246,6 +274,7 @@ preview() {
     local conflicts=0 count=0 prefix dir src name dst label
     say "Mode: preview (read-only)"
     report_roots
+    if manifest_before_role_rename; then role_rename_message; fi
     while IFS="$(printf '\t')" read -r prefix dir; do
         label="$(root_label "$prefix")"
         for src in "$SKILLS_DIR"/*; do
@@ -298,6 +327,7 @@ cleanup_failed_install() {
 apply_install() {
     [ -d "$SKILLS_DIR" ] || fail "skill catalog not found: $SKILLS_DIR"
     check_all_parents
+    if manifest_before_role_rename; then role_rename_error; fi
     if [ -f "$MANIFEST" ] && manifest_relocation_evidence; then
         relocation_error
     fi
@@ -417,6 +447,7 @@ EOF
 rollback() {
     check_all_parents
     [ -f "$MANIFEST" ] || { say "No installer manifest; nothing to roll back."; exit 0; }
+    if manifest_before_role_rename; then role_rename_error; fi
     if manifest_relocation_evidence; then
         relocation_error
     fi
@@ -489,6 +520,9 @@ doctor() {
     if [ -e "$MANIFEST" ] || [ -L "$MANIFEST" ]; then
         if [ ! -f "$MANIFEST" ] || [ -L "$MANIFEST" ]; then
             say "FAIL: installer manifest is not a regular file (values omitted)"
+            DOCTOR_ISSUES=$((DOCTOR_ISSUES + 1))
+        elif manifest_before_role_rename; then
+            role_rename_message
             DOCTOR_ISSUES=$((DOCTOR_ISSUES + 1))
         elif manifest_relocation_evidence; then
             cat <<'RELOCATION'

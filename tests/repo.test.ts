@@ -169,13 +169,13 @@ test("no catalog or template file refers to the Pi runtime", () => {
   );
 });
 
-const AGENTS_DIR = join(ROOT, "agents");
+const ROLES_DIR = join(ROOT, "roles");
 
 const frontmatter = (text: string): string => text.split(/^---$/m)[1] ?? "";
 
 test("each role file has matching name, a description and valid preloaded skills", () => {
   const roles = readRoles();
-  assert.ok(roles.length > 0, "agents/ has no role files");
+  assert.ok(roles.length > 0, "roles/ has no role files");
   const skills = realSkills();
   for (const { file, stem, frontmatter: fm, skills: listed } of roles) {
     assert.equal(fm.match(/^name:\s*(.+)$/m)?.[1]?.trim(), stem, `${file}: name must equal the file name`);
@@ -208,24 +208,24 @@ test("a preloaded skill never requires a skill its role does not list", () => {
 test("the developer roles share the same instructions", () => {
   // The "Skills:" paragraph is left out: it may name stack-specific skills (Laravel Boost).
   const shared = (file: string): string[] =>
-    readFileSync(join(AGENTS_DIR, file), "utf8")
+    readFileSync(join(ROLES_DIR, file), "utf8")
       .replace(/^---\n.*?\n---\n/s, "")
       .trim()
       .split(/\n{2,}/)
       .filter((p) => !p.startsWith("Skills:"));
-  const [first, ...others] = readdirSync(AGENTS_DIR).filter((f) => /^developer-.*\.md$/.test(f)).sort();
-  assert.ok(first && others.length > 0, "agents/ needs at least two developer roles to compare");
+  const [first, ...others] = readdirSync(ROLES_DIR).filter((f) => /^developer-.*\.md$/.test(f)).sort();
+  assert.ok(first && others.length > 0, "roles/ needs at least two developer roles to compare");
   for (const file of others) {
     assert.deepEqual(shared(file), shared(first), `${file} and ${first} differ: apply the same edit to every developer role`);
   }
 });
 
 test("the reviewer role cannot edit files", () => {
-  const fm = frontmatter(readFileSync(join(AGENTS_DIR, "reviewer.md"), "utf8"));
+  const fm = frontmatter(readFileSync(join(ROLES_DIR, "reviewer.md"), "utf8"));
   assert.match(fm, /^disallowedTools:.*\bEdit\b.*\bWrite\b/m);
 });
 
-test("the generated OpenCode agents match what the generator produces from agents/", async () => {
+test("the generated OpenCode agents match what the generator produces from roles/", async () => {
   const { outputs } = await import("../scripts/generate-opencode-agents.mjs");
   for (const [file, content] of outputs() as [string, string][]) {
     const path = join(ROOT, "opencode", "agents", file);
@@ -234,7 +234,7 @@ test("the generated OpenCode agents match what the generator produces from agent
   }
   assert.equal(
     readdirSync(join(ROOT, "opencode", "agents")).length,
-    readdirSync(AGENTS_DIR).filter((f) => f.endsWith(".md")).length,
+    readdirSync(ROLES_DIR).filter((f) => f.endsWith(".md")).length,
     "opencode/agents has files without a source role",
   );
 });

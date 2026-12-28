@@ -13,9 +13,9 @@ import { REPO_ROOT, blockList, listProfiles, profileOwnSkills, readRoles, resolv
 const checkout = (profiles: Record<string, string>, roles: Record<string, string> = {}): string => {
   const root = mkdtempSync(join(tmpdir(), "catalog-"));
   mkdirSync(join(root, "profiles"));
-  mkdirSync(join(root, "agents"));
+  mkdirSync(join(root, "roles"));
   for (const [name, text] of Object.entries(profiles)) writeFileSync(join(root, "profiles", `${name}.list`), text);
-  for (const [name, text] of Object.entries(roles)) writeFileSync(join(root, "agents", `${name}.md`), text);
+  for (const [name, text] of Object.entries(roles)) writeFileSync(join(root, "roles", `${name}.md`), text);
   return root;
 };
 
@@ -70,7 +70,7 @@ test("the installer's role_skills reads every role file the same way as the cata
   const fn = execFileSync("sed", ["-n", "/^role_skills()/,/^}/p", script], { encoding: "utf8" });
   assert.match(fn, /^role_skills\(\)/, "role_skills() not found in install-global-skills.sh");
   for (const role of readRoles()) {
-    const out = execFileSync("bash", ["-c", `${fn}\nrole_skills "$1"`, "bash", join(REPO_ROOT, "agents", role.file)], { encoding: "utf8" });
+    const out = execFileSync("bash", ["-c", `${fn}\nrole_skills "$1"`, "bash", join(REPO_ROOT, "roles", role.file)], { encoding: "utf8" });
     assert.deepEqual(out.split("\n").filter(Boolean), role.skills, `${role.file}: installer and catalog module disagree`);
   }
 });

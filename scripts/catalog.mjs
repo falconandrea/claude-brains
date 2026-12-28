@@ -1,7 +1,7 @@
 // Reads the two list formats the catalog is built from, so no script or test
 // carries its own parser:
 //   - profiles/<name>.list: `# comment`, `@include <profile>`, `<skill>` per line;
-//   - the `skills:` and `project-skills:` block lists in agents/<role>.md frontmatter.
+//   - the `skills:` and `project-skills:` block lists in roles/<role>.md frontmatter.
 // Every function takes an optional root (default: this repository) so tests can
 // run it against a fixture checkout.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -57,13 +57,13 @@ export const resolveProfile = (name, root = REPO_ROOT) => {
   return skills;
 };
 
-// One entry per agents/<role>.md: stem, frontmatter, skill set and project skills.
+// One entry per roles/<role>.md: stem, frontmatter, skill set and project skills.
 export const readRoles = (root = REPO_ROOT) =>
-  readdirSync(join(root, "agents"))
+  readdirSync(join(root, "roles"))
     .filter((f) => f.endsWith(".md"))
     .sort()
     .map((file) => {
-      const text = readFileSync(join(root, "agents", file), "utf8");
+      const text = readFileSync(join(root, "roles", file), "utf8");
       const fm = frontmatterOf(text);
       return {
         file,

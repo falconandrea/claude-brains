@@ -504,7 +504,7 @@ test("the real catalog installs completely into a fixture home, passes doctor an
   const real: Checkout = { root: ROOT, script: REAL_SCRIPT };
   try {
     const catalog = readdirSync(join(ROOT, ".agents", "skills")).sort();
-    const roles = readdirSync(join(ROOT, "agents")).filter((f) => f.endsWith(".md")).sort();
+    const roles = readdirSync(join(ROOT, "roles")).filter((f) => f.endsWith(".md")).sort();
     assert.ok(catalog.length > 0);
     const apply = run(real, home, ["--apply"]);
     assert.equal(apply.status, 0, apply.stdout + apply.stderr);
@@ -523,9 +523,9 @@ test("the real catalog installs completely into a fixture home, passes doctor an
 });
 
 const addRole = (root: string, name: string, skills: string[]): void => {
-  mkdirSync(join(root, "agents"), { recursive: true });
+  mkdirSync(join(root, "roles"), { recursive: true });
   writeFileSync(
-    join(root, "agents", `${name}.md`),
+    join(root, "roles", `${name}.md`),
     `---\nname: ${name}\ndescription: fixture\nskills:\n${skills.map((s) => `  - ${s}`).join("\n")}\n---\nBody\n`,
   );
 };
@@ -587,4 +587,45 @@ test("--with-opencode-agents links opencode/agents into ~/.config/opencode/agent
     assert.equal(rollback.status, 0, rollback.stdout + rollback.stderr);
     assert.equal(existsSync(join(target, "dev.md")), false);
   });
+});
+
+/** Every path under dir with its link target or content, to prove nothing changed. */
+const snapshot = (dir: string, prefix = ""): string[] =>
+  readdirSync(join(dir, prefix)).sort().flatMap((name) => {
+    const rel = join(prefix, name);
+    const full = join(dir, rel);
+    const stat = lstatSync(full);
+    if (stat.isSymbolicLink()) return [`${rel} -> ${readlinkSync(full)}`];
+    return stat.isDirectory() ? [`${rel}/`, ...snapshot(dir, rel)] : [`${rel}: ${readFileSync(full, "utf8")}`];
+  });
+
+test("an install made before agents/ became roles/ gets the upgrade steps and no change on disk", () => {
+  withFixture((checkout, home) => {
+    addRole(checkout.root, "dev", ["alpha"]);
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    // Rewrite the install as the previous version left it.
+    const oldSource = join(checkout.root, "agents", "dev.md");
+    const link = join(claudeAgents(home), "dev.md");
+    unlinkSync(link);
+    symlinkSync(oldSource, link);
+    writeFileSync(
+      manifestPath(home),
+      readFileSync(manifestPath(home), "utf8").replace(join(checkout.root, "roles", "dev.md"), oldSource),
+    );
+    const before = snapshot(home);
+    assert.ok(before.includes(`.claude/agents/dev.md -> ${oldSource}`));
+    for (const mode of ["--apply", "--rollback"]) {
+      const result = run(checkout, home, [mode]);
+      assert.equal(result.status, 1, mode);
+      assert.match(result.stderr, /README\.md, section "Upgrading from v0\.5\.0 or\s+earlier"/, mode);
+      assert.doesNotMatch(result.stderr, /RELOCATED/, mode);
+      assert.deepEqual(snapshot(home), before, `${mode} must not change the home`);
+    }
+    assert.match(run(checkout, home).stdout, /OLD INSTALL/);
+    const doctor = run(checkout, home, ["--doctor"]);
+    assert.equal(doctor.status, 1);
+    assert.match(doctor.stdout, /OLD INSTALL/);
+    assert.deepEqual(snapshot(home), before);
+  });
+  assert.match(readFileSync(join(ROOT, "README.md"), "utf8"), /^### Upgrading from v0\.5\.0 or earlier$/m);
 });

@@ -56,7 +56,7 @@ links point to this repository.
 
 ## Roles
 
-Role definitions live in `agents/`: `planner`, `developer-laravel`,
+Role definitions live in `roles/`: `planner`, `developer-laravel`,
 `developer-astro`, `developer-nextjs`, `developer-node` and `reviewer`. Each file's `skills:`
 list is the **single source of truth** for that role's skill set (`profiles/`
 is reference only). Findings behind the design are in
@@ -72,7 +72,7 @@ The developer roles set `model: sonnet` and the reviewer `model: opus`; the
 planner inherits the session's model. Only Claude Code reads this field: the
 OpenCode generator leaves it out, and Codex receives skills, not roles.
 
-OpenCode: `opencode/agents/*.md` are generated from `agents/` with
+OpenCode: `opencode/agents/*.md` are generated from `roles/` with
 `node scripts/generate-opencode-agents.mjs` (a test fails when they drift;
 never edit them by hand). They become agents selectable with Shift+Tab with skills limited
 through `permissions`. The installer links them only with
