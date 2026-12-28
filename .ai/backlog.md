@@ -95,4 +95,6 @@ to revisit it.
 - **Interim:** `long-horizon-brief` is the only candidate that costs listing
   tokens; adding `disable-model-invocation: true` removes that cost now.
 - **Why parked:** an installer change that touches every consumer needs a spec.
-- **Revisit:** now possible; `verification-gates` closed on 2026-12-24.
+- **Decision (2026-12-28):** replaced by the approved spec
+  [`plugin-packages`](features/plugin-packages/spec.md): `extra/` is removed, its
+  skills become optional ones in the catalog, and no catalog skill moves out.

@@ -32,6 +32,10 @@ Current status of the repository. Task order and verification live in
 
 ## Next
 
+- Plugin packages next to the installer
+  ([spec](../features/plugin-packages/spec.md),
+  [tasks](../features/plugin-packages/tasks.md)): approved 2026-12-28, not
+  started; T1 is next.
 - `verification-gates` closed 2026-12-24 with T9
   ([retrospective](../features/verification-gates/spec.md#retrospective-2026-12-24)):
   nine consumers have a `check`, no Stop hook. Released in `v0.5.0`.
