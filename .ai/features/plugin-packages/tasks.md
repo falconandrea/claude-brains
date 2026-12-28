@@ -90,8 +90,7 @@ Recorded results (Claude Code 2.1.358, codex-cli 0.179.0, isolated homes):
 
 ## T5 — Upgrade the maintainer's machine
 
-Status: upgrade done 2026-12-28; open until the user has tried one role session.
-After T4, only with the user's explicit approval.
+Status: done 2026-12-28. After T4, only with the user's explicit approval.
 
 Run `--rollback` with the current installer before the branch is merged into
 the main checkout, then merge and run `--apply` from there. Follow the README
@@ -117,5 +116,7 @@ Recorded results (2026-12-28, real home, from `97e99d5` to `ebb2317`):
   settings files switches off every catalog skill the role does not list,
   the four optional ones included.
 
-Still to do: the user's own session with a real role, the push, the marketplace
-test from GitHub (it needs the push) and the `v0.6.0` release.
+- One short `reviewer` session, run by the agent with the user's go-ahead, not by
+  the user: of the catalog it listed only the role's three skills.
+- From GitHub, in isolated configurations: `laravel` installed with `core` and
+  `design` in Claude Code, `core` in Codex. Released in `v0.6.0`.

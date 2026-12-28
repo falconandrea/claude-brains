@@ -7,7 +7,8 @@ Current status of the repository. Task order and verification live in
 ## Status (2026-12-28)
 
 - MVP closed; T1 migration done, global links point here.
-- Latest release: `v0.5.0` (2026-12-24; `shadcn` removed, lighter Next.js role,
+- Latest release: `v0.6.0` (2026-12-28; plugin marketplace, optional skills,
+  roles moved to `roles/`). `v0.5.0` (2026-12-24; `shadcn` removed, lighter Next.js role,
   intent review, risk zones, `verification-gates` updates). `v0.4.0` (2026-12-22; catalog review: three skills removed, four
   made manual, ADRs on `.ai/adr/`, stack skills shortened, role models set).
   First real task with the shortened skills and a Sonnet developer role
@@ -34,10 +35,8 @@ Current status of the repository. Task order and verification live in
 
 - Plugin packages next to the installer
   ([spec](../features/plugin-packages/spec.md),
-  [tasks](../features/plugin-packages/tasks.md)): T1 to T4 done, and the
-  maintainer's machine upgraded from the local `main` (T5, 2026-12-28). Still to
-  do, in this order: the user's own session with a real role, the push, the
-  marketplace test from GitHub, the `v0.6.0` release.
+  [tasks](../features/plugin-packages/tasks.md)): closed 2026-12-28,
+  released in `v0.6.0`; the maintainer's machine is upgraded.
 - `verification-gates` closed 2026-12-24 with T9
   ([retrospective](../features/verification-gates/spec.md#retrospective-2026-12-24)):
   nine consumers have a `check`, no Stop hook. Released in `v0.5.0`.
