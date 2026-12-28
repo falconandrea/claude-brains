@@ -2,7 +2,7 @@
 // Reports (and optionally applies) upstream changes for skills copied by hand.
 //
 // Scope: rows of THIRD_PARTY_NOTICES.md that are not in skills-lock.json (those
-// go through `npx skills update` and extra/skills/update-skills). Base commits
+// go through `npx skills update` and the update-skills skill). Base commits
 // live in skills-upstream.json.
 //
 // States: up-to-date | auto-updatable | needs-merge | no-base | no-path | unreachable.
@@ -109,7 +109,10 @@ const untouchedBetween = (repo, dir, base, head) => {
 
 const blobSha = (file) => execFileSync("git", ["hash-object", file], { encoding: "utf8" }).trim();
 
-const localDirOf = (name) => [join(ROOT, ".agents", "skills", name), join(ROOT, "extra", "skills", name)].find((d) => existsSync(join(d, "SKILL.md")));
+const localDirOf = (name) => {
+  const dir = join(ROOT, ".agents", "skills", name);
+  return existsSync(join(dir, "SKILL.md")) ? dir : null;
+};
 
 // true when every upstream file at `ref` is present and identical locally
 // (SKILL.md compared by body; local-only files such as LICENSE are ignored)
@@ -199,7 +202,7 @@ const run = () => {
 
   const w = Math.max(...report.map((x) => x[0].length));
   for (const [name, state, base, head, why] of report) console.log(`${name.padEnd(w)}  ${state.padEnd(15)} base ${base}  upstream ${head}${why ? `  (${why})` : ""}`);
-  console.log(`\nLock-managed skills (${locked.size}) are not checked here: use extra/skills/update-skills.`);
+  console.log(`\nLock-managed skills (${locked.size}) are not checked here: use the update-skills skill.`);
   if (flag("--apply")) {
     execFileSync("node", [join(ROOT, "scripts", "generate-skills-catalog.mjs")], { stdio: "inherit" });
     console.log("Updated skills are live immediately (global links point at this checkout). Review with git diff; nothing was committed.");

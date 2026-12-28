@@ -1,0 +1,7 @@
+# Optional skills — the installer links one only on request:
+#   ./install-global-skills.sh --apply --with-optional <name>
+# No other profile and no role may name these skills.
+cloudflare-workers-migration
+humanizer
+test-review
+update-skills

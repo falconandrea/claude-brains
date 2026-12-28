@@ -1,6 +1,7 @@
 ---
 name: update-skills
 description: Update the skill store with npx skills update, then repair what the update breaks. Re-applies the .ai/ path remap to mattpocock skills via the bundled script, hand-fixes what the script cannot, checks for broken skill dependencies, missing tracker config, and profile orphans, then reports everything and asks before installing or committing anything. Invoke explicitly ($update-skills / /update-skills); do not auto-trigger.
+disable-model-invocation: true
 ---
 
 # Update Skills
@@ -38,7 +39,7 @@ blanks `computedHash` on untouched skills, adds `commit`) and may create an untr
 `.claude/skills/<name>` link in this repo. Repair both right away:
 
 ```bash
-node extra/skills/update-skills/scripts/restore-lock.mjs <path-to-lock-before.json> <updated-skill>...
+node .agents/skills/update-skills/scripts/restore-lock.mjs <path-to-lock-before.json> <updated-skill>...
 rm -f .claude/skills/<updated-skill>; rmdir .claude/skills .claude 2>/dev/null
 git diff --stat skills-lock.json   # only the updated skills' entries may differ
 ```
@@ -46,7 +47,7 @@ git diff --stat skills-lock.json   # only the updated skills' entries may differ
 ### 3. Re-apply the remap (mechanical part)
 
 ```bash
-bash extra/skills/update-skills/scripts/remap-matt-paths.sh
+bash .agents/skills/update-skills/scripts/remap-matt-paths.sh
 ```
 
 The script only touches skills whose `source` is `mattpocock/skills` in `skills-lock.json`, is idempotent, and prints a leftovers list at the end.
@@ -86,7 +87,7 @@ comm -13 /tmp/a.txt /tmp/p.txt   # profiled but not installed (broken manifest)
 The second direction is the dangerous one: a typo'd or stale manifest entry
 silently ships less than the manifest promises.
 
-This skill lives in `extra/skills/` on purpose: it maintains this repo's canonical store and never ships to scaffolded projects (nothing in `extra/` is profiled or linked by the installer).
+This skill is listed in `profiles/optional.list` on purpose: it maintains this repo's canonical store and only works inside its checkout, so the installer links it only with `--with-optional update-skills`.
 
 d. **Installer smoke test** (fail-fast, on a fixture home, never the real one):
 

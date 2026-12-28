@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
-const script = resolve("extra/skills/update-skills/scripts/restore-lock.mjs");
+const script = resolve(".agents/skills/update-skills/scripts/restore-lock.mjs");
 
 test("restore-lock keeps the old lockfile and carries over only updated skills", () => {
   const dir = mkdtempSync(join(realpathSync(tmpdir()), "restore-lock-"));

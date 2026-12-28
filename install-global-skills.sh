@@ -3,6 +3,7 @@
 # The default is a read-only preview.
 #
 # Resources managed here: one symlink per catalog skill in DIR/.claude/skills
+# (the ones in profiles/optional.list only on request, with --with-optional)
 # and one per role file (roles/*.md) in DIR/.claude/agents (Claude Code), plus
 # one generated settings file per role in DIR/.claude-brains/roles, and, only with --with-agents-skills, in DIR/.agents/skills
 # (Codex, OpenCode). Every link is recorded in a manifest under
@@ -18,16 +19,18 @@ ROLES_SRC="$SCRIPT_DIR/roles"
 # Where the role files lived up to v0.5.0; only used to recognise such installs.
 OLD_ROLES_SRC="$SCRIPT_DIR/agents"
 OPENCODE_SRC="$SCRIPT_DIR/opencode/agents"
+OPTIONAL_LIST="$SCRIPT_DIR/profiles/optional.list"
 HOME_DIR="$HOME"
 MODE=preview
 WITH_AGENTS=0
 WITH_OPENCODE=0
+REQUESTED_OPTIONAL="" # one name per line
 
 usage() {
     cat <<'USAGE'
 Usage: ./install-global-skills.sh [--apply | --rollback | --doctor]
                                   [--with-agents-skills] [--with-opencode-agents]
-                                  [--home DIR]
+                                  [--with-optional NAME]... [--home DIR]
 
 Default: print a read-only preview. --apply links every catalog skill into
 DIR/.claude/skills and each role file (roles/*.md) into DIR/.claude/agents
@@ -42,6 +45,10 @@ the catalog) is never deleted; once you remove it by hand, the next --apply
 prunes its manifest entry (PRUNED) without counting a conflict. The same
 happens when the path now holds something that is not the recorded link (for
 example your own skill): the entry is dropped and the path is left untouched.
+Skills in profiles/optional.list are left out unless you name them:
+--with-optional NAME (repeatable) links one into the skill directories this run
+manages. Later runs keep an optional skill that is already linked, without the
+flag. To drop one, delete its link: the next --apply prunes the manifest entry.
 --rollback removes only recorded links that still point into this repository;
 paths changed since the install are preserved. --doctor checks the catalog,
 the profiles, duplicates and the recorded links, and exits 0 only when no
@@ -58,6 +65,10 @@ while [ "$#" -gt 0 ]; do
         --doctor) MODE=doctor ;;
         --with-agents-skills) WITH_AGENTS=1 ;;
         --with-opencode-agents) WITH_OPENCODE=1 ;;
+        --with-optional)
+            [ "$#" -ge 2 ] || { echo "--with-optional needs a skill name" >&2; usage >&2; exit 2; }
+            REQUESTED_OPTIONAL="$REQUESTED_OPTIONAL$2
+"; shift ;;
         --home) [ "$#" -ge 2 ] || { usage >&2; exit 2; }; HOME_DIR="$2"; shift ;;
         -h|--help) usage; exit 0 ;;
         *) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
@@ -82,6 +93,40 @@ TMP_MANIFEST=""
 TMP_TRACK=""
 
 is_skill() { [ -d "$1" ] && [ -f "$1/SKILL.md" ]; }
+
+# Names in profiles/optional.list, one per line. Read once: the skill loops ask
+# for every catalog skill.
+OPTIONAL_SKILLS=""
+[ ! -f "$OPTIONAL_LIST" ] || OPTIONAL_SKILLS="$(sed -e 's/[[:space:]]*$//' -e '/^#/d' -e '/^@/d' -e '/^$/d' "$OPTIONAL_LIST")"
+
+has_line() { case "
+$1
+" in *"
+$2
+"*) return 0 ;; *) return 1 ;; esac; }
+
+is_optional() { has_line "$OPTIONAL_SKILLS" "$1"; }
+
+is_requested() { has_line "$REQUESTED_OPTIONAL" "$1"; }
+
+# True for an optional skill this run must not link: nobody asked for it and it
+# is not linked at the destination already.
+skip_optional() {
+    local name="$1" src="$2" dst="$3"
+    is_optional "$name" && ! is_requested "$name" && ! link_points_to "$dst" "$src"
+}
+
+check_requested_optional() {
+    local name
+    while IFS= read -r name; do
+        if [ -z "$name" ] || ! is_optional "$name" || ! is_skill "$SKILLS_DIR/$name"; then
+            echo "Not an optional skill: '$name'. Optional skills: $(printf '%s' "$OPTIONAL_SKILLS" | tr '\n' ' ')" >&2
+            exit 2
+        fi
+    done <<EOF
+${REQUESTED_OPTIONAL%?}
+EOF
+}
 
 # Role files: roles/<name>.md whose frontmatter `name` matches the file stem.
 role_files() {
@@ -281,6 +326,7 @@ preview() {
             [ -d "$src" ] || continue
             name="$(basename "$src")"; dst="$dir/$name"
             if ! is_skill "$src"; then say "INVALID: $name has no SKILL.md"; conflicts=$((conflicts + 1))
+            elif skip_optional "$name" "$src" "$dst"; then say "OPTIONAL (not linked; add --with-optional $name): $label skill $name"
             elif link_points_to "$dst" "$src"; then say "ALREADY LINKED: $label skill $name"
             elif [ -e "$dst" ] || [ -L "$dst" ]; then say "CONFLICT (preserved): $label skill $name"; conflicts=$((conflicts + 1))
             else say "LINK: $label skill $name"; count=$((count + 1)); fi
@@ -351,6 +397,10 @@ apply_install() {
             say "OBSOLETE (kept; see --doctor for manual removal): $rel"
             conflicts=$((conflicts + 1))
         elif ! link_points_to "$HOME_DIR/$rel" "$src"; then
+            # An optional skill whose link was removed is dropped for good.
+            case "$rel" in
+                */skills/*) if skip_optional "${rel##*/}" "$src" "$HOME_DIR/$rel"; then say "PRUNED (no longer managed): $rel"; fi ;;
+            esac
             continue
         fi
         new_manifest="$(printf '%s\n%s\t%s' "$new_manifest" "$rel" "$src" | sed '/^$/d')"
@@ -373,6 +423,7 @@ EOF
             [ -d "$src" ] || continue
             name="$(basename "$src")"; dst="$dir/$name"; rel="$prefix/$name"
             if ! is_skill "$src"; then say "INVALID (skipped): $name"; conflicts=$((conflicts + 1))
+            elif skip_optional "$name" "$src" "$dst"; then continue
             elif link_points_to "$dst" "$src"; then say "ALREADY LINKED: $label skill $name"
             elif [ -e "$dst" ] || [ -L "$dst" ]; then say "CONFLICT (preserved): $label skill $name"; conflicts=$((conflicts + 1))
             else
@@ -481,6 +532,13 @@ doctor_root() {
     for path in "$dir"/*; do
         [ -e "$path" ] || [ -L "$path" ] || continue
         name="$(basename "$path")"
+        # A user's own copy of an optional skill is not a duplicate: nothing asks
+        # for the catalog one. Broken links are still reported below.
+        if [ -e "$path" ] && [ "$dir" != "$CLAUDE_AGENTS" ] && [ "$dir" != "$OPENCODE_AGENTS" ] \
+            && is_optional "$name" && ! link_points_to "$path" "$SKILLS_DIR/$name"; then
+            say "INFO: $label '$name' is your own; the optional catalog skill is not linked"
+            continue
+        fi
         if [ -L "$path" ]; then
             target="$(readlink "$path")"; case "$target" in /*) ;; *) target="$(cd "$(dirname "$path")" && pwd -P)/$target" ;; esac
             if [ ! -e "$path" ]; then say "FAIL: broken $label skill link: $name"; DOCTOR_ISSUES=$((DOCTOR_ISSUES + 1))
@@ -536,7 +594,7 @@ RELOCATION
             while IFS="$(printf '\t')" read -r rel entry; do
                 [ -n "${rel:-}" ] || continue
                 path="$HOME_DIR/$rel"
-                if [ ! -e "$entry" ] && ! link_points_to "$path" "$entry"; then
+                if ! link_points_to "$path" "$entry" && { [ ! -e "$entry" ] || { [ "${rel%/*}" != .claude/agents ] && is_optional "${rel##*/}"; }; }; then
                     say "STALE: manifest entry will be pruned on next --apply (path is not the recorded link; left untouched): $rel"
                     continue
                 fi
@@ -579,6 +637,8 @@ EOF
     if [ "$DOCTOR_ISSUES" -eq 0 ]; then say "Result: no structural issues found."; else say "Result: $DOCTOR_ISSUES issue(s) found."; fi
     [ "$DOCTOR_ISSUES" -eq 0 ]
 }
+
+[ -z "$REQUESTED_OPTIONAL" ] || check_requested_optional
 
 case "$MODE" in
     preview) preview ;;

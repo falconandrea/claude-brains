@@ -24,7 +24,7 @@ const realSkills = (): Set<string> =>
 const frontmatterOf = (skill: string): string =>
   readFileSync(join(SKILLS_DIR, skill, "SKILL.md"), "utf8").match(/^---\n(.*?)\n---/s)?.[1] ?? "";
 
-/** Every file inside the skill directories and the manual extras. */
+/** Every file under a directory. */
 function* filesUnder(dir: string): Generator<string> {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
@@ -53,6 +53,9 @@ test("each skill's frontmatter name matches its directory", () => {
   assert.deepEqual(mismatches, [], `frontmatter name must equal the directory name:\n${mismatches.join("\n")}`);
 });
 
+// update-skills maintains this repository's own store, so it names it by path.
+const STORE_MAINTAINERS = new Set(["update-skills"]);
+
 test("cross-skill references resolve relative to the skill, without project-local .agents paths", () => {
   const broken: string[] = [];
   const localPaths: string[] = [];
@@ -66,7 +69,7 @@ test("cross-skill references resolve relative to the skill, without project-loca
         if (!existsSync(join(dirname(file), m[0]!))) broken.push(`${skill}: ${m[0]} (from ${file}) does not exist`);
       }
       // Skills must not assume the consuming project contains `.agents/`.
-      if (/\.agents\/(skills|workflows)\b/.test(content)) {
+      if (!STORE_MAINTAINERS.has(skill) && /\.agents\/(skills|workflows)\b/.test(content)) {
         localPaths.push(`${skill}: ${file} references a project-local .agents path`);
       }
     }
@@ -137,7 +140,7 @@ const PI_PATTERNS: RegExp[] = [
 
 const ALLOWED: Record<string, string> = {};
 
-const SCANNED_ROOTS = [".agents", "extra", "profiles", "templates", "skills-lock.json", "update-upstream-skills.sh"];
+const SCANNED_ROOTS = [".agents", "profiles", "templates", "skills-lock.json", "update-upstream-skills.sh"];
 
 test("no catalog or template file refers to the Pi runtime", () => {
   const files = SCANNED_ROOTS.flatMap((entry) => {
@@ -259,5 +262,5 @@ test("the catalog generator reads plain multi-line and folded descriptions", asy
 test("every catalog skill belongs to at least one profile", () => {
   const covered = new Set(listProfiles().flatMap((profile) => resolveProfile(profile)));
   const orphans = [...realSkills()].filter((skill) => !covered.has(skill)).sort();
-  assert.deepEqual(orphans, [], `skills in no profile (add them to a profile or move them to extra/skills):\n${orphans.join("\n")}`);
+  assert.deepEqual(orphans, [], `skills in no profile (add them to a profile):\n${orphans.join("\n")}`);
 });

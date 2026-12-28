@@ -2,7 +2,7 @@
 
 The original content of this repository is licensed under the MIT License; see [`LICENSE`](LICENSE) (Copyright (c) 2026 Falcon Andrea).
 
-The skills listed below under `.agents/skills/` and `extra/skills/` are third-party works. They were copied, adapted or derived from the upstream projects named here and keep their original licences and copyright notices, which are reproduced in the appendix. Nothing in the root `LICENSE` relicenses them. Skills without a row below are original work, covered by the repository's MIT licence (see [`LICENSE`](LICENSE)).
+The skills listed below under `.agents/skills/` are third-party works. They were copied, adapted or derived from the upstream projects named here and keep their original licences and copyright notices, which are reproduced in the appendix. Nothing in the root `LICENSE` relicenses them. Skills without a row below are original work, covered by the repository's MIT licence (see [`LICENSE`](LICENSE)).
 
 Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` frontmatter and licence files, and by comparing the local files with the upstream repositories on GitHub. Status values: **verified** means an upstream file matching the skill's name and content was found and the upstream licence text was fetched; a note reference means the origin is verified but the licence evidence has a caveat explained in [Notes](#notes). Local copies may be older or adapted versions of the upstream files.
 
@@ -79,7 +79,7 @@ Provenance was reconstructed from `skills-lock.json`, each skill's `SKILL.md` fr
   Cloudflare "security-audit" skill (MIT, commit `c1c8a8c1...`). That commit
   was not found in `cloudflare/skills`, so the reference could not be
   verified and no Cloudflare licence text is reproduced here.
-- **N9 - licence notice missing in folder.** `extra/skills/humanizer` ships
+- **N9 - licence notice missing in folder.** `.agents/skills/humanizer` ships
   `LICENSE.alfonso` only. Its base text comes from `blader/humanizer`
   (version 2.11.0 matches the local `metadata.version`), whose MIT notice
   (Siqi Chen) is reproduced in the appendix below but is not stored in the

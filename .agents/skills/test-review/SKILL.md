@@ -4,6 +4,7 @@ description: >-
   Review whether tests meaningfully protect the contracts affected by a supplied
   diff. Reports missing regression protection, false protection and excessive or
   brittle tests. Explicit experimental review; does not write tests or fix code.
+disable-model-invocation: true
 metadata:
   management: local
   provenance: original

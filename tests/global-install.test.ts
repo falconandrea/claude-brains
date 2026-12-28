@@ -24,6 +24,7 @@ import { spawnSync } from "node:child_process";
 // the resolved path so recorded and observed sources compare equal.
 const tmpdir = (): string => realpathSync(osTmpdir());
 import { fileURLToPath } from "node:url";
+import { profileOwnSkills } from "../scripts/catalog.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REAL_SCRIPT = join(ROOT, "install-global-skills.sh");
@@ -503,7 +504,9 @@ test("the real catalog installs completely into a fixture home, passes doctor an
   const home = fixtureHome();
   const real: Checkout = { root: ROOT, script: REAL_SCRIPT };
   try {
-    const catalog = readdirSync(join(ROOT, ".agents", "skills")).sort();
+    const optional = profileOwnSkills("optional");
+    assert.ok(optional.length > 0);
+    const catalog = readdirSync(join(ROOT, ".agents", "skills")).filter((name) => !optional.includes(name)).sort();
     const roles = readdirSync(join(ROOT, "roles")).filter((f) => f.endsWith(".md")).sort();
     assert.ok(catalog.length > 0);
     const apply = run(real, home, ["--apply"]);
@@ -628,4 +631,102 @@ test("an install made before agents/ became roles/ gets the upgrade steps and no
     assert.deepEqual(snapshot(home), before);
   });
   assert.match(readFileSync(join(ROOT, "README.md"), "utf8"), /^### Upgrading from v0\.5\.0 or earlier$/m);
+});
+
+/** alpha and beta as usual, plus the optional skills opt and other. */
+const withOptional = (fn: (checkout: Checkout, home: string) => void): void =>
+  withFixture((checkout, home) => {
+    addSkill(checkout.root, "opt");
+    addSkill(checkout.root, "other");
+    writeFileSync(join(checkout.root, "profiles", "optional.list"), "# fixture\nopt\nother\n");
+    fn(checkout, home);
+  });
+
+test("optional skills are left out by default, even when their name is taken", () => {
+  withOptional((checkout, home) => {
+    mkdirSync(join(claudeSkills(home), "opt"), { recursive: true });
+    const preview = run(checkout, home);
+    assert.match(preview.stdout, /OPTIONAL \(not linked; add --with-optional opt\)/);
+    assert.match(preview.stdout, /Summary: 2 resources to install; 0 conflicts/);
+    const apply = run(checkout, home, ["--apply"]);
+    assert.equal(apply.status, 0, apply.stdout + apply.stderr);
+    assert.deepEqual(links(claudeSkills(home)), ["alpha", "beta"]);
+    const doctor = run(checkout, home, ["--doctor"]);
+    assert.equal(doctor.status, 0, doctor.stdout);
+    assert.match(doctor.stdout, /INFO: Claude Code 'opt' is your own/);
+  });
+});
+
+test("--with-optional links the named skills, plain applies keep them and rollback removes them", () => {
+  withOptional((checkout, home) => {
+    const preview = run(checkout, home, ["--with-optional", "opt"]);
+    assert.match(preview.stdout, /^LINK: Claude Code skill opt$/m);
+    assert.deepEqual(readdirSync(home), []);
+    assert.equal(run(checkout, home, ["--apply", "--with-optional", "opt"]).status, 0);
+    assert.deepEqual(links(claudeSkills(home)), ["alpha", "beta", "opt"]);
+    const manifest = readFileSync(manifestPath(home), "utf8");
+    const plain = run(checkout, home, ["--apply"]);
+    assert.equal(plain.status, 0, plain.stdout);
+    assert.deepEqual(links(claudeSkills(home)), ["alpha", "beta", "opt"]);
+    assert.equal(readFileSync(manifestPath(home), "utf8"), manifest);
+    // The flag is repeatable and adds to what is already linked.
+    const both = run(checkout, home, ["--apply", "--with-agents-skills", "--with-optional", "opt", "--with-optional", "other"]);
+    assert.equal(both.status, 0, both.stdout);
+    assert.deepEqual(links(claudeSkills(home)), ["alpha", "beta", "opt", "other"]);
+    assert.deepEqual(links(agentsSkills(home)), ["alpha", "beta", "opt", "other"]);
+    assert.equal(run(checkout, home, ["--doctor"]).status, 0);
+    assert.equal(run(checkout, home, ["--rollback"]).status, 0);
+    assert.deepEqual(readdirSync(home), []);
+  });
+});
+
+test("deleting an optional link drops it: doctor stays clean and the next apply prunes the entry", () => {
+  withOptional((checkout, home) => {
+    assert.equal(run(checkout, home, ["--apply", "--with-optional", "opt"]).status, 0);
+    unlinkSync(join(claudeSkills(home), "opt"));
+    const doctor = run(checkout, home, ["--doctor"]);
+    assert.equal(doctor.status, 0, doctor.stdout);
+    assert.match(doctor.stdout, /STALE: .*\.claude\/skills\/opt/);
+    const apply = run(checkout, home, ["--apply"]);
+    assert.equal(apply.status, 0, apply.stdout);
+    assert.match(apply.stdout, /PRUNED \(no longer managed\): \.claude\/skills\/opt/);
+    assert.deepEqual(links(claudeSkills(home)), ["alpha", "beta"]);
+    assert.doesNotMatch(readFileSync(manifestPath(home), "utf8"), /skills\/opt/);
+  });
+});
+
+test("a requested optional skill whose name is taken is a conflict and is not overwritten", () => {
+  withOptional((checkout, home) => {
+    const mine = join(claudeSkills(home), "opt");
+    mkdirSync(mine, { recursive: true });
+    writeFileSync(join(mine, "SKILL.md"), "mine\n");
+    const apply = run(checkout, home, ["--apply", "--with-optional", "opt"]);
+    assert.equal(apply.status, 1);
+    assert.match(apply.stdout, /CONFLICT \(preserved\): Claude Code skill opt/);
+    assert.equal(readFileSync(join(mine, "SKILL.md"), "utf8"), "mine\n");
+  });
+});
+
+test("--with-optional rejects unknown, non-optional and missing names with exit 2 and no change", () => {
+  withOptional((checkout, home) => {
+    for (const args of [["--with-optional", "ghost"], ["--with-optional", "alpha"], ["--with-optional", ""], ["--with-optional", "opt", "--with-optional", "ghost"]]) {
+      const result = run(checkout, home, ["--apply", ...args]);
+      assert.equal(result.status, 2, args.join(" "));
+      assert.match(result.stderr, /Not an optional skill: .* Optional skills: opt other/);
+    }
+    const bare = spawnSync("/bin/bash", [checkout.script, "--home", home, "--apply", "--with-optional"], { encoding: "utf8", env: cleanEnv(home) });
+    assert.equal(bare.status, 2);
+    assert.match(bare.stderr, /needs a skill name/);
+    assert.deepEqual(readdirSync(home), []);
+  });
+});
+
+test("role settings switch off optional skills too, linked or not", () => {
+  withOptional((checkout, home) => {
+    addRole(checkout.root, "dev", ["alpha"]);
+    assert.equal(run(checkout, home, ["--apply", "--with-optional", "opt"]).status, 0);
+    assert.deepEqual(JSON.parse(readFileSync(roleSettings(home, "dev"), "utf8")), {
+      skillOverrides: { beta: "off", opt: "off", other: "off" },
+    });
+  });
 });
