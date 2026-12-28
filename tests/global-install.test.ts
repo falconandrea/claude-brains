@@ -768,7 +768,7 @@ const linked = (home: string): string[] =>
 const stateFiles = (home: string): string[] =>
   snapshot(home).filter((line) => line.startsWith(".claude-brains/") && !line.endsWith("/"));
 
-for (const [signal, status] of [["INT", 130], ["TERM", 143]] as const) {
+for (const [signal, status] of [["HUP", 129], ["INT", 130], ["TERM", 143]] as const) {
   test(`SIG${signal} in the middle of a first apply removes the links made so far`, () => {
     withOptional((checkout, home) => {
       addRole(checkout.root, "dev", ["alpha"]);

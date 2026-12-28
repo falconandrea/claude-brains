@@ -393,7 +393,7 @@ make_link() {
 # this run writes itself.
 cleanup_failed_install() {
     local status=$? item src
-    trap '' INT TERM
+    trap '' HUP INT TERM
     if [ "$status" -ne 0 ]; then
         if [ -n "$TMP_TRACK" ] && [ -f "$TMP_TRACK" ]; then
             while IFS="$(printf '\t')" read -r item src; do
@@ -454,6 +454,7 @@ EOF
     [ ! -e "$tmp" ] && [ ! -L "$tmp" ] || fail "temporary manifest path already exists: $tmp"
     trap cleanup_failed_install EXIT
     # Without these a signal would end the script with the links in place.
+    trap 'exit 129' HUP
     trap 'exit 130' INT
     trap 'exit 143' TERM
     : > "$TMP_TRACK"
@@ -526,7 +527,7 @@ $(role_files)
 EOF
     # From here to the manifest the new state goes live: finish it even if a
     # signal arrives. The manifest comes last, so a failed step is still undone.
-    trap '' INT TERM
+    trap '' HUP INT TERM
     while IFS= read -r role; do
         [ -n "$role" ] || continue
         out="$(role_settings_path "$role")"
@@ -538,7 +539,7 @@ $(role_files)
 EOF
     mv -f "$tmp" "$MANIFEST"
     TMP_MANIFEST=""
-    trap - EXIT INT TERM
+    trap - EXIT HUP INT TERM
     if ! rm -f "$TMP_TRACK"; then
         say "WARNING: install committed; temporary rollback journal remains at $TMP_TRACK"
     fi
