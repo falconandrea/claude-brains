@@ -1,0 +1,169 @@
+{
+  "name": "claude-brains",
+  "description": "Shared catalog of skills, role definitions and project templates for Claude Code",
+  "owner": {
+    "name": "falconandrea"
+  },
+  "plugins": [
+    {
+      "name": "core",
+      "description": "Process skills for any stack (planning, TDD, debugging, review, project memory) with the planner and reviewer roles.",
+      "version": "0.5.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.agents/skills/agent-readiness",
+        "./.agents/skills/cleanup",
+        "./.agents/skills/codebase-design",
+        "./.agents/skills/context-audit",
+        "./.agents/skills/diagnosing-bugs",
+        "./.agents/skills/domain-modeling",
+        "./.agents/skills/grill-with-docs",
+        "./.agents/skills/handoff",
+        "./.agents/skills/html-report",
+        "./.agents/skills/improve-codebase-architecture",
+        "./.agents/skills/lessons-gardener",
+        "./.agents/skills/long-horizon-brief",
+        "./.agents/skills/product-thinking",
+        "./.agents/skills/progress-gardener",
+        "./.agents/skills/prototype",
+        "./.agents/skills/research",
+        "./.agents/skills/resolving-merge-conflicts",
+        "./.agents/skills/review-diff",
+        "./.agents/skills/rewrite-prompt",
+        "./.agents/skills/security-reviewer",
+        "./.agents/skills/setup",
+        "./.agents/skills/solution-capture",
+        "./.agents/skills/spec-and-tasks",
+        "./.agents/skills/start",
+        "./.agents/skills/tdd",
+        "./.agents/skills/verification-before-completion",
+        "./.agents/skills/verification-gates",
+        "./.agents/skills/writing-for-agents"
+      ],
+      "agents": [
+        "./roles/planner.md",
+        "./roles/reviewer.md"
+      ]
+    },
+    {
+      "name": "design",
+      "description": "Frontend skills: product design, design systems, motion and browser testing.",
+      "version": "0.5.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.agents/skills/choreograph",
+        "./.agents/skills/designer",
+        "./.agents/skills/emil-design-eng",
+        "./.agents/skills/frontend-design",
+        "./.agents/skills/improve-animations",
+        "./.agents/skills/review-animations",
+        "./.agents/skills/tailwind-design-system",
+        "./.agents/skills/web-design-guidelines",
+        "./.agents/skills/webapp-testing"
+      ]
+    },
+    {
+      "name": "postgres",
+      "description": "Postgres performance and schema best practices.",
+      "version": "0.5.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.agents/skills/supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "name": "laravel",
+      "description": "Laravel implementation skill and the developer-laravel role.",
+      "version": "0.5.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.agents/skills/laravel"
+      ],
+      "agents": [
+        "./roles/developer-laravel.md"
+      ],
+      "dependencies": [
+        "core",
+        "design"
+      ]
+    },
+    {
+      "name": "astro",
+      "description": "Astro skills and the developer-astro role.",
+      "version": "0.5.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.agents/skills/astro",
+        "./.agents/skills/astro-framework"
+      ],
+      "agents": [
+        "./roles/developer-astro.md"
+      ],
+      "dependencies": [
+        "core",
+        "design"
+      ]
+    },
+    {
+      "name": "nextjs",
+      "description": "Next.js and React skills and the developer-nextjs role.",
+      "version": "0.5.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.agents/skills/next-bundle-optimizer",
+        "./.agents/skills/next-performance",
+        "./.agents/skills/nextjs",
+        "./.agents/skills/react-doctor",
+        "./.agents/skills/vercel-composition-patterns",
+        "./.agents/skills/vercel-react-best-practices",
+        "./.agents/skills/vercel-react-view-transitions"
+      ],
+      "agents": [
+        "./roles/developer-nextjs.md"
+      ],
+      "dependencies": [
+        "core",
+        "design",
+        "postgres"
+      ]
+    },
+    {
+      "name": "node",
+      "description": "Node.js and TypeScript backend skills and the developer-node role.",
+      "version": "0.5.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.agents/skills/api-designer",
+        "./.agents/skills/nodejs-backend-patterns",
+        "./.agents/skills/typescript-expert"
+      ],
+      "agents": [
+        "./roles/developer-node.md"
+      ],
+      "dependencies": [
+        "core",
+        "postgres"
+      ]
+    },
+    {
+      "name": "optional",
+      "description": "Occasional skills: prose editing, test review, Cloudflare Workers migration and upkeep of this catalog.",
+      "version": "0.5.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.agents/skills/cloudflare-workers-migration",
+        "./.agents/skills/humanizer",
+        "./.agents/skills/test-review",
+        "./.agents/skills/update-skills"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "core": {
+    "description": "Process skills for any stack (planning, TDD, debugging, review, project memory) with the planner and reviewer roles.",
+    "profiles": ["common"],
+    "skills": ["security-reviewer"],
+    "roles": ["planner", "reviewer"]
+  },
+  "design": {
+    "description": "Frontend skills: product design, design systems, motion and browser testing.",
+    "profiles": ["frontend-core", "frontend-design", "frontend-motion", "frontend-qa"]
+  },
+  "postgres": {
+    "description": "Postgres performance and schema best practices.",
+    "skills": ["supabase-postgres-best-practices"]
+  },
+  "laravel": {
+    "description": "Laravel implementation skill and the developer-laravel role.",
+    "profiles": ["laravel"],
+    "roles": ["developer-laravel"],
+    "dependencies": ["core", "design"]
+  },
+  "astro": {
+    "description": "Astro skills and the developer-astro role.",
+    "profiles": ["astro"],
+    "roles": ["developer-astro"],
+    "dependencies": ["core", "design"]
+  },
+  "nextjs": {
+    "description": "Next.js and React skills and the developer-nextjs role.",
+    "profiles": ["nextjs"],
+    "exclude": ["supabase-postgres-best-practices"],
+    "roles": ["developer-nextjs"],
+    "dependencies": ["core", "design", "postgres"]
+  },
+  "node": {
+    "description": "Node.js and TypeScript backend skills and the developer-node role.",
+    "skills": ["nodejs-backend-patterns", "api-designer", "typescript-expert"],
+    "roles": ["developer-node"],
+    "dependencies": ["core", "postgres"]
+  },
+  "optional": {
+    "description": "Occasional skills: prose editing, test review, Cloudflare Workers migration and upkeep of this catalog.",
+    "profiles": ["optional"]
+  }
+}
