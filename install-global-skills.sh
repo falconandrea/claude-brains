@@ -49,6 +49,7 @@ Skills in profiles/optional.list are left out unless you name them:
 --with-optional NAME (repeatable) links one into the skill directories this run
 manages. Later runs keep an optional skill that is already linked, without the
 flag. To drop one, delete its link: the next --apply prunes the manifest entry.
+It cannot be combined with --rollback or --doctor, which read the manifest.
 --rollback removes only recorded links that still point into this repository;
 paths changed since the install are preserved. --doctor checks the catalog,
 the profiles, duplicates and the recorded links, and exits 0 only when no
@@ -75,6 +76,12 @@ while [ "$#" -gt 0 ]; do
     esac
     shift
 done
+
+if [ -n "$REQUESTED_OPTIONAL" ]; then
+    case "$MODE" in
+        rollback|doctor) echo "--with-optional cannot be used with --$MODE" >&2; usage >&2; exit 2 ;;
+    esac
+fi
 
 fail() { echo "ERROR: $*" >&2; exit 1; }
 say() { printf '%s\n' "$*"; }
@@ -158,6 +165,22 @@ write_role_settings() {
         done
         printf '}}\n'
     } > "$out"
+}
+
+role_settings_path() { printf '%s/%s.settings.json' "$ROLES_DIR" "$(basename "$1" .md)"; }
+
+# Role settings are replaced on every apply, so whatever holds their name must be
+# a regular file: a link would lead to a file that is not ours.
+check_role_settings_paths() {
+    local role out
+    while IFS= read -r role; do
+        [ -n "$role" ] || continue
+        out="$(role_settings_path "$role")"
+        [ ! -L "$out" ] || fail "role settings path is a symlink; refusing to write it, no changes were made: $out"
+        [ ! -e "$out" ] || [ -f "$out" ] || fail "role settings path is not a regular file; no changes were made: $out"
+    done <<EOF
+$(role_files)
+EOF
 }
 
 # Skill roots this run manages, as "<prefix><TAB><dir>" lines. The Claude Code
@@ -319,7 +342,7 @@ preview() {
     local conflicts=0 count=0 prefix dir src name dst label
     say "Mode: preview (read-only)"
     report_roots
-    if manifest_before_role_rename; then role_rename_message; fi
+    if manifest_before_role_rename; then role_rename_message; return 0; fi
     while IFS="$(printf '\t')" read -r prefix dir; do
         label="$(root_label "$prefix")"
         for src in "$SKILLS_DIR"/*; do
@@ -359,11 +382,24 @@ EOF
     say "Use --apply to install."
 }
 
+# Creates a link and records it for cleanup_failed_install. It is recorded first,
+# so a signal between the two steps cannot leave a link nobody knows about.
+make_link() {
+    printf '%s\t%s\n' "$2" "$1" >> "$TMP_TRACK"
+    ln -s "$1" "$2"
+}
+
+# TMP_TRACK lines are "<path><TAB><link source>"; the source is empty for a file
+# this run writes itself.
 cleanup_failed_install() {
-    status=$?
+    local status=$? item src
+    trap '' INT TERM
     if [ "$status" -ne 0 ]; then
         if [ -n "$TMP_TRACK" ] && [ -f "$TMP_TRACK" ]; then
-            while IFS= read -r item; do [ -n "$item" ] && rm -f "$item"; done < "$TMP_TRACK"
+            while IFS="$(printf '\t')" read -r item src; do
+                [ -n "$item" ] || continue
+                if [ -z "$src" ] || link_points_to "$item" "$src"; then rm -f "$item" || :; fi
+            done < "$TMP_TRACK"
         fi
         [ -z "$TMP_MANIFEST" ] || rm -f "$TMP_MANIFEST"
         [ -z "$TMP_TRACK" ] || rm -f "$TMP_TRACK"
@@ -377,6 +413,7 @@ apply_install() {
     if [ -f "$MANIFEST" ] && manifest_relocation_evidence; then
         relocation_error
     fi
+    check_role_settings_paths
     local previous new_manifest tmp conflicts=0 prefix dir src name dst rel label
     previous="$(read_manifest)"
     # A managed entry whose recorded source no longer exists keeps the install
@@ -415,8 +452,11 @@ EOF
     mkdir -p "$MANIFEST_DIR"
     tmp="$MANIFEST.tmp.$$"; TMP_MANIFEST="$tmp"; TMP_TRACK="$tmp.links"
     [ ! -e "$tmp" ] && [ ! -L "$tmp" ] || fail "temporary manifest path already exists: $tmp"
-    : > "$TMP_TRACK"
     trap cleanup_failed_install EXIT
+    # Without these a signal would end the script with the links in place.
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    : > "$TMP_TRACK"
     while IFS="$(printf '\t')" read -r prefix dir; do
         label="$(root_label "$prefix")"
         for src in "$SKILLS_DIR"/*; do
@@ -427,7 +467,7 @@ EOF
             elif link_points_to "$dst" "$src"; then say "ALREADY LINKED: $label skill $name"
             elif [ -e "$dst" ] || [ -L "$dst" ]; then say "CONFLICT (preserved): $label skill $name"; conflicts=$((conflicts + 1))
             else
-                ln -s "$src" "$dst"; printf '%s\n' "$dst" >> "$TMP_TRACK"
+                make_link "$src" "$dst"
                 say "LINKED: $label skill $name"
                 new_manifest="$(printf '%s\n%s\t%s' "$new_manifest" "$rel" "$src" | sed '/^$/d')"
             fi
@@ -444,7 +484,7 @@ EOF
         elif link_points_to "$dst" "$role"; then say "ALREADY LINKED: Claude Code role $name"
         elif [ -e "$dst" ] || [ -L "$dst" ]; then say "CONFLICT (preserved): Claude Code role $name"; conflicts=$((conflicts + 1))
         else
-            ln -s "$role" "$dst"; printf '%s\n' "$dst" >> "$TMP_TRACK"
+            make_link "$role" "$dst"
             say "LINKED: Claude Code role $name"
             new_manifest="$(printf '%s\n%s\t%s' "$new_manifest" "$rel" "$role" | sed '/^$/d')"
         fi
@@ -459,7 +499,7 @@ EOF
             if link_points_to "$dst" "$role"; then say "ALREADY LINKED: OpenCode agent $name"
             elif [ -e "$dst" ] || [ -L "$dst" ]; then say "CONFLICT (preserved): OpenCode agent $name"; conflicts=$((conflicts + 1))
             else
-                ln -s "$role" "$dst"; printf '%s\n' "$dst" >> "$TMP_TRACK"
+                make_link "$role" "$dst"
                 say "LINKED: OpenCode agent $name"
                 new_manifest="$(printf '%s\n%s\t%s' "$new_manifest" "$rel" "$role" | sed '/^$/d')"
             fi
@@ -470,20 +510,35 @@ EOF
     # An already-linked skill that an earlier run never recorded is not owned by
     # this installer, so it is left out of the manifest and survives rollback.
     printf '%s\n' "$new_manifest" > "$tmp"
-    mv "$tmp" "$MANIFEST"
-    # Generated, not linked: rewritten on every apply, removed by --rollback.
-    if [ -n "$(role_files)" ]; then
-        mkdir -p "$ROLES_DIR"
-        while IFS= read -r role; do
-            [ -n "$role" ] || continue
-            write_role_settings "$role" "$ROLES_DIR/$(basename "$role" .md).settings.json"
-            say "WROTE: role settings $ROLES_DIR/$(basename "$role" .md).settings.json"
-        done <<EOF
+    # Role settings are generated, not linked: rewritten on every apply, removed
+    # by --rollback. Write them all aside first, so that a failure here still
+    # leaves the previous install untouched.
+    local out
+    [ -z "$(role_files)" ] || mkdir -p "$ROLES_DIR"
+    while IFS= read -r role; do
+        [ -n "$role" ] || continue
+        out="$(role_settings_path "$role")"
+        [ ! -e "$out.tmp.$$" ] && [ ! -L "$out.tmp.$$" ] || fail "temporary role settings path already exists: $out.tmp.$$"
+        printf '%s\t\n' "$out.tmp.$$" >> "$TMP_TRACK"
+        write_role_settings "$role" "$out.tmp.$$"
+    done <<EOF
 $(role_files)
 EOF
-    fi
+    # From here to the manifest the new state goes live: finish it even if a
+    # signal arrives. The manifest comes last, so a failed step is still undone.
+    trap '' INT TERM
+    while IFS= read -r role; do
+        [ -n "$role" ] || continue
+        out="$(role_settings_path "$role")"
+        [ -e "$out" ] || printf '%s\t\n' "$out" >> "$TMP_TRACK"
+        mv -f "$out.tmp.$$" "$out"
+        say "WROTE: role settings $out"
+    done <<EOF
+$(role_files)
+EOF
+    mv -f "$tmp" "$MANIFEST"
     TMP_MANIFEST=""
-    trap - EXIT
+    trap - EXIT INT TERM
     if ! rm -f "$TMP_TRACK"; then
         say "WARNING: install committed; temporary rollback journal remains at $TMP_TRACK"
     fi
@@ -513,7 +568,15 @@ rollback() {
 $manifest_contents
 EOF
     rm "$MANIFEST"
-    rm -f "$ROLES_DIR"/*.settings.json
+    # Only the files --apply writes: anything else in there is the user's.
+    local role out
+    while IFS= read -r role; do
+        [ -n "$role" ] || continue
+        out="$(role_settings_path "$role")"
+        if [ -f "$out" ] && [ ! -L "$out" ]; then rm -f "$out"; fi
+    done <<EOF
+$(role_files)
+EOF
     rmdir "$ROLES_DIR" 2>/dev/null || :
     rmdir "$MANIFEST_DIR" 2>/dev/null || :
     rmdir "$CLAUDE_AGENTS" 2>/dev/null || :

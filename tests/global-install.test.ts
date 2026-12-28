@@ -624,7 +624,10 @@ test("an install made before agents/ became roles/ gets the upgrade steps and no
       assert.doesNotMatch(result.stderr, /RELOCATED/, mode);
       assert.deepEqual(snapshot(home), before, `${mode} must not change the home`);
     }
-    assert.match(run(checkout, home).stdout, /OLD INSTALL/);
+    const preview = run(checkout, home);
+    assert.equal(preview.status, 0, preview.stderr);
+    assert.match(preview.stdout, /OLD INSTALL/);
+    assert.doesNotMatch(preview.stdout, /CONFLICT|LINK|Summary|--apply/, "the preview stops at the upgrade message");
     const doctor = run(checkout, home, ["--doctor"]);
     assert.equal(doctor.status, 1);
     assert.match(doctor.stdout, /OLD INSTALL/);
@@ -728,5 +731,156 @@ test("role settings switch off optional skills too, linked or not", () => {
     assert.deepEqual(JSON.parse(readFileSync(roleSettings(home, "dev"), "utf8")), {
       skillOverrides: { beta: "off", opt: "off", other: "off" },
     });
+  });
+});
+
+test("--with-optional together with --rollback or --doctor is refused with exit 2 and no change", () => {
+  withOptional((checkout, home) => {
+    assert.equal(run(checkout, home, ["--apply", "--with-optional", "opt"]).status, 0);
+    const before = snapshot(home);
+    for (const args of [["--rollback", "--with-optional", "opt"], ["--with-optional", "opt", "--rollback"], ["--doctor", "--with-optional", "opt"]]) {
+      const result = run(checkout, home, args);
+      assert.equal(result.status, 2, args.join(" "));
+      assert.match(result.stderr, /--with-optional cannot be used with --(rollback|doctor)/);
+      assert.deepEqual(snapshot(home), before, args.join(" "));
+    }
+  });
+});
+
+/** Puts a wrapper for `command` first in PATH; `body` runs with $real set to the real one. */
+const withWrapper = (checkout: Checkout, home: string, command: string, body: string): NodeJS.ProcessEnv => {
+  const bin = join(checkout.root, "wrapper-bin");
+  mkdirSync(bin, { recursive: true });
+  writeFileSync(join(bin, command), `#!/bin/sh\nreal=/bin/${command}\n${body}\n`);
+  chmodSync(join(bin, command), 0o755);
+  return cleanEnv(home, { PATH: `${bin}:${process.env.PATH ?? ""}` });
+};
+
+/** The home-relative paths recorded in the manifest, sorted. */
+const recorded = (home: string): string[] =>
+  readFileSync(manifestPath(home), "utf8").split("\n").filter(Boolean).map((line) => line.split("\t")[0]!).sort();
+
+/** The home-relative paths of the links on disk, sorted. */
+const linked = (home: string): string[] =>
+  [...links(claudeSkills(home)).map((n) => `.claude/skills/${n}`), ...links(claudeAgents(home)).map((n) => `.claude/agents/${n}`)].sort();
+
+/** Files left under ~/.claude-brains. */
+const stateFiles = (home: string): string[] =>
+  snapshot(home).filter((line) => line.startsWith(".claude-brains/") && !line.endsWith("/"));
+
+for (const [signal, status] of [["INT", 130], ["TERM", 143]] as const) {
+  test(`SIG${signal} in the middle of a first apply removes the links made so far`, () => {
+    withOptional((checkout, home) => {
+      addRole(checkout.root, "dev", ["alpha"]);
+      // The second link sends the signal, so it always lands mid-install.
+      const env = withWrapper(checkout, home, "ln", `$real "$@" || exit 1\ncase "$3" in */beta) kill -${signal} $PPID ;; esac`);
+      const stopped = run(checkout, home, ["--apply"], env);
+      assert.match(stopped.stdout, /LINKED: Claude Code skill alpha/);
+      assert.equal(stopped.status, status, stopped.stdout + stopped.stderr);
+      assert.deepEqual(linked(home), []);
+      assert.deepEqual(stateFiles(home), []);
+      assert.equal(run(checkout, home, ["--apply"]).status, 0);
+      assert.deepEqual(recorded(home), linked(home));
+      assert.equal(run(checkout, home, ["--rollback"]).status, 0);
+      assert.deepEqual(readdirSync(home), []);
+    });
+  });
+
+  test(`SIG${signal} while an existing install is updated leaves that install as it was`, () => {
+    withOptional((checkout, home) => {
+      addRole(checkout.root, "dev", ["alpha"]);
+      assert.equal(run(checkout, home, ["--apply", "--with-optional", "opt"]).status, 0);
+      const before = snapshot(home);
+      addSkill(checkout.root, "gamma");
+      const env = withWrapper(checkout, home, "ln", `$real "$@" || exit 1\nkill -${signal} $PPID`);
+      const stopped = run(checkout, home, ["--apply"], env);
+      assert.equal(stopped.status, status, stopped.stdout + stopped.stderr);
+      assert.deepEqual(snapshot(home), before);
+    });
+  });
+
+  test(`SIG${signal} while the manifest is replaced does not separate links and manifest`, () => {
+    withFixture((checkout, home) => {
+      addRole(checkout.root, "dev", ["alpha"]);
+      const env = withWrapper(checkout, home, "mv", `$real "$@" || exit 1\nkill -${signal} $PPID`);
+      const result = run(checkout, home, ["--apply"], env);
+      assert.equal(result.status, 0, result.stdout + result.stderr);
+      assert.deepEqual(recorded(home), linked(home));
+      assert.equal(run(checkout, home, ["--doctor"]).status, 0);
+    });
+  });
+}
+
+test("a failed write of the role settings keeps links and manifest in step", { skip: process.getuid?.() === 0 }, () => {
+  withOptional((checkout, home) => {
+    addRole(checkout.root, "dev", ["alpha"]);
+    assert.equal(run(checkout, home, ["--apply", "--with-optional", "opt"]).status, 0);
+    const before = snapshot(home);
+    addSkill(checkout.root, "gamma");
+    const rolesDir = dirname(roleSettings(home, "dev"));
+    chmodSync(roleSettings(home, "dev"), 0o444);
+    chmodSync(rolesDir, 0o555);
+    try {
+      const failed = run(checkout, home, ["--apply"]);
+      assert.notEqual(failed.status, 0);
+      assert.match(failed.stdout, /LINKED: Claude Code skill gamma/, "the failure comes after the links");
+      assert.deepEqual(snapshot(home), before);
+    } finally {
+      chmodSync(rolesDir, 0o755);
+      chmodSync(roleSettings(home, "dev"), 0o644);
+    }
+    const again = run(checkout, home, ["--apply"]);
+    assert.equal(again.status, 0, again.stdout + again.stderr);
+    assert.deepEqual(links(claudeSkills(home)), ["alpha", "beta", "gamma", "opt"]);
+    assert.deepEqual(recorded(home), linked(home));
+  });
+});
+
+test("a failed first apply leaves no role settings behind", () => {
+  withFixture((checkout, home) => {
+    addRole(checkout.root, "dev", ["alpha"]);
+    addRole(checkout.root, "ops", ["beta"]);
+    const env = withWrapper(checkout, home, "mv", 'for last; do :; done\ncase "$last" in */manifest) exit 73 ;; esac\nexec $real "$@"');
+    assert.notEqual(run(checkout, home, ["--apply"], env).status, 0);
+    assert.deepEqual(linked(home), []);
+    assert.deepEqual(stateFiles(home), []);
+  });
+});
+
+test("apply refuses a role settings path that is a link or a directory before changing anything", () => {
+  for (const kind of ["link", "dangling link", "directory"]) {
+    withOptional((checkout, home) => {
+      addRole(checkout.root, "dev", ["alpha"]);
+      const target = roleSettings(home, "dev");
+      mkdirSync(dirname(target), { recursive: true });
+      if (kind === "directory") mkdirSync(target);
+      else symlinkSync(join(home, "precious"), target);
+      if (kind === "link") writeFileSync(join(home, "precious"), "mine\n");
+      const before = snapshot(home);
+      const apply = run(checkout, home, ["--apply", "--with-optional", "opt"]);
+      assert.equal(apply.status, 1, kind);
+      assert.match(apply.stderr, /dev\.settings\.json/, kind);
+      assert.deepEqual(snapshot(home), before, kind);
+    });
+  }
+});
+
+test("rollback removes the settings of catalog roles only", () => {
+  withFixture((checkout, home) => {
+    addRole(checkout.root, "dev", ["alpha"]);
+    addRole(checkout.root, "ops", ["beta"]);
+    assert.equal(run(checkout, home, ["--apply"]).status, 0);
+    const mine = roleSettings(home, "custom");
+    writeFileSync(mine, "mine\n");
+    // A link put there after the install is the user's too.
+    writeFileSync(join(home, "precious"), "mine\n");
+    unlinkSync(roleSettings(home, "ops"));
+    symlinkSync(join(home, "precious"), roleSettings(home, "ops"));
+    const rollback = run(checkout, home, ["--rollback"]);
+    assert.equal(rollback.status, 0, rollback.stdout + rollback.stderr);
+    assert.deepEqual(readdirSync(dirname(mine)).sort(), ["custom.settings.json", "ops.settings.json"]);
+    assert.equal(readFileSync(mine, "utf8"), "mine\n");
+    assert.equal(readFileSync(join(home, "precious"), "utf8"), "mine\n");
+    assert.equal(existsSync(manifestPath(home)), false);
   });
 });
