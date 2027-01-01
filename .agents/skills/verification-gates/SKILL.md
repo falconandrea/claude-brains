@@ -1,6 +1,6 @@
 ---
 name: verification-gates
-description: Set up or harden a project's `check` command, the deterministic done gate agents run before calling a task finished. Invoke explicitly as /verification-gates in the project to change.
+description: Set up, harden or prove a project's `check` command, the deterministic done gate agents run before calling a task finished. Invoke explicitly as /verification-gates in the project to change.
 disable-model-invocation: true
 metadata:
   management: local
@@ -16,6 +16,9 @@ Prose rules in `AGENTS.md` cover only what no tool can decide.
 
 Work in the project being changed, one project per session. Change nothing
 until step 3 is approved.
+
+When the project already has a `check` and the user only wants it proven, do
+the inventory, then steps 5 and 7.
 
 ## 1. Inventory
 
@@ -66,7 +69,7 @@ Present:
    - left open with the reason.
 3. The missing tools worth adding, from the recipe's optional tier, each with
    its package and config. Nothing is installed until approved.
-4. The `AGENTS.md` wording from step 5, naming this project's real config
+4. The `AGENTS.md` wording from step 6, naming this project's real config
    files.
 5. Candidate checks drawn from `.ai/memory/lessons.md` and from the
    cross-project file: lessons that a test, arch rule, lint rule or
@@ -89,7 +92,37 @@ next `check` fail on a file nobody wrote.
 Done when `check` exits 0 on the current code, or exits non-zero only on the
 failures the user chose to leave open, each one listed.
 
-## 5. AGENTS.md
+## 5. Prove the gate
+
+A green `check` shows that the code passes, not that the gate would catch a
+defect. Plant five bugs and see which ones turn it red.
+
+1. Work in a disposable copy outside the checkout that includes uncommitted
+   and git-ignored files (`.env`, dependencies), so the gate runs as it does in
+   the project. Run `check` there first: a copy that does not reproduce the
+   checkout's result proves nothing. When the gate is tied to the checkout path
+   (containers that mount it, for example), ask before planting in the checkout
+   itself, and do it only on a clean, committed tree.
+2. Write down the five bugs before running any. Each changes observable
+   behavior, in code this project depends on: a boundary or calculation, a
+   missing permission or input check, a swallowed error, a broken contract
+   between modules, a wrong config value. Prefer defects from
+   `.ai/memory/lessons.md`. At most one may be a type or syntax error.
+3. Plant one bug, run `check`, record the result, restore the file, and
+   confirm the tree is back to its starting state before the next one.
+
+A bug is **caught** when `check` fails because of it, and the output points to
+it. It **survived** when `check` still passes, or fails only for a reason
+already listed in step 2. Keep the original five in the report, survivors
+included.
+
+For each survivor, propose the smallest check that would catch it, and add it
+only when the user approves. Then plant that bug again and confirm it is caught.
+
+Done when all five bugs have an observed result and the project's tree holds
+none of them. When `check` cannot run, report the proof as not run.
+
+## 6. AGENTS.md
 
 Make the project's `AGENTS.md` § Verification match the catalog template:
 - targeted checks while iterating;
@@ -102,13 +135,15 @@ Add one line naming this project's `check`, its prerequisites (for example
 edited. Name only enforcement that exists and runs. Planned checks go in
 `.ai/memory/progress.md`.
 
-## 6. Report
+## 7. Report
 
 Report:
 - the `check` composition;
 - the observed result, duration and output size;
 - the dispositions of pre-existing failures;
 - what was installed;
+- the five planted bugs: what each broke, caught or survived, and by which
+  check;
 - the lesson-derived checks added and those deferred;
 - what was not run, and why.
 
@@ -117,7 +152,7 @@ Report:
 Adopt one layer at a time, and move to the next only when the current one is
 reliable:
 
-1. `check` plus the `AGENTS.md` wording.
+1. `check`, proven with planted bugs, plus the `AGENTS.md` wording.
 2. Checks derived from lessons.
 3. Module boundaries (arch tests, import rules), once a module structure
    exists.
