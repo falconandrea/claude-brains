@@ -33,6 +33,10 @@ Current status of the repository. Task order and verification live in
 
 ## Next
 
+- Gate proof in `verification-gates` (planted bugs) and "Unattended runs" in
+  `templates/AGENTS.md`: in review on `feat/prove-gate-and-unattended-runs`.
+  After the merge: prove the gate of one consumer, and copy the new section
+  into one consumer before its next unattended run.
 - Plugin packages next to the installer
   ([spec](../features/plugin-packages/spec.md),
   [tasks](../features/plugin-packages/tasks.md)): closed 2026-12-28,
