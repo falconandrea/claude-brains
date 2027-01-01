@@ -69,6 +69,18 @@ Two levels only: **sensitive** (listed below; the reviewer proposes more review 
 <!-- List this project's sensitive areas below, preferably as paths. Examples: auth, payments, migrations, secrets, deploy. -->
 - _Not filled in yet._
 
+## Unattended runs
+
+Applies when the user says they will not be there to answer (overnight, "work on this while I'm away"). An approved spec is still required for non-trivial work.
+
+- **Decide and record.** When the spec leaves a choice open, take the first that settles it: the defaults below, the pattern already in the code, the option that is easiest to undo. Add one line under `## Unattended decisions` in the feature's `tasks.md` (without a feature folder, in the final report): the choice, the alternative, why, and how to undo it.
+- **Park what is the user's to decide.** Anything that cannot be undone, changes an acceptance criterion, goes into a risk zone beyond what the spec says, or needs approval under another rule here (commit, push, loosening a check) waits. Record the question, leave that task open, and continue with the next task that does not depend on it.
+- **Evidence settles review disagreements.** A finding with a failing test or a reproducible case gets fixed. One without goes in the report, unresolved.
+- **Open the final report with what needs the user**: parked questions first, then the decisions made, then the work done and its `check` result.
+
+<!-- List this project's defaults below, as "prefer X over Y, because Z". Five or six lines at most. Examples: fewer dependencies over less code; a visible error over a silent fallback. -->
+- _No defaults filled in yet._
+
 ## Conventions
 
 <!-- Customize per project -->
@@ -77,4 +89,4 @@ Two levels only: **sensitive** (listed below; the reviewer proposes more review 
 - A comment describes the code as it is now. Change history belongs in the commit or PR, and removed code in Git.
 - A TODO/FIXME carries a concrete reason, and exists only when asked or truly needed.
 - Do not commit or push — the user reviews before committing.
-- Respond in Italian unless the context requires English. Be concise; ask when in doubt.
+- Respond in Italian unless the context requires English. Be concise; ask when in doubt, except in an unattended run.
