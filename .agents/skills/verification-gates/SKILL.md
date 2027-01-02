@@ -18,7 +18,7 @@ Work in the project being changed, one project per session. Change nothing
 until step 3 is approved.
 
 When the project already has a `check` and the user only wants it proven, do
-the inventory, then steps 5 and 7.
+the inventory, run `check` once as in step 2, then do steps 5 and 7.
 
 ## 1. Inventory
 
@@ -92,35 +92,48 @@ next `check` fail on a file nobody wrote.
 Done when `check` exits 0 on the current code, or exits non-zero only on the
 failures the user chose to leave open, each one listed.
 
-## 5. Prove the gate
+## 5. Prove the gate (on request)
 
-A green `check` shows that the code passes, not that the gate would catch a
-defect. Plant five bugs and see which ones turn it red.
+Do this step only when the user asks for it. A green `check` shows that the
+code passes, not that the gate would catch a defect. Plant three bugs and see
+which ones turn it red.
 
-1. Work in a disposable copy outside the checkout that includes uncommitted
-   and git-ignored files (`.env`, dependencies), so the gate runs as it does in
-   the project. Run `check` there first: a copy that does not reproduce the
-   checkout's result proves nothing. When the gate is tied to the checkout path
-   (containers that mount it, for example), ask before planting in the checkout
-   itself, and do it only on a clean, committed tree.
-2. Write down the five bugs before running any. Each changes observable
-   behavior, in code this project depends on: a boundary or calculation, a
+1. Write down the three bugs before running any. Each changes observable
+   behavior in code this project depends on: a boundary or calculation, a
    missing permission or input check, a swallowed error, a broken contract
-   between modules, a wrong config value. Prefer defects from
-   `.ai/memory/lessons.md`. At most one may be a type or syntax error.
-3. Plant one bug, run `check`, record the result, restore the file, and
-   confirm the tree is back to its starting state before the next one.
+   between modules, a wrong config value. Draw them from the risk zones in
+   `AGENTS.md` and from `.ai/memory/lessons.md` first. None is a type or syntax
+   error.
+2. Work in a disposable copy outside the checkout, with the dependencies and
+   uncommitted changes the gate needs. Before running anything there, point it
+   at test-only services and credentials: a copied `.env` still reaches the
+   project's database and external accounts, and a planted bug can change real
+   data. When that isolation is not possible, name what the run could reach
+   and wait for the user's approval.
+3. When the gate is tied to the checkout path (containers that mount it, for
+   example), ask before planting in the checkout itself, and do it only on a
+   clean, committed tree. The isolation in point 2 still applies.
+4. Tell the user the three bugs and the expected time, based on the duration
+   from step 2: up to four full runs of `check`.
+5. Run `check` once in the copy. If the result differs from step 2, fix the
+   copy or report the proof as not run.
+6. Plant one bug and run the part of `check` that should catch it. If that
+   passes, run the full `check`. Record the result, restore the file, and
+   confirm the tree is back to its starting state before the next bug.
+7. Delete the copy, which may hold secrets, and confirm it is gone.
 
-A bug is **caught** when `check` fails because of it, and the output points to
-it. It **survived** when `check` still passes, or fails only for a reason
-already listed in step 2. Keep the original five in the report, survivors
-included.
+A bug is **caught** when `check`, or a part of it, fails because of the bug and
+the output points to it. It **survived** when the full `check` still passes, or
+fails only for a reason already recorded in step 2. Keep the original three in
+the report, survivors included.
 
 For each survivor, propose the smallest check that would catch it, and add it
-only when the user approves. Then plant that bug again and confirm it is caught.
+only when the user approves. Then plant that bug again under the same rules and
+confirm it is caught.
 
-Done when all five bugs have an observed result and the project's tree holds
-none of them. When `check` cannot run, report the proof as not run.
+Done when all three bugs have an observed result, the project's tree holds none
+of them, and the copy is deleted. When `check` cannot run, report the proof as
+not run.
 
 ## 6. AGENTS.md
 
@@ -142,8 +155,8 @@ Report:
 - the observed result, duration and output size;
 - the dispositions of pre-existing failures;
 - what was installed;
-- the five planted bugs: what each broke, caught or survived, and by which
-  check;
+- when step 5 ran, the three planted bugs: what each broke, caught or
+  survived, and by which check;
 - the lesson-derived checks added and those deferred;
 - what was not run, and why.
 
@@ -152,7 +165,7 @@ Report:
 Adopt one layer at a time, and move to the next only when the current one is
 reliable:
 
-1. `check`, proven with planted bugs, plus the `AGENTS.md` wording.
+1. `check` plus the `AGENTS.md` wording.
 2. Checks derived from lessons.
 3. Module boundaries (arch tests, import rules), once a module structure
    exists.
