@@ -46,6 +46,54 @@ test("check-upstream exits non-zero and says unreachable when gh fails", async (
   assert.doesNotMatch(r.stdout, /up-to-date/);
 });
 
+test("check-upstream --apply stops on a dirty working tree before contacting GitHub", async () => {
+  const { chmodSync, copyFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { execFileSync, spawnSync } = await import("node:child_process");
+  // realpath: the script only runs when its path matches argv, and the macOS temp folder is a symlink
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "check-upstream-apply-")));
+  try {
+    // the script resolves its root from its own location, so a copy never touches this repository
+    const repo = join(dir, "repo");
+    const bin = join(dir, "bin");
+    const ghCalled = join(dir, "gh-called");
+    for (const d of [join(repo, "scripts"), join(repo, ".agents", "skills", "sample"), bin]) mkdirSync(d, { recursive: true });
+    copyFileSync(join(ROOT, "scripts", "check-upstream.mjs"), join(repo, "scripts", "check-upstream.mjs"));
+    writeFileSync(join(repo, "scripts", "generate-skills-catalog.mjs"), "");
+    writeFileSync(join(repo, "skills-lock.json"), '{ "skills": {} }\n');
+    writeFileSync(join(repo, "THIRD_PARTY_NOTICES.md"), "| `sample` | https://github.com/o/r (`skills/sample`) | MIT | X | verified |\n");
+    writeFileSync(join(repo, ".agents", "skills", "sample", "SKILL.md"), "---\nname: sample\n---\n\nBody\n");
+    writeFileSync(join(bin, "gh"), `#!/bin/sh\n: > "${ghCalled}"\nexit 1\n`);
+    chmodSync(join(bin, "gh"), 0o755);
+
+    const git = (...args: string[]) => execFileSync("git", args, { cwd: repo, encoding: "utf8" });
+    git("init", "-q");
+    git("add", "-A");
+    git("-c", "user.name=test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "commit", "-q", "--no-verify", "-m", "fixture");
+    const apply = () =>
+      spawnSync(process.execPath, [join(repo, "scripts", "check-upstream.mjs"), "--apply"], {
+        encoding: "utf8",
+        env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
+      });
+
+    writeFileSync(join(repo, "uncommitted.txt"), "work in progress\n");
+    const dirty = apply();
+    assert.equal(dirty.status, 1, "--apply must stop when the working tree has uncommitted changes");
+    assert.match(dirty.stderr, /Working tree is not clean/);
+    assert.equal(existsSync(ghCalled), false, "--apply must stop before it queries GitHub");
+    assert.equal(git("status", "--porcelain").trim(), "?? uncommitted.txt");
+
+    // control: the same repository gets past the guard once it is clean
+    rmSync(join(repo, "uncommitted.txt"));
+    const clean = apply();
+    assert.equal(clean.status, 2);
+    assert.doesNotMatch(clean.stderr, /Working tree is not clean/);
+    assert.equal(existsSync(ghCalled), true);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("parseNotices reads repository and path, and drops wildcard paths", async () => {
   const { parseNotices } = await import("../scripts/check-upstream.mjs");
   const rows = parseNotices(
