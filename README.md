@@ -60,7 +60,7 @@ same skills and, for OpenCode, the role definitions as selectable agents.
 | `start` | Orient at the start of a session. | original |
 | `tdd` | Test-driven development. | mattpocock/skills (manual copy) |
 | `verification-before-completion` | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always | obra/superpowers (manual copy) |
-| `verification-gates` | Set up or harden a project's `check` command, the deterministic done gate agents run before calling a task finished. | original |
+| `verification-gates` | Set up, harden or prove a project's `check` command, the deterministic done gate agents run before calling a task finished. | original |
 | `writing-for-agents` | Writing documents for agents. | mattpocock/skills |
 
 </details>
